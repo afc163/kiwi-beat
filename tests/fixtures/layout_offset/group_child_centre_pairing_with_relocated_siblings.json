@@ -1,0 +1,58 @@
+{
+ "note": "Group origin (150, 300): base is placed; lid's position (150, 30) + origin is its box centre under a bottom-centre anchor: anchor_pair_centre shifts it by (0, 40). coin_a and coin_b were moved elsewhere on purpose (86 px off, no witness, not offset by the same vector): they stay unexplained and do not block the lid (only child_canvas edits are all or nothing per parent).",
+ "request": {
+  "layer_urls": [
+   "https://example.com/layout/base.png", "https://example.com/layout/lid.png",
+   "https://example.com/layout/coin_a.png", "https://example.com/layout/coin_b.png"
+  ],
+  "layer_positions": [[150, 350, 300, 150], [150, 290, 300, 80], [80, 200, 40, 40], [480, 200, 40, 40]],
+  "canvas_size": [600, 600]
+ },
+ "dsl": {
+  "meta": {"duration": 3, "fps": 30, "width": 600, "height": 600},
+  "layers": [
+   {
+    "id": "gift", "type": "null", "width": 300, "height": 200, "position": {"a": false, "value": [300, 400, 0]},
+    "anchor": {"a": false, "value": [150, 100, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+    "rotation": {"a": false, "value": [0, 0, 0]},
+    "opacity": {
+     "a": true,
+     "animation": [
+      {"t": [0, 0.5], "start": [0], "end": [1], "easing": [0, 0, 0.58, 1]},
+      {"t": [0.5, 3], "start": [1], "end": [1], "easing": [0, 0, 1, 1]}
+     ]
+    },
+    "children": [
+     {
+      "id": "base", "type": "layer", "width": 300, "height": 150, "position": {"a": false, "value": [150, 125, 1]},
+      "anchor": {"a": false, "value": [150, 75, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+      "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+      "asset": {"source": "user", "url": "https://example.com/layout/base.png"}, "parent": "gift"
+     },
+     {
+      "id": "lid", "type": "layer", "width": 300, "height": 80, "position": {"a": false, "value": [150, 30, 2]},
+      "anchor": {"a": false, "value": [150, 80, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+      "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+      "asset": {"source": "user", "url": "https://example.com/layout/lid.png"}, "parent": "gift"
+     },
+     {
+      "id": "coin_a", "type": "layer", "width": 40, "height": 40, "position": {"a": false, "value": [-100, -150, 3]},
+      "anchor": {"a": false, "value": [20, 20, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+      "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+      "asset": {"source": "user", "url": "https://example.com/layout/coin_a.png"}, "parent": "gift"
+     },
+     {
+      "id": "coin_b", "type": "layer", "width": 40, "height": 40, "position": {"a": false, "value": [400, -150, 4]},
+      "anchor": {"a": false, "value": [20, 20, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+      "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+      "asset": {"source": "user", "url": "https://example.com/layout/coin_b.png"}, "parent": "gift"
+     }
+    ]
+   }
+  ]
+ },
+ "expected": {
+  "edits": [{"layer": "lid", "rule": "anchor_pair_centre", "delta": [0.0, 40.0]}], "declined": [],
+  "never_reaching_before": ["coin_a", "coin_b", "lid"], "never_reaching_after": ["coin_a", "coin_b"]
+ }
+}

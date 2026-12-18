@@ -1,0 +1,45 @@
+[build-system]
+# 77: PEP 639 license metadata (license expression, license-files)
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kiwibeat"
+version = "0.1.0"
+description = "Generate, check and convert marketing motion-graphics DSL (Lottie / Galacean Effects) with a coding agent or your own model."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.9"
+keywords = ["animation", "lottie", "galacean", "motion-graphics", "llm", "agent-skill"]
+dependencies = [
+    "Pillow",
+    "requests",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Repository = "https://github.com/galacean/kiwi-beat"
+
+[project.scripts]
+kiwibeat = "kiwibeat.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["kiwibeat*"]
+
+[tool.setuptools.package-data]
+"kiwibeat.prompts" = ["*.txt"]
+# Built-in particle presets: data folders inside the package (not Python packages).
+"kiwibeat.presets" = [
+    "README.md",
+    "particles/*/*.json",
+    "particles/*/*.py",
+    "particles/*/textures/*.png",
+]
+
+[tool.pytest.ini_options]
+# Run from this folder: the package is imported from here, without installing it.
+pythonpath = ["."]
+testpaths = ["tests"]

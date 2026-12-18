@@ -1,0 +1,32 @@
+{
+ "note": "The group rocks between -4 and +4 degrees and is never authored at rotation 0, so its frame is never a plain translation: toy is skipped (parent_frame) before any rule, although its position (0, 0) under a centre anchor reads as anchor_pair_tl in the group's rest frame and its box runs 20 px off the canvas (which would otherwise be declined as box_outside_canvas).",
+ "request": {
+  "layer_urls": ["https://example.com/layout/toy.png"], "layer_positions": [[100, 220, 300, 300]],
+  "canvas_size": [500, 500]
+ },
+ "dsl": {
+  "meta": {"duration": 4, "fps": 30, "width": 500, "height": 500},
+  "layers": [
+   {
+    "id": "rocker", "type": "null", "width": 300, "height": 300, "position": {"a": false, "value": [250, 520, 0]},
+    "anchor": {"a": false, "value": [150, 300, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+    "rotation": {
+     "a": true,
+     "animation": [
+      {"t": [0, 2], "start": [0, 0, -4], "end": [0, 0, 4], "easing": [0.42, 0, 0.58, 1]},
+      {"t": [2, 4], "start": [0, 0, 4], "end": [0, 0, -4], "easing": [0.42, 0, 0.58, 1]}
+     ]
+    },
+    "opacity": {"a": false, "value": 1},
+    "children": [
+     {
+      "id": "toy", "type": "layer", "width": 300, "height": 300, "position": {"a": false, "value": [0, 0, 1]},
+      "anchor": {"a": false, "value": [150, 150, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+      "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+      "asset": {"source": "user", "url": "https://example.com/layout/toy.png"}, "parent": "rocker"
+     }
+    ]
+   }
+  ]
+ }
+}

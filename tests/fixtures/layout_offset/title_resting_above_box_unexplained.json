@@ -1,0 +1,53 @@
+{
+ "note": "headline rises into a rest 100 px above its box while fading in; no convention explains that offset (x is placed, y moves), so it is left as is and never comes within 20 px. subline does the same entry and comes to rest on its box.",
+ "request": {
+  "layer_urls": ["https://example.com/layout/headline.png", "https://example.com/layout/subline.png"],
+  "layer_positions": [[150, 200, 300, 80], [200, 290, 200, 40]], "canvas_size": [600, 400]
+ },
+ "dsl": {
+  "meta": {"duration": 3, "fps": 30, "width": 600, "height": 400},
+  "layers": [
+   {
+    "id": "headline", "type": "layer", "width": 300, "height": 80,
+    "position": {
+     "a": true,
+     "animation": [
+      {"t": [0, 0.6], "start": [300, 160, 1], "end": [300, 140, 1], "easing": [0, 0, 0.58, 1]},
+      {"t": [0.6, 3], "start": [300, 140, 1], "end": [300, 140, 1], "easing": [0, 0, 1, 1]}
+     ]
+    },
+    "anchor": {"a": false, "value": [150, 40, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+    "rotation": {"a": false, "value": [0, 0, 0]},
+    "opacity": {
+     "a": true,
+     "animation": [
+      {"t": [0, 0.6], "start": [0], "end": [1], "easing": [0, 0, 1, 1]},
+      {"t": [0.6, 3], "start": [1], "end": [1], "easing": [0, 0, 1, 1]}
+     ]
+    },
+    "asset": {"source": "user", "url": "https://example.com/layout/headline.png"}
+   },
+   {
+    "id": "subline", "type": "layer", "width": 200, "height": 40,
+    "position": {
+     "a": true,
+     "animation": [
+      {"t": [0, 0.6], "start": [300, 330, 2], "end": [300, 310, 2], "easing": [0, 0, 0.58, 1]},
+      {"t": [0.6, 3], "start": [300, 310, 2], "end": [300, 310, 2], "easing": [0, 0, 1, 1]}
+     ]
+    },
+    "anchor": {"a": false, "value": [100, 20, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+    "rotation": {"a": false, "value": [0, 0, 0]},
+    "opacity": {
+     "a": true,
+     "animation": [
+      {"t": [0, 0.6], "start": [0], "end": [1], "easing": [0, 0, 1, 1]},
+      {"t": [0.6, 3], "start": [1], "end": [1], "easing": [0, 0, 1, 1]}
+     ]
+    },
+    "asset": {"source": "user", "url": "https://example.com/layout/subline.png"}
+   }
+  ]
+ },
+ "expected": {"edits": [], "declined": [], "never_reaching_before": ["headline"], "never_reaching_after": ["headline"]}
+}

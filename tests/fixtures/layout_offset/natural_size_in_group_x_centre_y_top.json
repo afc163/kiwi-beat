@@ -1,0 +1,54 @@
+{
+ "note": "cta_face is written at its 360x72 pixel size for a 300x60 box inside a group whose rest origin is (120, 300): x puts its middle on the box middle (centre), y its top on the box top (tl). The fit sets 300x60, anchor (180, 36) x 5/6 = (150, 30) and shifts by (0, -6). An unbound text sits in the same group and a particle layer at the root; the group pulses at 2-3 s.",
+ "request": {
+  "layer_urls": ["https://example.com/layout/cta_face.png"], "layer_positions": [[150, 300, 300, 60]],
+  "canvas_size": [600, 400], "image_sizes": [[360, 72]]
+ },
+ "dsl": {
+  "meta": {"duration": 3, "fps": 30, "width": 600, "height": 400},
+  "layers": [
+   {
+    "id": "confetti", "type": "particle", "width": 600, "height": 400,
+    "position": {"a": false, "value": [300, 200, 0]},
+    "particle": {"options": {"maxCount": 30, "startLifetime": [0, 1]}, "emission": {"rateOverTime": [0, 10]}}
+   },
+   {
+    "id": "cta", "type": "null", "width": 360, "height": 72, "position": {"a": false, "value": [300, 336, 1]},
+    "anchor": {"a": false, "value": [180, 36, 0]},
+    "scale": {
+     "a": true,
+     "animation": [
+      {"t": [0, 2], "start": [1, 1, 1], "end": [1, 1, 1], "easing": [0, 0, 1, 1]},
+      {"t": [2, 2.5], "start": [1, 1, 1], "end": [1.05, 1.05, 1], "easing": [0.42, 0, 0.58, 1]},
+      {"t": [2.5, 3], "start": [1.05, 1.05, 1], "end": [1, 1, 1], "easing": [0.42, 0, 0.58, 1]}
+     ]
+    },
+    "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+    "children": [
+     {
+      "id": "cta_face", "type": "layer", "width": 360, "height": 72, "position": {"a": false, "value": [180, 36, 0]},
+      "anchor": {"a": false, "value": [180, 36, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+      "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+      "asset": {"source": "user", "url": "https://example.com/layout/cta_face.png"}, "parent": "cta"
+     },
+     {
+      "id": "cta_label", "type": "text", "width": 200, "height": 40, "position": {"a": false, "value": [180, 44, 1]},
+      "anchor": {"a": false, "value": [0, 0, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+      "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+      "text": {"content": "Sample button", "font": "AlibabaPuHuiTi", "size": 24, "color": "#FFFFFF", "align": "center"},
+      "parent": "cta"
+     }
+    ]
+   }
+  ]
+ },
+ "expected": {
+  "size_edits": [
+   {
+    "layer": "cta_face", "rule": "natural_size", "size_from": [360, 72], "size_to": [300, 60], "anchor_to": [150, 30],
+    "delta": [0.0, -6.0]
+   }
+  ],
+  "edits": [], "declined": [], "rest_error_before": {"cta_face": 6.0}, "rest_error_after": {"cta_face": 0.0}
+ }
+}

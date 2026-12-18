@@ -1,0 +1,39 @@
+{
+ "note": "Two decorations written by their box top-left under a centre anchor: anchor_pair_tl shifts dot by (15, 15) and star by (30, 30). dot rests 21 px off but dips to 16.6 px at 2.5 s, so it is not 'never reaching' and is still repaired; star is 42 px off throughout.",
+ "request": {
+  "layer_urls": ["https://example.com/layout/dot.png", "https://example.com/layout/star.png"],
+  "layer_positions": [[100, 100, 30, 30], [250, 80, 60, 60]], "canvas_size": [400, 400]
+ },
+ "dsl": {
+  "meta": {"duration": 3, "fps": 30, "width": 400, "height": 400},
+  "layers": [
+   {
+    "id": "dot", "type": "layer", "width": 30, "height": 30,
+    "position": {
+     "a": true,
+     "animation": [
+      {"t": [0, 2], "start": [100, 100, 1], "end": [100, 100, 1], "easing": [0, 0, 1, 1]},
+      {"t": [2, 2.5], "start": [100, 100, 1], "end": [100, 108, 1], "easing": [0.42, 0, 0.58, 1]},
+      {"t": [2.5, 3], "start": [100, 108, 1], "end": [100, 100, 1], "easing": [0.42, 0, 0.58, 1]}
+     ]
+    },
+    "anchor": {"a": false, "value": [15, 15, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+    "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+    "asset": {"source": "user", "url": "https://example.com/layout/dot.png"}
+   },
+   {
+    "id": "star", "type": "layer", "width": 60, "height": 60, "position": {"a": false, "value": [250, 80, 2]},
+    "anchor": {"a": false, "value": [30, 30, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+    "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+    "asset": {"source": "user", "url": "https://example.com/layout/star.png"}
+   }
+  ]
+ },
+ "expected": {
+  "edits": [
+   {"layer": "dot", "rule": "anchor_pair_tl", "delta": [15.0, 15.0]},
+   {"layer": "star", "rule": "anchor_pair_tl", "delta": [30.0, 30.0]}
+  ],
+  "declined": [], "never_reaching_before": ["star"], "never_reaching_after": []
+ }
+}

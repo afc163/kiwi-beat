@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__KIWIBEAT_TITLE__ · KiwiBeat preview</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f4f5f7; --panel: #ffffff; --line: #dfe2e7; --text: #1c2026; --muted: #68707d;
+    --accent: #1f6feb; --accent-text: #ffffff; --warn: #9a6700; --error: #c62828;
+    --check-a: #ffffff; --check-b: #e6e8ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15171b; --panel: #1e2126; --line: #30353d; --text: #e8eaee; --muted: #98a0ad;
+      --accent: #5b9cff; --accent-text: #0c1320; --warn: #e3b341; --error: #ff7b72;
+      --check-a: #2a2e35; --check-b: #22252b;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex; flex-direction: column; background: var(--bg); color: var(--text);
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  header {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px;
+    padding: 12px 16px; background: var(--panel); border-bottom: 1px solid var(--line);
+  }
+  h1 { margin: 0; font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+  .facts { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+  main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  #stage { flex: 1; min-height: 160px; display: flex; align-items: center; justify-content: center; padding: 16px; overflow: hidden; }
+  #fit { position: relative; flex: none; box-shadow: 0 0 0 1px var(--line), 0 8px 28px rgba(0, 0, 0, .14); }
+  #fit[data-backdrop="checker"] {
+    background-color: var(--check-a);
+    background-image: linear-gradient(45deg, var(--check-b) 25%, transparent 25%, transparent 75%, var(--check-b) 75%),
+      linear-gradient(45deg, var(--check-b) 25%, transparent 25%, transparent 75%, var(--check-b) 75%);
+    background-size: 16px 16px; background-position: 0 0, 8px 8px;
+  }
+  #fit[data-backdrop="light"] { background: #ffffff; }
+  #fit[data-backdrop="dark"] { background: #101216; }
+  .host { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; }
+  .host[hidden] { display: none; }
+  .host svg, .host canvas { display: block; }
+  #message {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    padding: 16px; text-align: center; color: var(--muted); background: var(--panel); overflow-wrap: anywhere;
+  }
+  #message[hidden] { display: none; }
+  #message.error { color: var(--error); }
+  #controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+    padding: 10px 16px; background: var(--panel); border-top: 1px solid var(--line);
+  }
+  button, select { font: inherit; color: inherit; }
+  button {
+    min-height: 32px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px;
+    background: transparent; cursor: pointer;
+  }
+  button:hover:not(:disabled) { border-color: var(--muted); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #play { min-width: 76px; background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+  #seek { flex: 1 1 220px; min-width: 140px; accent-color: var(--accent); }
+  #time { min-width: 13ch; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .group { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
+  .segmented { display: inline-flex; }
+  .segmented button { border-radius: 0; margin-left: -1px; color: var(--text); }
+  .segmented button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+  .segmented button:last-child { border-radius: 0 6px 6px 0; }
+  .segmented button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); position: relative; }
+  select { min-height: 32px; padding: 2px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+  label.check { display: inline-flex; align-items: center; gap: 6px; color: var(--text); cursor: pointer; }
+  details { background: var(--panel); border-top: 1px solid var(--line); padding: 8px 16px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  #notes { margin: 8px 0 4px; padding: 0; list-style: none; max-height: 30vh; overflow: auto; font-size: 13px; }
+  #notes li { padding: 3px 0; overflow-wrap: anywhere; }
+  .tag { display: inline-block; min-width: 64px; margin-right: 8px; font-size: 12px; color: var(--muted); }
+  .tag.warn { color: var(--warn); }
+  .tag.error { color: var(--error); }
+  a { color: var(--accent); }
+  #notice {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+    padding: 8px 16px; background: var(--panel); border-bottom: 1px solid var(--line); font-size: 13px;
+  }
+  #notice[hidden] { display: none; }
+  #notice-text { color: var(--warn); overflow-wrap: anywhere; }
+  #notice button { min-height: 28px; padding: 2px 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">__KIWIBEAT_TITLE__</h1>
+  <div class="facts" id="facts"></div>
+</header>
+<main>
+  <div id="notice" role="status" hidden>
+    <span id="notice-text"></span>
+    <button id="notice-switch" type="button" hidden>Show in Galacean Effects</button>
+  </div>
+  <div id="stage">
+    <div id="fit" data-backdrop="checker">
+      <div class="host" id="host-lottie" hidden></div>
+      <div class="host" id="host-ge" hidden></div>
+      <div id="message">Loading…</div>
+    </div>
+  </div>
+  <div id="controls">
+    <button id="play" type="button" disabled>Play</button>
+    <input id="seek" type="range" min="0" max="1" step="0.001" value="0" aria-label="Time" disabled>
+    <span id="time">0.00 / 0.00 s</span>
+    <label class="check"><input id="loop" type="checkbox"> Loop</label>
+    <label class="group">Speed
+      <select id="speed">
+        <option value="0.25">0.25×</option><option value="0.5">0.5×</option>
+        <option value="1" selected>1×</option><option value="2">2×</option>
+      </select>
+    </label>
+    <span class="group">Renderer
+      <span class="segmented" id="renderers">
+        <button type="button" data-renderer="lottie" aria-pressed="false">Lottie</button>
+        <button type="button" data-renderer="ge" aria-pressed="false">Galacean Effects</button>
+      </span>
+    </span>
+    <span class="group">Backdrop
+      <span class="segmented" id="backdrops">
+        <button type="button" data-backdrop="checker" aria-pressed="true">Grid</button>
+        <button type="button" data-backdrop="light" aria-pressed="false">Light</button>
+        <button type="button" data-backdrop="dark" aria-pressed="false">Dark</button>
+      </span>
+    </span>
+  </div>
+  <details id="details">
+    <summary id="details-summary">Details</summary>
+    <ul id="notes"></ul>
+  </details>
+</main>
+__KIWIBEAT_VENDOR_SCRIPTS__
+<script type="application/json" id="kiwibeat-data">__KIWIBEAT_DATA__</script>
+<script>
+(function () {
+  'use strict';
+  var DATA = JSON.parse(document.getElementById('kiwibeat-data').textContent);
+  var meta = DATA.meta;
+  var particles = DATA.particles || null;
+  var particleCount = particles ? Number(particles.count) || 0 : 0;
+  var width = Number(meta.width) || 1, height = Number(meta.height) || 1;
+  var duration = Number(meta.duration) || 0;
+  var $ = function (id) { return document.getElementById(id); };
+  var fit = $('fit'), stage = $('stage'), message = $('message');
+  var hosts = { lottie: $('host-lottie'), ge: $('host-ge') };
+  var state = { renderer: null, playing: false, time: 0, speed: 1, loop: meta.loop !== false, last: 0 };
+  var engines = {};
+  // Read by automated checks: which renderer is showing, whether it is ready, and any error.
+  window.__kiwibeat = {
+    renderer: null, ready: false, error: null, time: 0, particles: particleCount, seek: function (t) { seekTo(t); },
+  };
+
+  // --- header and details ---------------------------------------------------------
+  function fact(text) { var s = document.createElement('span'); s.textContent = text; $('facts').appendChild(s); }
+  fact(width + ' × ' + height + ' px');
+  fact(duration.toFixed(2) + ' s');
+  fact((Number(meta.fps) || 0) + ' fps');
+  fact(DATA.layer_count + (DATA.layer_count === 1 ? ' layer' : ' layers'));
+  if (particleCount) fact(particleCount + (particleCount === 1 ? ' particle layer' : ' particle layers'));
+
+  function addNote(kind, label, text, href) {
+    var li = document.createElement('li');
+    var tag = document.createElement('span');
+    tag.className = 'tag' + (kind ? ' ' + kind : '');
+    tag.textContent = label;
+    li.appendChild(tag);
+    if (href) {
+      var a = document.createElement('a'); a.href = href; a.textContent = text; li.appendChild(a);
+    } else {
+      li.appendChild(document.createTextNode(text));
+    }
+    $('notes').appendChild(li);
+  }
+  var errors = 0, warnings = 0;
+  Object.keys(DATA.skipped || {}).forEach(function (format) {
+    errors += 1; addNote('error', 'skipped', (format === 'ge' ? 'Galacean Effects' : 'Lottie') + ': ' + DATA.skipped[format]);
+  });
+  (DATA.asset_problems || []).forEach(function (item) { errors += 1; addNote('error', 'image', item.url + ' — ' + item.message); });
+  (DATA.warnings || []).forEach(function (item) {
+    warnings += 1; addNote('warn', 'warning', (item.code ? item.code + ' ' : '') + (item.path ? item.path + ': ' : '') + item.message);
+  });
+  ['dsl', 'lottie', 'ge'].forEach(function (key) {
+    ((DATA.diagnostics || {})[key] || []).forEach(function (text) { warnings += 1; addNote('warn', key, String(text)); });
+  });
+  if (particles) {
+    (particles.sources || []).forEach(function (source) {
+      if (source.error) { errors += 1; addNote('error', 'particles', source.label + ': ' + source.error); return; }
+      addNote('', 'particles', source.label + ': GE ' + source.version
+        + (source.upgraded_from ? ' (upgraded from ' + source.upgraded_from + ')' : '') + ', '
+        + source.particle_systems + (source.particle_systems === 1 ? ' particle system' : ' particle systems')
+        + (source.textures.length ? ', textures ' + source.textures.join(', ') : ''));
+    });
+    (particles.diagnostics || []).forEach(function (item) { addNote('', 'particles', (item.code ? item.code + ': ' : '') + item.message); });
+    if (particles.lottie) addNote('', 'particles', 'Lottie has no particle system: the particle layers are left out of lottie.json.');
+  }
+  if (DATA.files.lottie) addNote('', 'file', DATA.files.lottie, DATA.files.lottie);
+  if (DATA.files.ge) addNote('', 'file', DATA.files.ge, DATA.files.ge);
+  var versions = DATA.versions || {};
+  addNote('', 'built with', Object.keys(versions).filter(function (k) { return k !== 'node'; })
+    .map(function (k) { return k + ' ' + versions[k]; }).join(', '));
+  var counts = [];
+  if (errors) counts.push(errors + (errors === 1 ? ' problem' : ' problems'));
+  if (warnings) counts.push(warnings + (warnings === 1 ? ' warning' : ' warnings'));
+  $('details-summary').textContent = ['Details'].concat(counts).join(' · ');
+  if (errors) $('details').open = true;
+
+  // --- layout ---------------------------------------------------------------------
+  function layout() {
+    var box = stage.getBoundingClientRect();
+    var scale = Math.min((box.width - 32) / width, (box.height - 32) / height);
+    if (!(scale > 0)) scale = 0.01;
+    fit.style.width = Math.round(width * scale) + 'px';
+    fit.style.height = Math.round(height * scale) + 'px';
+    Object.keys(hosts).forEach(function (key) {
+      hosts[key].style.width = width + 'px';
+      hosts[key].style.height = height + 'px';
+      hosts[key].style.transform = 'scale(' + scale + ')';
+    });
+  }
+  window.addEventListener('resize', layout);
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(stage);
+  layout();
+
+  // A player's error can quote an image URL: shown with its userinfo and query values
+  // masked, as convert.mjs masks the details panel (redactUrl in common.mjs).
+  function maskUrls(text) {
+    return String(text).replace(/[A-Za-z][A-Za-z0-9+.-]*:\/\/[^\s"'<>]*[^\s"'<>.,;:!?)]/g, function (url) {
+      var parts = /^([^:]+:\/\/)([^\/?#]*)([^?#]*)(?:\?([^#]*))?/.exec(url);
+      var host = parts[2].indexOf('@') >= 0 ? '[REDACTED]@' + parts[2].slice(parts[2].lastIndexOf('@') + 1) : parts[2];
+      var query = (parts[4] || '').split('&').map(function (item) {
+        var at = item.indexOf('=');
+        return at < 0 ? (item ? '[REDACTED]' : item) : (at === item.length - 1 ? item : item.slice(0, at) + '=[REDACTED]');
+      }).join('&');
+      return parts[1] + host + parts[3] + (parts[4] ? '?' + query : '');
+    });
+  }
+
+  function showMessage(text, isError) {
+    text = maskUrls(text);
+    message.textContent = text;
+    message.className = isError ? 'error' : '';
+    message.hidden = false;
+    if (isError) window.__kiwibeat.error = text;
+  }
+
+  // --- renderers: each one draws the frame at a given time ---------------------------
+  function createLottie() {
+    if (!window.lottie) return Promise.reject(new Error('the Lottie player script did not load'));
+    return new Promise(function (resolve, reject) {
+      var data = JSON.parse(JSON.stringify(DATA.lottie));
+      var frames = data.op - data.ip;
+      var anim = window.lottie.loadAnimation({
+        container: hosts.lottie, renderer: 'svg', loop: false, autoplay: false, animationData: data,
+        rendererSettings: { preserveAspectRatio: 'xMidYMid meet' },
+      });
+      var timer = setTimeout(function () { reject(new Error('the Lottie animation did not load in time')); }, 20000);
+      anim.addEventListener('data_failed', function () { clearTimeout(timer); reject(new Error('the Lottie data could not be loaded')); });
+      anim.addEventListener('DOMLoaded', function () {
+        clearTimeout(timer);
+        resolve({ draw: function (t) { anim.goToAndStop(Math.min(Math.max(frames - 0.001, 0), t * data.fr), true); } });
+      });
+    });
+  }
+
+  function createGE() {
+    if (!window.ge || !window.ge.Player) return Promise.reject(new Error('the Galacean Effects player script did not load'));
+    // The GE scene is transparent: the page paints the composition's background colour,
+    // as a host page would (the Lottie file carries it as a solid layer of its own).
+    if (/^#[0-9a-f]{3,8}$/i.test(String(meta.background_color || ''))) hosts.ge.style.background = meta.background_color;
+    var failure = null;
+    var player = new window.ge.Player({
+      container: hosts.ge, interactive: false, transparentBackground: true,
+      pixelRatio: Math.min(2, window.devicePixelRatio || 1),
+      onError: function (error) { failure = error; showMessage('Galacean Effects: ' + (error && error.message || error), true); },
+    });
+    return player.loadScene(JSON.parse(JSON.stringify(DATA.ge)), { autoplay: false }).then(function () {
+      if (failure) throw failure;
+      return { draw: function (t) { player.gotoAndStop(Math.min(t, Math.max(duration - 0.001, 0))); } };
+    });
+  }
+
+  var factories = { lottie: createLottie, ge: createGE };
+  var labels = { lottie: 'Lottie', ge: 'Galacean Effects' };
+
+  // Particle layers play only in Galacean Effects: say so wherever they are not visible.
+  function updateNotice() {
+    var text = '', canSwitch = false;
+    var geReady = !!(DATA.ge && (DATA.vendor || {}).ge);
+    if (particleCount && state.renderer !== 'ge') {
+      var label = 'Particle layers (' + particleCount + ') are shown only in Galacean Effects';
+      if (geReady) { text = label + '.'; canSwitch = true; }
+      else if (particles && particles.ge_skipped) text = label + ', which was not produced: ' + particles.ge_skipped;
+      else if (!DATA.ge) text = label + ', which was not produced' + ((DATA.skipped || {}).ge ? ': ' + DATA.skipped.ge : '.');
+      else text = label + ', whose player script is not installed.';
+    }
+    $('notice-text').textContent = maskUrls(text);
+    $('notice-switch').hidden = !canSwitch;
+    $('notice').hidden = !text;
+  }
+  $('notice-switch').addEventListener('click', function () { select('ge'); });
+
+  function select(name) {
+    state.renderer = name;
+    window.__kiwibeat.renderer = name;
+    window.__kiwibeat.ready = false;
+    window.__kiwibeat.error = null;
+    Array.prototype.forEach.call(document.querySelectorAll('#renderers button'), function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.renderer === name));
+    });
+    Object.keys(hosts).forEach(function (key) { hosts[key].hidden = key !== name; });
+    updateNotice();
+    layout();
+    if (!engines[name]) {
+      showMessage('Loading ' + labels[name] + '…', false);
+      engines[name] = factories[name]();
+    }
+    engines[name].then(function (engine) {
+      if (state.renderer !== name) return;
+      message.hidden = true;
+      engine.draw(state.time);
+      window.__kiwibeat.ready = true;
+    }, function (error) {
+      if (state.renderer !== name) return;
+      showMessage(labels[name] + ': ' + (error && error.message || error), true);
+    });
+  }
+
+  // --- clock ----------------------------------------------------------------------
+  function paint() {
+    $('seek').value = duration ? state.time / duration : 0;
+    $('time').textContent = state.time.toFixed(2) + ' / ' + duration.toFixed(2) + ' s';
+    window.__kiwibeat.time = state.time;
+    var pending = engines[state.renderer];
+    if (pending) pending.then(function (engine) { if (!message.hidden && !window.__kiwibeat.error) message.hidden = true; engine.draw(state.time); }, function () {});
+  }
+  function setPlaying(on) {
+    state.playing = on && duration > 0;
+    $('play').textContent = state.playing ? 'Pause' : 'Play';
+    if (state.playing) { state.last = performance.now(); requestAnimationFrame(tick); }
+  }
+  function tick(now) {
+    if (!state.playing) return;
+    state.time += Math.max(0, now - state.last) / 1000 * state.speed;
+    state.last = now;
+    if (state.time >= duration) {
+      if (state.loop) state.time = state.time % duration;
+      else { state.time = duration; paint(); setPlaying(false); return; }
+    }
+    paint();
+    requestAnimationFrame(tick);
+  }
+  function seekTo(t) {
+    state.time = Math.min(duration, Math.max(0, t));
+    paint();
+  }
+
+  // --- controls -------------------------------------------------------------------
+  $('loop').checked = state.loop;
+  $('loop').addEventListener('change', function () { state.loop = this.checked; });
+  $('speed').addEventListener('change', function () { state.speed = Number(this.value) || 1; });
+  $('play').addEventListener('click', function () {
+    if (!state.playing && state.time >= duration) state.time = 0;
+    setPlaying(!state.playing);
+  });
+  $('seek').addEventListener('input', function () { setPlaying(false); seekTo(Number(this.value) * duration); });
+  $('renderers').addEventListener('click', function (event) {
+    var button = event.target.closest('button');
+    if (button && !button.disabled) select(button.dataset.renderer);
+  });
+  $('backdrops').addEventListener('click', function (event) {
+    var button = event.target.closest('button');
+    if (!button) return;
+    fit.dataset.backdrop = button.dataset.backdrop;
+    Array.prototype.forEach.call(document.querySelectorAll('#backdrops button'), function (b) {
+      b.setAttribute('aria-pressed', String(b === button));
+    });
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.target.closest('input, select, button, summary, a')) return;
+    var frame = 1 / (Number(meta.fps) || 30);
+    if (event.key === ' ') { event.preventDefault(); $('play').click(); }
+    else if (event.key === 'ArrowRight') { setPlaying(false); seekTo(state.time + frame); }
+    else if (event.key === 'ArrowLeft') { setPlaying(false); seekTo(state.time - frame); }
+  });
+
+  var available = ['lottie', 'ge'].filter(function (name) { return DATA[name]; });
+  Array.prototype.forEach.call(document.querySelectorAll('#renderers button'), function (b) {
+    var name = b.dataset.renderer;
+    if (!DATA[name]) { b.disabled = true; b.title = (DATA.skipped || {})[name] || 'not converted'; }
+    else if (!(DATA.vendor || {})[name]) { b.disabled = true; b.title = 'player script not installed'; }
+  });
+  var playable = available.filter(function (name) { return (DATA.vendor || {})[name]; });
+  updateNotice();
+  if (!playable.length) {
+    showMessage('Nothing to play: no converted output with an installed player.', true);
+    return;
+  }
+  $('play').disabled = false;
+  $('seek').disabled = false;
+  var wanted = new URLSearchParams(location.search).get('renderer');
+  // With particle layers, open on Galacean Effects (the only renderer that draws them).
+  var preferred = particleCount && playable.indexOf('ge') >= 0 ? 'ge' : playable[0];
+  select(playable.indexOf(wanted) >= 0 ? wanted : preferred);
+  // ?t=<seconds> opens the page paused at that time (t=0 included); without it the page plays.
+  var startParam = new URLSearchParams(location.search).get('t');
+  var startAt = startParam === null || startParam === '' ? NaN : Number(startParam);
+  if (startAt >= 0) seekTo(startAt); else setPlaying(true);
+})();
+</script>
+</body>
+</html>

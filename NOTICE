@@ -1,0 +1,36 @@
+KiwiBeat
+Copyright (c) 2026-present Ant Group Co., Ltd.
+
+This product is licensed under the MIT License (see LICENSE).
+
+Third-party software
+====================
+
+KiwiBeat itself contains no third-party source code. It depends on the packages below, which are
+installed by `pip` and `npm` and keep their own licenses.
+
+Python (runtime)
+  Pillow                      MIT-CMU (HPND)   https://github.com/python-pillow/Pillow
+  requests                    Apache-2.0       https://github.com/psf/requests
+
+Node, in `bridge/` (conversion)
+  @galacean/dsl-ir            MIT              https://github.com/galacean/design-bridge
+  @galacean/lottie-ir         MIT              https://github.com/galacean/design-bridge
+  @galacean/ge-ir             MIT              https://github.com/galacean/design-bridge
+  @galacean/animation-ir      MIT              https://github.com/galacean/design-bridge
+
+Preview pages
+  `kiwibeat convert` copies two player scripts from `bridge/node_modules` into the `vendor/` folder
+  of each preview it writes. A preview folder that you publish or pass on therefore redistributes:
+
+  lottie-web                  MIT              https://github.com/airbnb/lottie-web
+      Copyright (c) 2015 Bodymovin
+  @galacean/effects           MIT              https://github.com/galacean/effects-runtime
+      Copyright (c) 2019-present Ant Group Co., Ltd.
+      Its bundle includes:
+        libtess.js            SGI Free Software License B, version 2.0
+                              https://github.com/brendankenny/libtess.js
+        flatbuffers           Apache-2.0       https://github.com/google/flatbuffers
+
+  The license texts are in the corresponding folders under `bridge/node_modules/` after
+  `npm install`.

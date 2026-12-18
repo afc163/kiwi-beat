@@ -1,0 +1,48 @@
+{
+ "note": "cup sits under two groups: the root zooms to 1.12 about its centre and the inner one bobs up 20 px. cup is on its box in the groups' first authored state (placed); at rest it is 25 px off. Nothing to repair.",
+ "request": {
+  "layer_urls": ["https://example.com/layout/cup.png"], "layer_positions": [[200, 200, 60, 60]],
+  "canvas_size": [500, 500]
+ },
+ "dsl": {
+  "meta": {"duration": 3, "fps": 30, "width": 500, "height": 500},
+  "layers": [
+   {
+    "id": "scene", "type": "null", "width": 500, "height": 500, "position": {"a": false, "value": [250, 250, 0]},
+    "anchor": {"a": false, "value": [250, 250, 0]},
+    "scale": {
+     "a": true,
+     "animation": [
+      {"t": [0, 1], "start": [1, 1, 1], "end": [1.12, 1.12, 1], "easing": [0.42, 0, 0.58, 1]},
+      {"t": [1, 3], "start": [1.12, 1.12, 1], "end": [1.12, 1.12, 1], "easing": [0, 0, 1, 1]}
+     ]
+    },
+    "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+    "children": [
+     {
+      "id": "shelf", "type": "null", "width": 300, "height": 200,
+      "position": {
+       "a": true,
+       "animation": [
+        {"t": [0, 1], "start": [100, 100, 1], "end": [100, 80, 1], "easing": [0, 0, 0.58, 1]},
+        {"t": [1, 3], "start": [100, 80, 1], "end": [100, 80, 1], "easing": [0, 0, 1, 1]}
+       ]
+      },
+      "anchor": {"a": false, "value": [0, 0, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+      "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+      "children": [
+       {
+        "id": "cup", "type": "layer", "width": 60, "height": 60, "position": {"a": false, "value": [130, 130, 1]},
+        "anchor": {"a": false, "value": [30, 30, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+        "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+        "asset": {"source": "user", "url": "https://example.com/layout/cup.png"}, "parent": "shelf"
+       }
+      ],
+      "parent": "scene"
+     }
+    ]
+   }
+  ]
+ },
+ "expected": {"edits": [], "declined": [], "never_reaching_before": [], "never_reaching_after": []}
+}

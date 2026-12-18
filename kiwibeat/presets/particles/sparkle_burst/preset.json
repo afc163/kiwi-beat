@@ -1,0 +1,94 @@
+{
+  "id": "sparkle_burst",
+  "title": "Sparkle burst",
+  "description": "A small firework of golden star dust bursts from one point, with a few larger four-pointed glints; it bursts again every 1.6 seconds. Local, 400 x 400 area.",
+  "use_cases": [
+    "highlighting a button, a price, a badge or a prize",
+    "a reveal moment on a product or a logo",
+    "repeated attention cue on one spot"
+  ],
+  "default_size": [750, 1000],
+  "authoring_bounds": [175, 250, 400, 400],
+  "scaling_note": "Authored on 750x1000 as a 400x400 area around one point (375, 450). design-bridge places the source by the layer box (one uniform scale, box / authoring_bounds; time is not scaled) and applies its sprite-size compensation (a box that is small for its canvas gets enlarged sprites). Rendered checks: on a 375x500 or 1125x1500 canvas with the box scaled by the same 0.5x / 1.5x, the bursts match the authored ones at display size (size factor 1). On a 750x1000 canvas a 200x200 box halves the burst radius but keeps the sprites at their authored pixel size (factor 2), so the burst looks denser; a 600x600 box makes radius and sprites 1.5x. Safe from about 200 to 600 px boxes on a canvas about 750 px wide; move it freely, particles may overflow the box a little.",
+  "ge_source": "source.ge.json",
+  "ge_version": "3.9",
+  "bindings": {
+    "kb_sparkle_burst_sparks": "kb-sparkle_burst-item-sparks",
+    "kb_sparkle_burst_glints": "kb-sparkle_burst-item-glints"
+  },
+  "texture_fills": {
+    "kb-sparkle_burst-particle-sparks": 0.098817,
+    "kb-sparkle_burst-particle-glints": 0.067281
+  },
+  "particle_effect": {
+    "motion_profile": {
+      "behavior_summary": "Golden star dust and a few large glints burst outward from one point, slow down, sag slightly and fade; the burst repeats every 1.6 s",
+      "entry_side": "the centre of the area (one point)",
+      "motion_direction": "radially outward in all directions, then slightly downward",
+      "motion_scope": "a round area about 400 px across around the burst point",
+      "emission_pattern": "repeating bursts (every 1.6 s until the end)"
+    },
+    "particle_layers": [
+      {
+        "id": "kb_sparkle_burst_sparks",
+        "name": "sparks",
+        "type": "particle",
+        "width": 400,
+        "height": 400,
+        "description": {
+          "self": "tiny golden and warm white sparks",
+          "composite": "star dust bursting out from the centre point"
+        },
+        "position": {"a": false, "value": [375, 450, 10]},
+        "particle": {
+          "shape": {
+            "type": 4,
+            "shape": "Circle",
+            "arcMode": 0,
+            "alignSpeedDirection": false,
+            "upDirection": [0, 0, 1],
+            "radius": 0.05,
+            "arc": 360
+          },
+          "options": {"maxCount": 70, "startLifetime": [4, [1, 1.5]]},
+          "emission": {
+            "rateOverTime": [0, 0],
+            "bursts": [
+              {"time": 0, "count": 55, "cycles": 0, "interval": 1.6}
+            ]
+          }
+        }
+      },
+      {
+        "id": "kb_sparkle_burst_glints",
+        "name": "glints",
+        "type": "particle",
+        "width": 400,
+        "height": 400,
+        "description": {
+          "self": "four-pointed twinkling glints",
+          "composite": "a few large glints flashing in the middle of the burst"
+        },
+        "position": {"a": false, "value": [375, 450, 10]},
+        "particle": {
+          "shape": {
+            "type": 4,
+            "shape": "Circle",
+            "arcMode": 0,
+            "alignSpeedDirection": false,
+            "upDirection": [0, 0, 1],
+            "radius": 0.12,
+            "arc": 360
+          },
+          "options": {"maxCount": 16, "startLifetime": [4, [0.9, 1.4]]},
+          "emission": {
+            "rateOverTime": [0, 0],
+            "bursts": [
+              {"time": 0.05, "count": 10, "cycles": 0, "interval": 1.6}
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

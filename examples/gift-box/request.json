@@ -1,0 +1,9 @@
+{
+  "text": "A gift box drops in and bounces, six gold coins burst out of it and float, four stars twinkle around, a headline 'Open the gift' fades in above and a 'Claim now' button slides up from the bottom. Loop cleanly.",
+  "layer_urls": ["img/bg.png", "img/gift.png",
+                 "img/coin.png", "img/coin.png", "img/coin.png", "img/coin.png", "img/coin.png", "img/coin.png",
+                 "img/star.png", "img/star.png", "img/star.png", "img/star.png",
+                 "img/button.png"],
+  "canvas_size": [750, 1000],
+  "duration_hint": 4
+}

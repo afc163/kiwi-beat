@@ -1,0 +1,38 @@
+{
+ "note": "Boxes at the top-left and bottom-right canvas corners written by their top-left under a centre anchor, so both layers render partly off canvas: anchor_pair_tl shifts title by (200, 50) and suitcase by (100, 100); boxes touching the canvas edge count as inside.",
+ "request": {
+  "layer_urls": ["https://example.com/layout/title.png", "https://example.com/layout/suitcase.png"],
+  "layer_positions": [[0, 0, 400, 100], [600, 200, 200, 200]], "canvas_size": [800, 400]
+ },
+ "dsl": {
+  "meta": {"duration": 3, "fps": 30, "width": 800, "height": 400},
+  "layers": [
+   {
+    "id": "title", "type": "layer", "width": 400, "height": 100,
+    "position": {
+     "a": true,
+     "animation": [
+      {"t": [0, 0.5], "start": [0, -40, 1], "end": [0, 0, 1], "easing": [0, 0, 0.58, 1]},
+      {"t": [0.5, 3], "start": [0, 0, 1], "end": [0, 0, 1], "easing": [0, 0, 1, 1]}
+     ]
+    },
+    "anchor": {"a": false, "value": [200, 50, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+    "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+    "asset": {"source": "user", "url": "https://example.com/layout/title.png"}
+   },
+   {
+    "id": "suitcase", "type": "layer", "width": 200, "height": 200, "position": {"a": false, "value": [600, 200, 2]},
+    "anchor": {"a": false, "value": [100, 100, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+    "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+    "asset": {"source": "user", "url": "https://example.com/layout/suitcase.png"}
+   }
+  ]
+ },
+ "expected": {
+  "edits": [
+   {"layer": "title", "rule": "anchor_pair_tl", "delta": [200.0, 50.0]},
+   {"layer": "suitcase", "rule": "anchor_pair_tl", "delta": [100.0, 100.0]}
+  ],
+  "declined": [], "never_reaching_before": ["suitcase", "title"], "never_reaching_after": []
+ }
+}

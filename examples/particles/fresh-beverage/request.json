@@ -1,0 +1,23 @@
+{
+  "text": "A calm, fresh seamless loop for this soda poster, 5 seconds. The bottle floats gently, the ice cube bobs and turns a little next to it, and the TRY FRESH button breathes with its label. Bubbles rise over the whole scene, behind the bottle and the button. The background and the dark vignette with the lime slice stay completely still.",
+  "layer_urls": [
+    "layers/00-background.jpg",
+    "layers/01-foreground.png",
+    "layers/02-foreground.png",
+    "layers/03-foreground.png",
+    "layers/04-foreground.png",
+    "layers/05-foreground.png"
+  ],
+  "layer_positions": [
+    [0, 0, 1024, 1024],
+    [0, 0, 1024, 1024],
+    [677, 437, 137, 139],
+    [423, 146, 178, 655],
+    [346, 865, 332, 99],
+    [401, 893, 220, 31]
+  ],
+  "canvas_size": [1024, 1024],
+  "preserve_layer_order": false,
+  "particle_effects": [{"preset": "bubbles"}],
+  "duration_hint": 5
+}

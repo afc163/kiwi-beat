@@ -1,0 +1,29 @@
+{
+ "note": "banner drops from above and rests with its position on its box centre (200, 150) under a top-centre anchor, i.e. 150 px too low; on the way down it passes through its box (min error ~0). The witness decides: anchor_pair_centre shifts it by (0, -150); it is never 'never reaching'.",
+ "request": {
+  "layer_urls": ["https://example.com/layout/banner.png"], "layer_positions": [[150, 0, 100, 300]],
+  "canvas_size": [400, 600]
+ },
+ "dsl": {
+  "meta": {"duration": 3, "fps": 30, "width": 400, "height": 600},
+  "layers": [
+   {
+    "id": "banner", "type": "layer", "width": 100, "height": 300,
+    "position": {
+     "a": true,
+     "animation": [
+      {"t": [0, 1], "start": [200, -150, 1], "end": [200, 150, 1], "easing": [0, 0, 1, 1]},
+      {"t": [1, 3], "start": [200, 150, 1], "end": [200, 150, 1], "easing": [0, 0, 1, 1]}
+     ]
+    },
+    "anchor": {"a": false, "value": [50, 0, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+    "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+    "asset": {"source": "user", "url": "https://example.com/layout/banner.png"}
+   }
+  ]
+ },
+ "expected": {
+  "edits": [{"layer": "banner", "rule": "anchor_pair_centre", "delta": [0.0, -150.0]}], "declined": [],
+  "never_reaching_before": [], "never_reaching_after": []
+ }
+}

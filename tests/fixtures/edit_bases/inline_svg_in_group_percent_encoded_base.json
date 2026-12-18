@@ -1,0 +1,58 @@
+{
+ "note": "Edit base with a self-drawn SVG panel nested in a group and returned as a percent-encoded data:image/svg+xml;charset=utf-8 URI, next to ordinary images.",
+ "meta": {
+  "name": "Inline SVG sample", "duration": 2, "fps": 30, "width": 320, "height": 180, "loop": false,
+  "background_color": null
+ },
+ "layers": [
+  {
+   "id": "panel_group", "name": "panel_group", "type": "null", "width": 320, "height": 180,
+   "description": {"self": "panel_group", "composite": ""}, "parent": null, "time_range": [0, 2],
+   "position": {"a": false, "value": [160, 90, 0]}, "anchor": {"a": false, "value": [160, 90, 0]},
+   "scale": {"a": false, "value": [1, 1, 1]}, "rotation": {"a": false, "value": [0, 0, 0]},
+   "opacity": {"a": false, "value": 1},
+   "children": [
+    {
+     "id": "panel", "name": "panel", "type": "layer", "width": 320, "height": 180,
+     "description": {"self": "panel", "composite": ""}, "parent": "panel_group", "time_range": [0, 2],
+     "position": {"a": false, "value": [160, 90, 0]}, "anchor": {"a": false, "value": [160, 90, 0]},
+     "scale": {"a": false, "value": [1, 1, 1]}, "rotation": {"a": false, "value": [0, 0, 0]},
+     "opacity": {
+      "a": true,
+      "animation": [
+       {"t": [0, 0.5], "start": [0], "end": [1], "easing": [0.42, 0, 0.58, 1]},
+       {"t": [0.5, 2], "start": [1], "end": [1], "easing": [0.42, 0, 0.58, 1]}
+      ]
+     },
+     "asset": {
+      "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20320%20180%27%20width%3D%27320%27%20height%3D%27180%27%3E%3Crect%20width%3D%27320%27%20height%3D%27180%27%20rx%3D%2716%27%20fill%3D%27%23F4F4F4%27%2F%3E%3C%2Fsvg%3E",
+      "source": "user", "prompt": "plain rounded panel"
+     },
+     "children": []
+    },
+    {
+     "id": "logo", "name": "logo", "type": "layer", "width": 120, "height": 60,
+     "description": {"self": "logo", "composite": ""}, "parent": "panel_group", "time_range": [0, 2],
+     "position": {"a": false, "value": [160, 90, 1]}, "anchor": {"a": false, "value": [60, 30, 0]},
+     "scale": {
+      "a": true,
+      "animation": [
+       {"t": [0, 0.4], "start": [0.6, 0.6, 1], "end": [1, 1, 1], "easing": [0.42, 0, 0.58, 1]},
+       {"t": [0.4, 2], "start": [1, 1, 1], "end": [1, 1, 1], "easing": [0.42, 0, 0.58, 1]}
+      ]
+     },
+     "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+     "asset": {"url": "https://example.com/edit_base/logo.png", "source": "user", "prompt": ""}, "children": []
+    }
+   ]
+  },
+  {
+   "id": "button", "name": "button", "type": "layer", "width": 140, "height": 40,
+   "description": {"self": "button", "composite": ""}, "parent": null, "time_range": [0, 2],
+   "position": {"a": false, "value": [160, 150, 2]}, "anchor": {"a": false, "value": [70, 20, 0]},
+   "scale": {"a": false, "value": [1, 1, 1]}, "rotation": {"a": false, "value": [0, 0, 0]},
+   "opacity": {"a": false, "value": 1},
+   "asset": {"url": "https://example.com/edit_base/button.png", "source": "user", "prompt": ""}, "children": []
+  }
+ ]
+}

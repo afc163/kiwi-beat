@@ -1,0 +1,27 @@
+{
+ "note": "card is 150x200 for a 120x160 box with its top-left on the box (placed: the offset rules do not look at size); without image_sizes nothing fits it, and its centre stays 21-25 px from the box centre.",
+ "request": {
+  "layer_urls": ["https://example.com/layout/card.png"], "layer_positions": [[100, 50, 120, 160]],
+  "canvas_size": [500, 300]
+ },
+ "dsl": {
+  "meta": {"duration": 3, "fps": 30, "width": 500, "height": 300},
+  "layers": [
+   {
+    "id": "card", "type": "layer", "width": 150, "height": 200,
+    "position": {
+     "a": true,
+     "animation": [
+      {"t": [0, 0.3], "start": [175, 150, 1], "end": [175, 145, 1], "easing": [0, 0, 0.58, 1]},
+      {"t": [0.3, 0.6], "start": [175, 145, 1], "end": [175, 150, 1], "easing": [0.42, 0, 1, 1]},
+      {"t": [0.6, 3], "start": [175, 150, 1], "end": [175, 150, 1], "easing": [0, 0, 1, 1]}
+     ]
+    },
+    "anchor": {"a": false, "value": [75, 100, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+    "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+    "asset": {"source": "user", "url": "https://example.com/layout/card.png"}
+   }
+  ]
+ },
+ "expected": {"edits": [], "declined": [], "never_reaching_before": ["card"], "never_reaching_after": ["card"]}
+}

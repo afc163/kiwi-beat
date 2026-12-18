@@ -1,0 +1,41 @@
+{
+ "note": "rays (scaled 1.1) rests 30 px below its full-canvas box; leaf_a and leaf_b fall with x 15 px and 30 px right of their boxes. No reading explains any of them (x is neither the box edge nor its middle under the other convention), so nothing is repaired; leaf_a passes within 15 px, rays and leaf_b never within 20 px.",
+ "request": {
+  "layer_urls": [
+   "https://example.com/layout/rays.png", "https://example.com/layout/leaf_a.png",
+   "https://example.com/layout/leaf_b.png"
+  ],
+  "layer_positions": [[0, 0, 400, 600], [100, 200, 40, 40], [260, 300, 40, 40]], "canvas_size": [400, 600]
+ },
+ "dsl": {
+  "meta": {"duration": 3, "fps": 30, "width": 400, "height": 600},
+  "layers": [
+   {
+    "id": "rays", "type": "layer", "width": 400, "height": 600, "position": {"a": false, "value": [200, 330, 0]},
+    "anchor": {"a": false, "value": [200, 300, 0]}, "scale": {"a": false, "value": [1.1, 1.1, 1]},
+    "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+    "asset": {"source": "user", "url": "https://example.com/layout/rays.png"}
+   },
+   {
+    "id": "leaf_a", "type": "layer", "width": 40, "height": 40,
+    "position": {"a": true, "animation": [{"t": [0, 3], "start": [135, -40, 1], "end": [135, 640, 1], "easing": [0.42, 0, 1, 1]}]},
+    "anchor": {"a": false, "value": [20, 20, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+    "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+    "asset": {"source": "user", "url": "https://example.com/layout/leaf_a.png"}
+   },
+   {
+    "id": "leaf_b", "type": "layer", "width": 40, "height": 40,
+    "position": {
+     "a": true,
+     "animation": [{"t": [0, 3], "start": [310, -40, 2], "end": [310, 640, 2], "easing": [0.42, 0, 0.58, 1]}]
+    },
+    "anchor": {"a": false, "value": [20, 20, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+    "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+    "asset": {"source": "user", "url": "https://example.com/layout/leaf_b.png"}
+   }
+  ]
+ },
+ "expected": {
+  "edits": [], "declined": [], "never_reaching_before": ["leaf_b", "rays"], "never_reaching_after": ["leaf_b", "rays"]
+ }
+}

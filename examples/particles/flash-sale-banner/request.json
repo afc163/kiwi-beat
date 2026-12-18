@@ -1,0 +1,23 @@
+{
+  "text": "An always-on flash-sale feed banner, 4 seconds, seamless loop with the full layout visible from frame 0. The headphones hover smoothly with a subtle lagging tilt; the GRAB DEAL button beats like a heart with a sparkle burst around it on each beat; the 50% OFF badge gives a restrained answering tick between the button's beats. Confetti falls behind everything. Text stays on its badge and button; the background stays still.",
+  "layer_urls": [
+    "layers/00-background.jpg",
+    "layers/01-foreground.png",
+    "layers/02-foreground.png",
+    "layers/03-foreground.png",
+    "layers/04-foreground.png",
+    "layers/05-foreground.png"
+  ],
+  "layer_positions": [
+    [0, 0, 1344, 756],
+    [494, 149, 364, 464],
+    [908, 323, 353, 111],
+    [951, 359, 267, 39],
+    [89, 207, 345, 344],
+    [168, 310, 188, 152]
+  ],
+  "canvas_size": [1344, 756],
+  "preserve_layer_order": false,
+  "particle_effects": [{"preset": "confetti"}, {"preset": "sparkle_burst"}],
+  "duration_hint": 4
+}

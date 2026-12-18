@@ -1,0 +1,39 @@
+{
+ "note": "The group slides up 30 px while fading in; stars rests 26 px below its box after the slide, passes within a few px of it during the fade-in, and no authored value pairs with its box under any convention: unexplained, nothing proposed or declined.",
+ "request": {
+  "layer_urls": ["https://example.com/layout/stars.png"], "layer_positions": [[0, 0, 400, 300]],
+  "canvas_size": [400, 300]
+ },
+ "dsl": {
+  "meta": {"duration": 3, "fps": 30, "width": 400, "height": 300},
+  "layers": [
+   {
+    "id": "sky", "type": "null", "width": 400, "height": 300,
+    "position": {
+     "a": true,
+     "animation": [
+      {"t": [0, 1], "start": [200, 150, 0], "end": [200, 120, 0], "easing": [0, 0, 0.58, 1]},
+      {"t": [1, 3], "start": [200, 120, 0], "end": [200, 120, 0], "easing": [0, 0, 1, 1]}
+     ]
+    },
+    "anchor": {"a": false, "value": [200, 150, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+    "rotation": {"a": false, "value": [0, 0, 0]},
+    "opacity": {
+     "a": true,
+     "animation": [
+      {"t": [0, 1], "start": [0], "end": [1], "easing": [0, 0, 1, 1]},
+      {"t": [1, 3], "start": [1], "end": [1], "easing": [0, 0, 1, 1]}
+     ]
+    },
+    "children": [
+     {
+      "id": "stars", "type": "layer", "width": 400, "height": 300, "position": {"a": false, "value": [200, 154, 1]},
+      "anchor": {"a": false, "value": [200, 150, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+      "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+      "asset": {"source": "user", "url": "https://example.com/layout/stars.png"}, "parent": "sky"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,312 @@
+{
+  "version": "3.9",
+  "playerVersion": {"web": "2.0.0", "native": "0.0.1"},
+  "type": "ge",
+  "compositionId": "kb-confetti-composition",
+  "images": [
+    {
+      "url": "textures/ribbon.png",
+      "renderLevel": "B+",
+      "id": "kb-confetti-image-ribbon"
+    },
+    {
+      "url": "textures/paper.png",
+      "renderLevel": "B+",
+      "id": "kb-confetti-image-paper"
+    }
+  ],
+  "textures": [
+    {
+      "source": {"id": "kb-confetti-image-ribbon"},
+      "flipY": true,
+      "id": "kb-confetti-texture-ribbon",
+      "dataType": "Texture"
+    },
+    {
+      "source": {"id": "kb-confetti-image-paper"},
+      "flipY": true,
+      "id": "kb-confetti-texture-paper",
+      "dataType": "Texture"
+    }
+  ],
+  "shapes": [],
+  "plugins": [],
+  "requires": [],
+  "bins": [],
+  "compositions": [
+    {
+      "id": "kb-confetti-composition",
+      "name": "confetti",
+      "duration": 6,
+      "startTime": 0,
+      "endBehavior": 5,
+      "previewSize": [750, 1000],
+      "camera": {
+        "fov": 60,
+        "far": 40,
+        "near": 0.1,
+        "clipMode": 1,
+        "position": [0, 0, 8],
+        "rotation": [0, 0, 0]
+      },
+      "items": [
+        {"id": "kb-confetti-item-ribbons"},
+        {"id": "kb-confetti-item-paper"}
+      ],
+      "components": [
+        {"id": "kb-confetti-compositioncomponent"}
+      ],
+      "children": [
+        {"id": "kb-confetti-item-ribbons"},
+        {"id": "kb-confetti-item-paper"}
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "kb-confetti-item-ribbons",
+      "name": "ribbons",
+      "duration": 6,
+      "type": "2",
+      "visible": true,
+      "endBehavior": 0,
+      "delay": 0,
+      "renderLevel": "B+",
+      "transform": {
+        "position": {"x": 0, "y": 6.7742, "z": 0},
+        "eulerHint": {"x": 0, "y": 0, "z": 0},
+        "scale": {"x": 1, "y": 1, "z": 1}
+      },
+      "components": [
+        {"id": "kb-confetti-particle-ribbons"}
+      ],
+      "dataType": "VFXItemData",
+      "children": []
+    },
+    {
+      "id": "kb-confetti-item-paper",
+      "name": "paper",
+      "duration": 6,
+      "type": "2",
+      "visible": true,
+      "endBehavior": 0,
+      "delay": 0,
+      "renderLevel": "B+",
+      "transform": {
+        "position": {"x": 0, "y": 6.7742, "z": 0},
+        "eulerHint": {"x": 0, "y": 0, "z": 0},
+        "scale": {"x": 1, "y": 1, "z": 1}
+      },
+      "components": [
+        {"id": "kb-confetti-particle-paper"}
+      ],
+      "dataType": "VFXItemData",
+      "children": []
+    }
+  ],
+  "components": [
+    {
+      "options": {
+        "startColor": [
+          13,
+          [
+            [0.95, 0.27, 0.35, 1],
+            [1, 0.77, 0.2, 1],
+            [0.18, 0.74, 0.68, 1],
+            [0.3, 0.52, 0.96, 1],
+            [0.98, 0.47, 0.72, 1],
+            [0.52, 0.8, 0.32, 1]
+          ]
+        ],
+        "maxCount": 56,
+        "startLifetime": [4, [4.5, 5.5]],
+        "startDelay": [0, 0],
+        "startSize": [4, [0.26, 0.38]],
+        "sizeAspect": [0, 0.5],
+        "start3DSize": false,
+        "looping": true,
+        "startRotationZ": [4, [0, 360]]
+      },
+      "renderer": {
+        "renderMode": 1,
+        "texture": {"id": "kb-confetti-texture-ribbon"},
+        "blending": 0,
+        "side": 1032,
+        "occlusion": false,
+        "transparentOcclusion": false,
+        "anchor": [0, 0]
+      },
+      "shape": {
+        "arcMode": 0,
+        "alignSpeedDirection": false,
+        "upDirection": [0, 0, 1],
+        "type": 6,
+        "width": 9.8534,
+        "height": 0.739
+      },
+      "emission": {"rateOverTime": [0, 8], "bursts": [], "burstOffsets": []},
+      "positionOverLifetime": {
+        "asMovement": false,
+        "gravity": [0, -0.3, 0],
+        "gravityOverLifetime": [0, 1],
+        "linearX": [4, [-0.5, 0.5]],
+        "linearY": [4, [-3.6, -2.4]]
+      },
+      "colorOverLifetime": {"opacity": [21, [[4, [0, 0]], [4, [0.05, 1]], [4, [0.92, 1]], [4, [1, 0]]]]},
+      "rotationOverLifetime": {
+        "asRotation": false,
+        "separateAxes": true,
+        "x": [4, [-300, 300]],
+        "y": [0, 0],
+        "z": [4, [-120, 120]]
+      },
+      "id": "kb-confetti-particle-ribbons",
+      "item": {"id": "kb-confetti-item-ribbons"},
+      "dataType": "ParticleSystem"
+    },
+    {
+      "options": {
+        "startColor": [
+          13,
+          [
+            [0.95, 0.27, 0.35, 1],
+            [1, 0.77, 0.2, 1],
+            [0.18, 0.74, 0.68, 1],
+            [0.3, 0.52, 0.96, 1],
+            [0.98, 0.47, 0.72, 1],
+            [0.52, 0.8, 0.32, 1]
+          ]
+        ],
+        "maxCount": 96,
+        "startLifetime": [4, [5, 6]],
+        "startDelay": [0, 0],
+        "startSize": [4, [0.26, 0.4]],
+        "sizeAspect": [0, 1],
+        "start3DSize": false,
+        "looping": true,
+        "startRotationZ": [4, [0, 360]]
+      },
+      "renderer": {
+        "renderMode": 1,
+        "texture": {"id": "kb-confetti-texture-paper"},
+        "blending": 0,
+        "side": 1032,
+        "occlusion": false,
+        "transparentOcclusion": false,
+        "anchor": [0, 0]
+      },
+      "shape": {
+        "arcMode": 0,
+        "alignSpeedDirection": false,
+        "upDirection": [0, 0, 1],
+        "type": 6,
+        "width": 9.8534,
+        "height": 0.739
+      },
+      "emission": {"rateOverTime": [0, 14], "bursts": [], "burstOffsets": []},
+      "positionOverLifetime": {
+        "asMovement": false,
+        "gravity": [0, -0.3, 0],
+        "gravityOverLifetime": [0, 1],
+        "linearX": [4, [-0.6, 0.6]],
+        "linearY": [4, [-3, -2]]
+      },
+      "colorOverLifetime": {"opacity": [21, [[4, [0, 0]], [4, [0.05, 1]], [4, [0.92, 1]], [4, [1, 0]]]]},
+      "rotationOverLifetime": {
+        "asRotation": false,
+        "separateAxes": true,
+        "x": [4, [-360, 360]],
+        "y": [4, [-200, 200]],
+        "z": [4, [-180, 180]]
+      },
+      "textureSheetAnimation": {
+        "col": 2,
+        "row": 2,
+        "total": 4,
+        "animate": false,
+        "cycles": [0, 1],
+        "animationDelay": [0, 0],
+        "animationDuration": [0, 1]
+      },
+      "id": "kb-confetti-particle-paper",
+      "item": {"id": "kb-confetti-item-paper"},
+      "dataType": "ParticleSystem"
+    },
+    {
+      "id": "kb-confetti-compositioncomponent",
+      "dataType": "CompositionComponent",
+      "timelineAsset": {"id": "kb-confetti-timeline-asset-1"},
+      "sceneBindings": [
+        {
+          "key": {"id": "kb-confetti-object-binding-track-1"},
+          "value": {"id": "kb-confetti-item-ribbons"}
+        },
+        {
+          "key": {"id": "kb-confetti-object-binding-track-2"},
+          "value": {"id": "kb-confetti-item-paper"}
+        }
+      ],
+      "item": {"id": "kb-confetti-composition"}
+    }
+  ],
+  "materials": [],
+  "shaders": [],
+  "geometries": [],
+  "animations": [],
+  "miscs": [
+    {
+      "tracks": [
+        {"id": "kb-confetti-object-binding-track-1"},
+        {"id": "kb-confetti-object-binding-track-2"}
+      ],
+      "id": "kb-confetti-timeline-asset-1",
+      "dataType": "TimelineAsset"
+    },
+    {
+      "id": "kb-confetti-activation-track-1",
+      "dataType": "ActivationTrack",
+      "children": [],
+      "clips": [
+        {"id": "kb-confetti-activation-playable-asset-1"}
+      ]
+    },
+    {
+      "id": "kb-confetti-object-binding-track-1",
+      "dataType": "ObjectBindingTrack",
+      "children": [
+        {"id": "kb-confetti-activation-track-1"}
+      ],
+      "clips": []
+    },
+    {
+      "id": "kb-confetti-activation-track-2",
+      "dataType": "ActivationTrack",
+      "children": [],
+      "clips": [
+        {"id": "kb-confetti-activation-playable-asset-2"}
+      ]
+    },
+    {
+      "id": "kb-confetti-object-binding-track-2",
+      "dataType": "ObjectBindingTrack",
+      "children": [
+        {"id": "kb-confetti-activation-track-2"}
+      ],
+      "clips": []
+    },
+    {
+      "id": "kb-confetti-activation-playable-asset-1",
+      "dataType": "ActivationPlayableAsset",
+      "start": 0,
+      "duration": 6,
+      "endBehavior": 0
+    },
+    {
+      "id": "kb-confetti-activation-playable-asset-2",
+      "dataType": "ActivationPlayableAsset",
+      "start": 0,
+      "duration": 6,
+      "endBehavior": 0
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "version": "3.9",
+  "playerVersion": {"web": "2.0.0", "native": "0.0.1"},
+  "type": "ge",
+  "compositionId": "kb-bubbles-composition",
+  "images": [
+    {
+      "url": "textures/bubble.png",
+      "renderLevel": "B+",
+      "id": "kb-bubbles-image-bubble"
+    },
+    {
+      "url": "textures/speck.png",
+      "renderLevel": "B+",
+      "id": "kb-bubbles-image-speck"
+    }
+  ],
+  "textures": [
+    {
+      "source": {"id": "kb-bubbles-image-bubble"},
+      "flipY": true,
+      "id": "kb-bubbles-texture-bubble",
+      "dataType": "Texture"
+    },
+    {
+      "source": {"id": "kb-bubbles-image-speck"},
+      "flipY": true,
+      "id": "kb-bubbles-texture-speck",
+      "dataType": "Texture"
+    }
+  ],
+  "shapes": [],
+  "plugins": [],
+  "requires": [],
+  "bins": [],
+  "compositions": [
+    {
+      "id": "kb-bubbles-composition",
+      "name": "bubbles",
+      "duration": 5,
+      "startTime": 0,
+      "endBehavior": 5,
+      "previewSize": [750, 1000],
+      "camera": {
+        "fov": 60,
+        "far": 40,
+        "near": 0.1,
+        "clipMode": 1,
+        "position": [0, 0, 8],
+        "rotation": [0, 0, 0]
+      },
+      "items": [
+        {"id": "kb-bubbles-item-bubbles"},
+        {"id": "kb-bubbles-item-specks"}
+      ],
+      "components": [
+        {"id": "kb-bubbles-compositioncomponent"}
+      ],
+      "children": [
+        {"id": "kb-bubbles-item-bubbles"},
+        {"id": "kb-bubbles-item-specks"}
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "kb-bubbles-item-bubbles",
+      "name": "bubbles",
+      "duration": 5,
+      "type": "2",
+      "visible": true,
+      "endBehavior": 0,
+      "delay": 0,
+      "renderLevel": "B+",
+      "transform": {
+        "position": {"x": 0, "y": -5.8505, "z": 0},
+        "eulerHint": {"x": 0, "y": 0, "z": 0},
+        "scale": {"x": 1, "y": 1, "z": 1}
+      },
+      "components": [
+        {"id": "kb-bubbles-particle-bubbles"}
+      ],
+      "dataType": "VFXItemData",
+      "children": []
+    },
+    {
+      "id": "kb-bubbles-item-specks",
+      "name": "specks",
+      "duration": 5,
+      "type": "2",
+      "visible": true,
+      "endBehavior": 0,
+      "delay": 0,
+      "renderLevel": "B+",
+      "transform": {
+        "position": {"x": 0, "y": -0.9853, "z": 0},
+        "eulerHint": {"x": 0, "y": 0, "z": 0},
+        "scale": {"x": 1, "y": 1, "z": 1}
+      },
+      "components": [
+        {"id": "kb-bubbles-particle-specks"}
+      ],
+      "dataType": "VFXItemData",
+      "children": []
+    }
+  ],
+  "components": [
+    {
+      "options": {
+        "startColor": [8, [1, 1, 1, 1]],
+        "maxCount": 48,
+        "startLifetime": [4, [4.5, 6]],
+        "startDelay": [0, 0],
+        "startSize": [4, [0.32, 0.7]],
+        "sizeAspect": [0, 1],
+        "start3DSize": false,
+        "looping": true
+      },
+      "renderer": {
+        "renderMode": 0,
+        "texture": {"id": "kb-bubbles-texture-bubble"},
+        "blending": 0,
+        "side": 1032,
+        "occlusion": false,
+        "transparentOcclusion": false,
+        "anchor": [0, 0]
+      },
+      "shape": {
+        "arcMode": 0,
+        "alignSpeedDirection": false,
+        "upDirection": [0, 0, 1],
+        "type": 8,
+        "width": 8.6218
+      },
+      "emission": {"rateOverTime": [0, 6], "bursts": [], "burstOffsets": []},
+      "positionOverLifetime": {
+        "asMovement": false,
+        "gravity": [0, 0, 0],
+        "gravityOverLifetime": [0, 1],
+        "startSpeed": [4, [1.4, 2.4]],
+        "linearX": [4, [-0.25, 0.25]]
+      },
+      "sizeOverLifetime": {"size": [21, [[4, [0, 0.75]], [4, [1, 1.1]]]]},
+      "colorOverLifetime": {"opacity": [21, [[4, [0, 0]], [4, [0.1, 0.85]], [4, [0.7, 0.75]], [4, [1, 0]]]]},
+      "id": "kb-bubbles-particle-bubbles",
+      "item": {"id": "kb-bubbles-item-bubbles"},
+      "dataType": "ParticleSystem"
+    },
+    {
+      "options": {
+        "startColor": [13, [[1, 0.82, 0.42, 1], [0.62, 0.84, 1, 1], [1, 1, 1, 1]]],
+        "maxCount": 48,
+        "startLifetime": [4, [2.5, 4]],
+        "startDelay": [0, 0],
+        "startSize": [4, [0.1, 0.22]],
+        "sizeAspect": [0, 1],
+        "start3DSize": false,
+        "looping": true
+      },
+      "renderer": {
+        "renderMode": 0,
+        "texture": {"id": "kb-bubbles-texture-speck"},
+        "blending": 0,
+        "side": 1032,
+        "occlusion": false,
+        "transparentOcclusion": false,
+        "anchor": [0, 0]
+      },
+      "shape": {
+        "arcMode": 0,
+        "alignSpeedDirection": false,
+        "upDirection": [0, 0, 1],
+        "type": 6,
+        "width": 8.3754,
+        "height": 9.3608
+      },
+      "emission": {"rateOverTime": [0, 9], "bursts": [], "burstOffsets": []},
+      "positionOverLifetime": {
+        "asMovement": false,
+        "gravity": [0, 0, 0],
+        "gravityOverLifetime": [0, 1],
+        "linearX": [4, [-0.15, 0.15]],
+        "linearY": [4, [0.3, 0.7]]
+      },
+      "colorOverLifetime": {
+        "opacity": [21, [[4, [0, 0]], [4, [0.25, 1]], [4, [0.5, 0.35]], [4, [0.75, 1]], [4, [1, 0]]]]
+      },
+      "id": "kb-bubbles-particle-specks",
+      "item": {"id": "kb-bubbles-item-specks"},
+      "dataType": "ParticleSystem"
+    },
+    {
+      "id": "kb-bubbles-compositioncomponent",
+      "dataType": "CompositionComponent",
+      "timelineAsset": {"id": "kb-bubbles-timeline-asset-1"},
+      "sceneBindings": [
+        {
+          "key": {"id": "kb-bubbles-object-binding-track-1"},
+          "value": {"id": "kb-bubbles-item-bubbles"}
+        },
+        {
+          "key": {"id": "kb-bubbles-object-binding-track-2"},
+          "value": {"id": "kb-bubbles-item-specks"}
+        }
+      ],
+      "item": {"id": "kb-bubbles-composition"}
+    }
+  ],
+  "materials": [],
+  "shaders": [],
+  "geometries": [],
+  "animations": [],
+  "miscs": [
+    {
+      "tracks": [
+        {"id": "kb-bubbles-object-binding-track-1"},
+        {"id": "kb-bubbles-object-binding-track-2"}
+      ],
+      "id": "kb-bubbles-timeline-asset-1",
+      "dataType": "TimelineAsset"
+    },
+    {
+      "id": "kb-bubbles-activation-track-1",
+      "dataType": "ActivationTrack",
+      "children": [],
+      "clips": [
+        {"id": "kb-bubbles-activation-playable-asset-1"}
+      ]
+    },
+    {
+      "id": "kb-bubbles-object-binding-track-1",
+      "dataType": "ObjectBindingTrack",
+      "children": [
+        {"id": "kb-bubbles-activation-track-1"}
+      ],
+      "clips": []
+    },
+    {
+      "id": "kb-bubbles-activation-track-2",
+      "dataType": "ActivationTrack",
+      "children": [],
+      "clips": [
+        {"id": "kb-bubbles-activation-playable-asset-2"}
+      ]
+    },
+    {
+      "id": "kb-bubbles-object-binding-track-2",
+      "dataType": "ObjectBindingTrack",
+      "children": [
+        {"id": "kb-bubbles-activation-track-2"}
+      ],
+      "clips": []
+    },
+    {
+      "id": "kb-bubbles-activation-playable-asset-1",
+      "dataType": "ActivationPlayableAsset",
+      "start": 0,
+      "duration": 5,
+      "endBehavior": 0
+    },
+    {
+      "id": "kb-bubbles-activation-playable-asset-2",
+      "dataType": "ActivationPlayableAsset",
+      "start": 0,
+      "duration": 5,
+      "endBehavior": 0
+    }
+  ]
+}

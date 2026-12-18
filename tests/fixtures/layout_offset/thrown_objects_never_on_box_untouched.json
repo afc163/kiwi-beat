@@ -1,0 +1,44 @@
+{
+ "note": "Two balls fly along arcs and never sit on their boxes: no authored value pairs with a box (both axes move), so both stay unexplained and unrepaired. ball_a starts 25 px from its box centre (15, -20) and moves away, ball_b starts 78 px away: both never come within 20 px, before and after.",
+ "request": {
+  "layer_urls": ["https://example.com/layout/ball_a.png", "https://example.com/layout/ball_b.png"],
+  "layer_positions": [[100, 300, 40, 40], [460, 300, 40, 40]], "canvas_size": [600, 400]
+ },
+ "dsl": {
+  "meta": {"duration": 3, "fps": 30, "width": 600, "height": 400},
+  "layers": [
+   {
+    "id": "ball_a", "type": "layer", "width": 40, "height": 40,
+    "position": {
+     "a": true,
+     "animation": [
+      {"t": [0, 1], "start": [135, 300, 1], "end": [300, 80, 1], "easing": [0, 0, 0.58, 1]},
+      {"t": [1, 2], "start": [300, 80, 1], "end": [520, 250, 1], "easing": [0.42, 0, 1, 1]},
+      {"t": [2, 3], "start": [520, 250, 1], "end": [520, 250, 1], "easing": [0, 0, 1, 1]}
+     ]
+    },
+    "anchor": {"a": false, "value": [20, 20, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+    "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+    "asset": {"source": "user", "url": "https://example.com/layout/ball_a.png"}
+   },
+   {
+    "id": "ball_b", "type": "layer", "width": 40, "height": 40,
+    "position": {
+     "a": true,
+     "animation": [
+      {"t": [0, 1], "start": [430, 260, 2], "end": [250, 60, 2], "easing": [0, 0, 0.58, 1]},
+      {"t": [1, 2], "start": [250, 60, 2], "end": [80, 240, 2], "easing": [0.42, 0, 1, 1]},
+      {"t": [2, 3], "start": [80, 240, 2], "end": [80, 240, 2], "easing": [0, 0, 1, 1]}
+     ]
+    },
+    "anchor": {"a": false, "value": [20, 20, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+    "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+    "asset": {"source": "user", "url": "https://example.com/layout/ball_b.png"}
+   }
+  ]
+ },
+ "expected": {
+  "edits": [], "declined": [], "never_reaching_before": ["ball_a", "ball_b"],
+  "never_reaching_after": ["ball_a", "ball_b"]
+ }
+}

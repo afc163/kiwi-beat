@@ -1,0 +1,84 @@
+{
+  "id": "bubbles",
+  "title": "Rising bubbles",
+  "description": "Soft transparent bubbles rise from the bottom edge and drift sideways, with small warm light specks twinkling between them. Continuous, full canvas.",
+  "use_cases": [
+    "calm or fresh atmosphere behind a product or a headline",
+    "underwater, drink or skincare themes",
+    "a gentle ambient loop for a full-screen background"
+  ],
+  "default_size": [750, 1000],
+  "authoring_bounds": [0, 0, 750, 1000],
+  "entry_edge": "bottom",
+  "scaling_note": "Authored on 750x1000 as a full-canvas effect (box 750x1000 at the centre). design-bridge places the source by the layer box (one uniform scale, box / authoring_bounds; time is not scaled) and applies its sprite-size compensation (a box that is small for its canvas gets enlarged sprites). Rendered checks: on a 375x500 or 1125x1500 canvas with the box scaled by the same 0.5x / 1.5x, the frames match the authored ones at display size (size factor 1). On a 750x1624 canvas a box scaled 1.624x to cover it plays correctly, with bubbles 1.6x larger and the sides of the emitter off-canvas (sparser). A 0.5x box on a 750x1000 canvas keeps the sprites at their authored pixel size (factor about 2), so they look crowded, and the emitting edge sits inside the canvas, where particles fade in mid-air; a 1.5x box makes sprites 1.5x larger and leaves the emitting edge off-canvas, so the canvas fills later. Safest: let the box cover the canvas and keep it between about 0.5x and 1.6x of 750x1000.",
+  "ge_source": "source.ge.json",
+  "ge_version": "3.9",
+  "bindings": {
+    "kb_bubbles_bubbles": "kb-bubbles-item-bubbles",
+    "kb_bubbles_specks": "kb-bubbles-item-specks"
+  },
+  "texture_fills": {
+    "kb-bubbles-particle-bubbles": 0.182001,
+    "kb-bubbles-particle-specks": 0.106595
+  },
+  "particle_effect": {
+    "motion_profile": {
+      "behavior_summary": "Soft transparent bubbles and small light specks rise slowly and drift sideways, fading in and out (continuous emission)",
+      "entry_side": "bottom edge (bubbles); spread over the lower and middle canvas (specks)",
+      "motion_direction": "upward with a slight sideways drift",
+      "motion_scope": "the whole canvas, densest in the lower two thirds",
+      "emission_pattern": "continuous (rateOverTime)"
+    },
+    "particle_layers": [
+      {
+        "id": "kb_bubbles_bubbles",
+        "name": "bubbles",
+        "type": "particle",
+        "width": 750,
+        "height": 1000,
+        "description": {
+          "self": "transparent soap bubbles",
+          "composite": "bubbles rising from the bottom edge across the canvas"
+        },
+        "position": {"a": false, "value": [375, 500, 1]},
+        "particle": {
+          "shape": {
+            "type": 8,
+            "shape": "Edge",
+            "arcMode": 0,
+            "alignSpeedDirection": false,
+            "upDirection": [0, 0, 1],
+            "width": 8.6218
+          },
+          "options": {"maxCount": 48, "startLifetime": [4, [4.5, 6]]},
+          "emission": {"rateOverTime": [0, 6]}
+        }
+      },
+      {
+        "id": "kb_bubbles_specks",
+        "name": "specks",
+        "type": "particle",
+        "width": 750,
+        "height": 1000,
+        "description": {
+          "self": "small warm light specks",
+          "composite": "light specks twinkling and floating upward between the bubbles"
+        },
+        "position": {"a": false, "value": [375, 500, 1]},
+        "particle": {
+          "shape": {
+            "type": 6,
+            "shape": "Rectangle",
+            "arcMode": 0,
+            "alignSpeedDirection": false,
+            "upDirection": [0, 0, 1],
+            "width": 8.3754,
+            "height": 9.3608
+          },
+          "options": {"maxCount": 48, "startLifetime": [4, [2.5, 4]]},
+          "emission": {"rateOverTime": [0, 9]}
+        }
+      }
+    ]
+  }
+}

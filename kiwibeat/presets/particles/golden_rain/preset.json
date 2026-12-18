@@ -1,0 +1,85 @@
+{
+  "id": "golden_rain",
+  "title": "Golden rain",
+  "description": "Spinning gold coins and red gift-envelope tokens drop from above the top edge and accelerate under gravity. Continuous, full canvas.",
+  "use_cases": [
+    "rewards, cash-back, lucky draws and bonus announcements",
+    "New Year or other festive greetings",
+    "a celebratory foreground over a full poster"
+  ],
+  "default_size": [750, 1000],
+  "authoring_bounds": [0, 0, 750, 1000],
+  "entry_edge": "top",
+  "scaling_note": "Authored on 750x1000 as a full-canvas effect (box 750x1000 at the centre). design-bridge places the source by the layer box (one uniform scale, box / authoring_bounds; time is not scaled) and applies its sprite-size compensation (a box that is small for its canvas gets enlarged sprites). Rendered checks: on a 375x500 or 1125x1500 canvas with the box scaled by the same 0.5x / 1.5x, the frames match the authored ones at display size (size factor 1). On a 750x1624 canvas a box scaled 1.624x to cover it plays correctly, with coins and envelopes 1.6x larger and the sides of the emitter off-canvas (sparser). A 0.5x box on a 750x1000 canvas keeps the sprites at their authored pixel size (factor about 2), so they look crowded, and the emitting edge sits inside the canvas, where particles fade in mid-air; a 1.5x box makes sprites 1.5x larger and leaves the emitting edge off-canvas, so the canvas fills later. Safest: let the box cover the canvas and keep it between about 0.5x and 1.6x of 750x1000.",
+  "ge_source": "source.ge.json",
+  "ge_version": "3.9",
+  "bindings": {
+    "kb_golden_rain_coins": "kb-golden_rain-item-coins",
+    "kb_golden_rain_envelopes": "kb-golden_rain-item-envelopes"
+  },
+  "texture_fills": {
+    "kb-golden_rain-particle-coins": 0.667457,
+    "kb-golden_rain-particle-envelopes": 0.814674
+  },
+  "particle_effect": {
+    "motion_profile": {
+      "behavior_summary": "Gold coins spinning on their axis and red gift-envelope tokens fall from above the top edge, accelerating under gravity (continuous emission)",
+      "entry_side": "top edge, above the canvas",
+      "motion_direction": "downward, accelerating, with a slight sideways drift",
+      "motion_scope": "the whole canvas from top to bottom",
+      "emission_pattern": "continuous (rateOverTime)"
+    },
+    "particle_layers": [
+      {
+        "id": "kb_golden_rain_coins",
+        "name": "coins",
+        "type": "particle",
+        "width": 750,
+        "height": 1000,
+        "description": {
+          "self": "spinning gold coins with a star",
+          "composite": "gold coins raining down across the whole canvas"
+        },
+        "position": {"a": false, "value": [375, 500, 15]},
+        "particle": {
+          "shape": {
+            "type": 6,
+            "shape": "Rectangle",
+            "arcMode": 0,
+            "alignSpeedDirection": false,
+            "upDirection": [0, 0, 1],
+            "width": 9.3608,
+            "height": 0.9853
+          },
+          "options": {"maxCount": 40, "startLifetime": [4, [3.3, 3.8]]},
+          "emission": {"rateOverTime": [0, 8]}
+        }
+      },
+      {
+        "id": "kb_golden_rain_envelopes",
+        "name": "envelopes",
+        "type": "particle",
+        "width": 750,
+        "height": 1000,
+        "description": {
+          "self": "red gift-envelope tokens with a gold seal",
+          "composite": "a few red envelopes tumbling down among the coins"
+        },
+        "position": {"a": false, "value": [375, 500, 15]},
+        "particle": {
+          "shape": {
+            "type": 6,
+            "shape": "Rectangle",
+            "arcMode": 0,
+            "alignSpeedDirection": false,
+            "upDirection": [0, 0, 1],
+            "width": 9.3608,
+            "height": 0.9853
+          },
+          "options": {"maxCount": 20, "startLifetime": [4, [3.8, 4.4]]},
+          "emission": {"rateOverTime": [0, 3]}
+        }
+      }
+    ]
+  }
+}

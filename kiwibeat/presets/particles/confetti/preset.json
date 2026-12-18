@@ -1,0 +1,85 @@
+{
+  "id": "confetti",
+  "title": "Falling confetti",
+  "description": "Festive paper streamers and paper bits in six colours fall from above the top edge, tumbling and drifting. Continuous, full canvas.",
+  "use_cases": [
+    "celebrations, launches, sales and prize announcements",
+    "a festive foreground layer over a whole poster",
+    "success or reward screens"
+  ],
+  "default_size": [750, 1000],
+  "authoring_bounds": [0, 0, 750, 1000],
+  "entry_edge": "top",
+  "scaling_note": "Authored on 750x1000 as a full-canvas effect (box 750x1000 at the centre). design-bridge places the source by the layer box (one uniform scale, box / authoring_bounds; time is not scaled) and applies its sprite-size compensation (a box that is small for its canvas gets enlarged sprites). Rendered checks: on a 375x500 or 1125x1500 canvas with the box scaled by the same 0.5x / 1.5x, the frames match the authored ones at display size (size factor 1). On a 750x1624 canvas a box scaled 1.624x to cover it plays correctly, with streamers and paper bits 1.6x larger and the sides of the emitter off-canvas (sparser). A 0.5x box on a 750x1000 canvas keeps the sprites at their authored pixel size (factor about 2), so they look crowded, and the emitting edge sits inside the canvas, where particles fade in mid-air; a 1.5x box makes sprites 1.5x larger and leaves the emitting edge off-canvas, so the canvas fills later. Safest: let the box cover the canvas and keep it between about 0.5x and 1.6x of 750x1000.",
+  "ge_source": "source.ge.json",
+  "ge_version": "3.9",
+  "bindings": {
+    "kb_confetti_ribbons": "kb-confetti-item-ribbons",
+    "kb_confetti_paper": "kb-confetti-item-paper"
+  },
+  "texture_fills": {
+    "kb-confetti-particle-ribbons": 0.210069,
+    "kb-confetti-particle-paper": 0.244152
+  },
+  "particle_effect": {
+    "motion_profile": {
+      "behavior_summary": "Colourful paper streamers and small paper bits fall from above the top edge, tumbling and drifting sideways (continuous emission)",
+      "entry_side": "top edge, slightly above the canvas",
+      "motion_direction": "downward with sideways drift and tumbling",
+      "motion_scope": "the whole canvas from top to bottom",
+      "emission_pattern": "continuous (rateOverTime)"
+    },
+    "particle_layers": [
+      {
+        "id": "kb_confetti_ribbons",
+        "name": "ribbons",
+        "type": "particle",
+        "width": 750,
+        "height": 1000,
+        "description": {
+          "self": "curled paper streamers in festive colours",
+          "composite": "streamers tumbling down across the whole canvas"
+        },
+        "position": {"a": false, "value": [375, 500, 20]},
+        "particle": {
+          "shape": {
+            "type": 6,
+            "shape": "Rectangle",
+            "arcMode": 0,
+            "alignSpeedDirection": false,
+            "upDirection": [0, 0, 1],
+            "width": 9.8534,
+            "height": 0.739
+          },
+          "options": {"maxCount": 56, "startLifetime": [4, [4.5, 5.5]]},
+          "emission": {"rateOverTime": [0, 8]}
+        }
+      },
+      {
+        "id": "kb_confetti_paper",
+        "name": "paper",
+        "type": "particle",
+        "width": 750,
+        "height": 1000,
+        "description": {
+          "self": "small paper bits: strips, discs, triangles and squares",
+          "composite": "paper bits fluttering down between the streamers"
+        },
+        "position": {"a": false, "value": [375, 500, 20]},
+        "particle": {
+          "shape": {
+            "type": 6,
+            "shape": "Rectangle",
+            "arcMode": 0,
+            "alignSpeedDirection": false,
+            "upDirection": [0, 0, 1],
+            "width": 9.8534,
+            "height": 0.739
+          },
+          "options": {"maxCount": 96, "startLifetime": [4, [5, 6]]},
+          "emission": {"rateOverTime": [0, 14]}
+        }
+      }
+    ]
+  }
+}

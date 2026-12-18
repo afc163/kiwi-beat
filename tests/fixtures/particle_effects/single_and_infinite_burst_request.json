@@ -1,0 +1,30 @@
+{
+ "note": "One Particle Layer with a single burst at 0 s (20) and a burst repeating every 1 s from 1 s until the end (cycles 0, 10 each); lifetime up to 2.5 s, duration 4 s. Repeats fire at 1, 2 and 3 s (4 s is outside [0, 4)); at 2 s the bursts of 0, 1 and 2 s are alive: capacity 40 > maxCount 25.",
+ "text": "Sample request: sparks burst once from the centre, then keep bursting every second.",
+ "canvas_size": [480, 270], "layer_urls": ["https://example.com/particle/backdrop.png"], "duration_hint": 4,
+ "fps_hint": 30,
+ "particle_effects": [
+  {
+   "motion_profile": {
+    "behavior_summary": "Sparks burst from the centre and keep bursting every second", "entry_side": "centre",
+    "motion_direction": "outward", "motion_scope": "around the centre", "emission_pattern": "source_defined"
+   },
+   "particle_layers": [
+    {
+     "id": "sparks", "name": "sparks", "type": "particle", "width": 120, "height": 270,
+     "description": {"self": "sparks", "composite": "sparks around the centre"},
+     "position": {"a": false, "value": [240, 135, 1]},
+     "particle": {
+      "shape": {"type": 2, "shape": "Cone", "angle": 20, "radius": 0.5, "arc": 180},
+      "options": {"maxCount": 25, "startLifetime": [4, [1.5, 2.5]]},
+      "emission": {
+       "rateOverTime": [0, 0],
+       "bursts": [{"time": 0, "count": 20, "cycles": 1, "interval": 0}, {"time": 1, "count": 10, "cycles": 0, "interval": 1}]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "output_formats": ["ir"]
+}

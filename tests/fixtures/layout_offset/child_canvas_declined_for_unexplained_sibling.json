@@ -1,0 +1,38 @@
+{
+ "note": "Group origin (120, 150): swimmer is written in canvas coordinates (child_canvas), but its bound sibling diver is explained by nothing and never comes within 20 px of its box, so the child_canvas edit is declined (sibling_unexplained, all or nothing per parent) and nothing moves.",
+ "request": {
+  "layer_urls": ["https://example.com/layout/swimmer.png", "https://example.com/layout/diver.png"],
+  "layer_positions": [[100, 300, 200, 100], [350, 100, 100, 100]], "canvas_size": [600, 600]
+ },
+ "dsl": {
+  "meta": {"duration": 4, "fps": 30, "width": 600, "height": 600},
+  "layers": [
+   {
+    "id": "pool", "type": "null", "width": 400, "height": 400, "position": {"a": false, "value": [120, 150, 0]},
+    "anchor": {"a": false, "value": [0, 0, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+    "rotation": {
+     "a": true,
+     "animation": [
+      {"t": [0, 2], "start": [0, 0, -2], "end": [0, 0, 2], "easing": [0.42, 0, 0.58, 1]},
+      {"t": [2, 4], "start": [0, 0, 2], "end": [0, 0, 0], "easing": [0.42, 0, 0.58, 1]}
+     ]
+    },
+    "opacity": {"a": false, "value": 1},
+    "children": [
+     {
+      "id": "swimmer", "type": "layer", "width": 200, "height": 100, "position": {"a": false, "value": [200, 350, 1]},
+      "anchor": {"a": false, "value": [100, 50, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+      "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+      "asset": {"source": "user", "url": "https://example.com/layout/swimmer.png"}, "parent": "pool"
+     },
+     {
+      "id": "diver", "type": "layer", "width": 100, "height": 100, "position": {"a": false, "value": [40, 30, 2]},
+      "anchor": {"a": false, "value": [50, 50, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+      "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+      "asset": {"source": "user", "url": "https://example.com/layout/diver.png"}, "parent": "pool"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "text": "Animate this gift poster as a celebration popup, about 4 seconds, looping. The gift box drops gently onto its spot above the stage and lands with a squash, then hovers buoyantly with a subtle tilt. Confetti falls over the whole scene behind the gift box for depth, while a sparkle bursts in front of the gift on landing and on the button's heartbeats. The OPEN GIFT button punches in last with double-beat heartbeats and pauses; its label must stay on the button. Fade the foreground cleanly at the end to loop while the background and stage stay still.",
+  "layer_urls": [
+    "layers/00-background.jpg",
+    "layers/01-foreground.png",
+    "layers/02-foreground.png",
+    "layers/03-foreground.png"
+  ],
+  "layer_positions": [
+    [0, 0, 864, 1152],
+    [243, 365, 377, 392],
+    [275, 1001, 314, 80],
+    [327, 1025, 212, 31]
+  ],
+  "canvas_size": [864, 1152],
+  "preserve_layer_order": false,
+  "particle_effects": [{"preset": "confetti"}, {"preset": "sparkle_burst"}],
+  "duration_hint": 4
+}

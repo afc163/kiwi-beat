@@ -1,0 +1,23 @@
+{
+  "text": "Bring this lucky-draw poster to life, 4.5 seconds, looping. The treasure chest pops up on the stage and then gives a little hop now and then, with a burst of sparkles over it each time. Gold coins and red envelopes rain down behind the chest. The WIN 888 ribbon drops in from the top and settles, swaying a little; the DRAW NOW button rises in last and pulses. Keep each text on its ribbon or button. The background stays still.",
+  "layer_urls": [
+    "layers/00-background.jpg",
+    "layers/01-foreground.png",
+    "layers/02-foreground.png",
+    "layers/03-foreground.png",
+    "layers/04-foreground.png",
+    "layers/05-foreground.png"
+  ],
+  "layer_positions": [
+    [0, 0, 864, 1152],
+    [255, 961, 354, 99],
+    [308, 992, 250, 36],
+    [206, 435, 434, 341],
+    [113, 100, 638, 240],
+    [240, 158, 377, 84]
+  ],
+  "canvas_size": [864, 1152],
+  "preserve_layer_order": false,
+  "particle_effects": [{"preset": "golden_rain"}, {"preset": "sparkle_burst"}],
+  "duration_hint": 4.5
+}

@@ -1,0 +1,32 @@
+{
+ "note": "A root layer whose position is its box centre (250, 240) while its anchor (100, 200) sits low: anchor_pair_centre shifts it by anchor - size/2 = (0, 80). It tilts about that anchor later on.",
+ "request": {
+  "layer_urls": ["https://example.com/layout/backdrop.png", "https://example.com/layout/figure.png"],
+  "layer_positions": [[0, 0, 500, 600], [150, 120, 200, 240]], "canvas_size": [500, 600]
+ },
+ "dsl": {
+  "meta": {"duration": 4, "fps": 30, "width": 500, "height": 600},
+  "layers": [
+   {
+    "id": "backdrop", "type": "layer", "width": 500, "height": 600, "position": {"a": false, "value": [0, 0, 0]},
+    "anchor": {"a": false, "value": [0, 0, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+    "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+    "asset": {"source": "user", "url": "https://example.com/layout/backdrop.png"}
+   },
+   {
+    "id": "figure", "type": "layer", "width": 200, "height": 240, "position": {"a": false, "value": [250, 240, 1]},
+    "anchor": {"a": false, "value": [100, 200, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+    "rotation": {
+     "a": true,
+     "animation": [
+      {"t": [0, 1.5], "start": [0, 0, 0], "end": [0, 0, 0], "easing": [0, 0, 1, 1]},
+      {"t": [1.5, 2], "start": [0, 0, 0], "end": [0, 0, 6], "easing": [0.42, 0, 0.58, 1]},
+      {"t": [2, 3.5], "start": [0, 0, 6], "end": [0, 0, 6], "easing": [0, 0, 1, 1]},
+      {"t": [3.5, 4], "start": [0, 0, 6], "end": [0, 0, 0], "easing": [0.42, 0, 0.58, 1]}
+     ]
+    },
+    "opacity": {"a": false, "value": 1}, "asset": {"source": "user", "url": "https://example.com/layout/figure.png"}
+   }
+  ]
+ }
+}

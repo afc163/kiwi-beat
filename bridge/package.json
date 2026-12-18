@@ -1,0 +1,22 @@
+{
+  "name": "kiwi-beat-bridge",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Node scripts used by `kiwibeat check` and `kiwibeat convert`: design-bridge validation, DSL to Lottie / Galacean Effects, static preview page.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@galacean/animation-ir": "1.0.0",
+    "@galacean/dsl-ir": "1.0.0",
+    "@galacean/effects": "2.11.0",
+    "@galacean/ge-ir": "1.0.0",
+    "@galacean/lottie-ir": "1.0.0",
+    "lottie-web": "5.12.2"
+  }
+}

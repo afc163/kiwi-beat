@@ -1,0 +1,43 @@
+{
+ "note": "page is written by its box top-left (300, 50) under a bottom-left anchor (0, 300) and squeezes, tilts and fades while visible: anchor_pair_tl shifts it by (0, 300).",
+ "request": {
+  "layer_urls": ["https://example.com/layout/page.png"], "layer_positions": [[300, 50, 200, 300]],
+  "canvas_size": [600, 400]
+ },
+ "dsl": {
+  "meta": {"duration": 3, "fps": 30, "width": 600, "height": 400},
+  "layers": [
+   {
+    "id": "page", "type": "layer", "width": 200, "height": 300, "position": {"a": false, "value": [300, 50, 1]},
+    "anchor": {"a": false, "value": [0, 300, 0]},
+    "scale": {
+     "a": true,
+     "animation": [
+      {"t": [0, 1.5], "start": [1, 1, 1], "end": [0.4, 1, 1], "easing": [0.42, 0, 0.58, 1]},
+      {"t": [1.5, 3], "start": [0.4, 1, 1], "end": [1, 1, 1], "easing": [0.42, 0, 0.58, 1]}
+     ]
+    },
+    "rotation": {
+     "a": true,
+     "animation": [
+      {"t": [0, 1.5], "start": [0, 0, 0], "end": [0, 0, -20], "easing": [0.42, 0, 0.58, 1]},
+      {"t": [1.5, 3], "start": [0, 0, -20], "end": [0, 0, 0], "easing": [0.42, 0, 0.58, 1]}
+     ]
+    },
+    "opacity": {
+     "a": true,
+     "animation": [
+      {"t": [0, 0.3], "start": [0], "end": [1], "easing": [0, 0, 1, 1]},
+      {"t": [0.3, 2.7], "start": [1], "end": [1], "easing": [0, 0, 1, 1]},
+      {"t": [2.7, 3], "start": [1], "end": [0], "easing": [0, 0, 1, 1]}
+     ]
+    },
+    "asset": {"source": "user", "url": "https://example.com/layout/page.png"}
+   }
+  ]
+ },
+ "expected": {
+  "edits": [{"layer": "page", "rule": "anchor_pair_tl", "delta": [0.0, 300.0]}], "declined": [],
+  "never_reaching_before": ["page"], "never_reaching_after": []
+ }
+}

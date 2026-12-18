@@ -1,0 +1,46 @@
+{
+ "note": "A camera group pushes in (moves up 30 px, zooms to 1.1). Its children are on their boxes in the camera's first authored state, so they are placed and never edited, although at rest flag sits 38 px and hills 30 px from their box centres.",
+ "request": {
+  "layer_urls": ["https://example.com/layout/hills.png", "https://example.com/layout/flag.png"],
+  "layer_positions": [[0, 0, 600, 400], [400, 100, 100, 100]], "canvas_size": [600, 400]
+ },
+ "dsl": {
+  "meta": {"duration": 3, "fps": 30, "width": 600, "height": 400},
+  "layers": [
+   {
+    "id": "camera", "type": "null", "width": 600, "height": 400,
+    "position": {
+     "a": true,
+     "animation": [
+      {"t": [0, 1.5], "start": [300, 200, 0], "end": [300, 170, 0], "easing": [0.42, 0, 0.58, 1]},
+      {"t": [1.5, 3], "start": [300, 170, 0], "end": [300, 170, 0], "easing": [0, 0, 1, 1]}
+     ]
+    },
+    "anchor": {"a": false, "value": [300, 200, 0]},
+    "scale": {
+     "a": true,
+     "animation": [
+      {"t": [0, 1.5], "start": [1, 1, 1], "end": [1.1, 1.1, 1], "easing": [0.42, 0, 0.58, 1]},
+      {"t": [1.5, 3], "start": [1.1, 1.1, 1], "end": [1.1, 1.1, 1], "easing": [0, 0, 1, 1]}
+     ]
+    },
+    "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+    "children": [
+     {
+      "id": "hills", "type": "layer", "width": 600, "height": 400, "position": {"a": false, "value": [300, 200, 1]},
+      "anchor": {"a": false, "value": [300, 200, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+      "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+      "asset": {"source": "user", "url": "https://example.com/layout/hills.png"}, "parent": "camera"
+     },
+     {
+      "id": "flag", "type": "layer", "width": 100, "height": 100, "position": {"a": false, "value": [450, 150, 2]},
+      "anchor": {"a": false, "value": [50, 50, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+      "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+      "asset": {"source": "user", "url": "https://example.com/layout/flag.png"}, "parent": "camera"
+     }
+    ]
+   }
+  ]
+ },
+ "expected": {"edits": [], "declined": [], "never_reaching_before": [], "never_reaching_after": []}
+}

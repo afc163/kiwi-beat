@@ -1,0 +1,105 @@
+{
+ "note": "Two texts rotate and scale about their bbox centre; the model wrote the anchor from the box top-left ((w/2, h/2)) and added it to every position keyframe. title (left, 200x50, size 30): delta (0, 25 + 9) = (0, 34), anchor -> (100, -9), position(0) -> bbox centre (140, 55). tag (center, 120x40, size 20): delta (60, 20 + 6) = (60, 26), anchor -> (0, -6), position(0) -> (360, 200).",
+ "text_layers": [
+  {
+   "id": "title", "content": "Sample title", "bbox": [40, 30, 200, 50], "font_family": "AlibabaPuHuiTi",
+   "font_size": 30, "color": "#222222", "letter_spacing": 0, "align": "left", "rotation": 0
+  },
+  {
+   "id": "tag", "content": "示例标题", "bbox": [300, 180, 120, 40], "font_family": "AlibabaPuHuiTi", "font_size": 20,
+   "color": "#FFFFFF", "letter_spacing": 0, "align": "center", "rotation": 0
+  }
+ ],
+ "dsl": {
+  "meta": {"name": "Text pivot sample", "width": 480, "height": 270, "duration": 4, "fps": 30, "loop": true},
+  "layers": [
+   {
+    "id": "backdrop", "name": "backdrop", "type": "layer", "width": 480, "height": 270,
+    "description": {"self": "backdrop", "composite": "backdrop"}, "parent": null, "time_range": [0, 4],
+    "position": {"a": false, "value": [0, 0, 0]}, "anchor": {"a": false, "value": [0, 0, 0]},
+    "scale": {"a": false, "value": [1, 1, 1]}, "rotation": {"a": false, "value": [0, 0, 0]},
+    "opacity": {"a": false, "value": 1},
+    "asset": {"source": "user", "url": "https://example.com/text_pivot/backdrop.png", "prompt": ""}
+   },
+   {
+    "id": "badge__rot", "name": "badge__rot", "type": "null", "width": 80, "height": 40,
+    "description": {"self": "badge", "composite": "badge"}, "parent": null, "time_range": [0, 4],
+    "position": {"a": false, "value": [100, 200, 2]}, "anchor": {"a": false, "value": [40, 20, 0]},
+    "scale": {"a": false, "value": [1, 1, 1]}, "rotation": {"a": false, "value": [0, 0, 15]},
+    "opacity": {"a": false, "value": 1},
+    "children": [
+     {
+      "id": "badge", "name": "badge", "type": "layer", "width": 80, "height": 40,
+      "description": {"self": "badge", "composite": "badge"}, "parent": "badge__rot", "time_range": [0, 4],
+      "position": {"a": false, "value": [0, 0, 0]}, "anchor": {"a": false, "value": [0, 0, 0]},
+      "scale": {"a": false, "value": [1, 1, 1]}, "rotation": {"a": false, "value": [0, 0, 0]},
+      "opacity": {"a": false, "value": 1},
+      "asset": {"source": "user", "url": "https://example.com/text_pivot/badge.png", "prompt": ""}, "children": []
+     }
+    ]
+   },
+   {
+    "id": "title", "name": "Sample title", "type": "text", "width": 200, "height": 50,
+    "description": {"self": "Sample title", "composite": "Sample title"}, "parent": null, "time_range": [0, 4],
+    "text": {
+     "content": "Sample title", "font": "AlibabaPuHuiTi", "size": 30, "color": "#222222", "align": "left",
+     "letter_spacing": 0
+    },
+    "position": {
+     "a": true,
+     "animation": [
+      {"t": [0, 2], "start": [140, 89, 4], "end": [170, 79, 4], "easing": [0.42, 0, 0.58, 1]},
+      {"t": [2, 4], "start": [170, 79, 4], "end": [140, 89, 4], "easing": [0.42, 0, 0.58, 1]}
+     ]
+    },
+    "anchor": {"a": false, "value": [100, 25, 0]},
+    "scale": {
+     "a": true,
+     "animation": [
+      {"t": [0, 2], "start": [1, 1, 1], "end": [1.5, 1.5, 1], "easing": [0.42, 0, 0.58, 1]},
+      {"t": [2, 4], "start": [1.5, 1.5, 1], "end": [1, 1, 1], "easing": [0.42, 0, 0.58, 1]}
+     ]
+    },
+    "rotation": {
+     "a": true,
+     "animation": [
+      {"t": [0, 2], "start": [0, 0, 0], "end": [0, 0, 20], "easing": [0.42, 0, 0.58, 1]},
+      {"t": [2, 4], "start": [0, 0, 20], "end": [0, 0, 0], "easing": [0.42, 0, 0.58, 1]}
+     ]
+    },
+    "opacity": {"a": false, "value": 1}, "children": []
+   },
+   {
+    "id": "tag", "name": "示例标题", "type": "text", "width": 120, "height": 40,
+    "description": {"self": "示例标题", "composite": "示例标题"}, "parent": null, "time_range": [0, 4],
+    "text": {
+     "content": "示例标题", "font": "AlibabaPuHuiTi", "size": 20, "color": "#FFFFFF", "align": "center",
+     "letter_spacing": 0
+    },
+    "position": {
+     "a": true,
+     "animation": [
+      {"t": [0, 2], "start": [420, 226, 5], "end": [400, 236, 5], "easing": [0.42, 0, 0.58, 1]},
+      {"t": [2, 4], "start": [400, 236, 5], "end": [420, 226, 5], "easing": [0.42, 0, 0.58, 1]}
+     ]
+    },
+    "anchor": {"a": false, "value": [60, 20, 0]},
+    "scale": {
+     "a": true,
+     "animation": [
+      {"t": [0, 2], "start": [1, 1, 1], "end": [0.8, 0.8, 1], "easing": [0.42, 0, 0.58, 1]},
+      {"t": [2, 4], "start": [0.8, 0.8, 1], "end": [1, 1, 1], "easing": [0.42, 0, 0.58, 1]}
+     ]
+    },
+    "rotation": {
+     "a": true,
+     "animation": [
+      {"t": [0, 2], "start": [0, 0, 0], "end": [0, 0, -30], "easing": [0.42, 0, 0.58, 1]},
+      {"t": [2, 4], "start": [0, 0, -30], "end": [0, 0, 0], "easing": [0.42, 0, 0.58, 1]}
+     ]
+    },
+    "opacity": {"a": false, "value": 1}, "children": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "note": "Edit base in the shape the converter returns: a particle as a pair (null wrapper 'sparkles' with the same-named type=particle child), a self-drawn SVG layer ('glow') turned into a base64 data URI, and ordinary images at the root and in a group.",
+ "meta": {
+  "name": "Particle pair sample", "duration": 3, "fps": 30, "width": 400, "height": 300, "loop": true,
+  "background_color": null
+ },
+ "layers": [
+  {
+   "id": "backdrop", "name": "backdrop", "type": "layer", "width": 400, "height": 300,
+   "description": {"self": "backdrop", "composite": ""}, "parent": null, "time_range": [0, 3],
+   "position": {"a": false, "value": [200, 150, 0]}, "anchor": {"a": false, "value": [200, 150, 0]},
+   "scale": {"a": false, "value": [1, 1, 1]}, "rotation": {"a": false, "value": [0, 0, 0]},
+   "opacity": {"a": false, "value": 1},
+   "asset": {"url": "https://example.com/edit_base/backdrop.png", "source": "user", "prompt": ""}, "children": []
+  },
+  {
+   "id": "glow", "name": "glow", "type": "layer", "width": 240, "height": 120,
+   "description": {"self": "glow", "composite": ""}, "parent": null, "time_range": [0, 3],
+   "position": {"a": false, "value": [200, 140, 1]}, "anchor": {"a": false, "value": [120, 60, 0]},
+   "scale": {
+    "a": true,
+    "animation": [
+     {"t": [0, 1.5], "start": [1, 1, 1], "end": [1.1, 1.1, 1], "easing": [0.42, 0, 0.58, 1]},
+     {"t": [1.5, 3], "start": [1.1, 1.1, 1], "end": [1, 1, 1], "easing": [0.42, 0, 0.58, 1]}
+    ]
+   },
+   "rotation": {"a": false, "value": [0, 0, 0]},
+   "opacity": {
+    "a": true,
+    "animation": [
+     {"t": [0, 1.5], "start": [0.6], "end": [1], "easing": [0.42, 0, 0.58, 1]},
+     {"t": [1.5, 3], "start": [1], "end": [0.6], "easing": [0.42, 0, 0.58, 1]}
+    ]
+   },
+   "asset": {
+    "url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNDAgMTIwJyB3aWR0aD0nMjQwJyBoZWlnaHQ9JzEyMCc+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSdnbG93JyBjeD0nNTAlJyBjeT0nNTAlJyByPSc1MCUnPjxzdG9wIG9mZnNldD0nMCcgc3RvcC1jb2xvcj0nI0ZGRTA4QScgc3RvcC1vcGFjaXR5PScwLjgnLz48c3RvcCBvZmZzZXQ9JzEnIHN0b3AtY29sb3I9JyNGRkUwOEEnIHN0b3Atb3BhY2l0eT0nMCcvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxlbGxpcHNlIGN4PScxMjAnIGN5PSc2MCcgcng9JzEyMCcgcnk9JzYwJyBmaWxsPSd1cmwoI2dsb3cpJy8+PC9zdmc+",
+    "source": "user", "prompt": "soft glow behind the card"
+   },
+   "children": []
+  },
+  {
+   "id": "card_group", "name": "card_group", "type": "null", "width": 200, "height": 160,
+   "description": {"self": "card_group", "composite": ""}, "parent": null, "time_range": [0, 3],
+   "position": {"a": false, "value": [200, 150, 2]}, "anchor": {"a": false, "value": [100, 80, 0]},
+   "scale": {"a": false, "value": [1, 1, 1]},
+   "rotation": {
+    "a": true,
+    "animation": [
+     {"t": [0, 1.5], "start": [0, 0, -3], "end": [0, 0, 3], "easing": [0.42, 0, 0.58, 1]},
+     {"t": [1.5, 3], "start": [0, 0, 3], "end": [0, 0, -3], "easing": [0.42, 0, 0.58, 1]}
+    ]
+   },
+   "opacity": {"a": false, "value": 1},
+   "children": [
+    {
+     "id": "card", "name": "card", "type": "layer", "width": 200, "height": 160,
+     "description": {"self": "card", "composite": ""}, "parent": "card_group", "time_range": [0, 3],
+     "position": {"a": false, "value": [100, 80, 0]}, "anchor": {"a": false, "value": [100, 80, 0]},
+     "scale": {"a": false, "value": [1, 1, 1]}, "rotation": {"a": false, "value": [0, 0, 0]},
+     "opacity": {"a": false, "value": 1},
+     "asset": {"url": "https://example.com/edit_base/card.png", "source": "user", "prompt": ""}, "children": []
+    },
+    {
+     "id": "badge", "name": "badge", "type": "layer", "width": 60, "height": 60,
+     "description": {"self": "badge", "composite": ""}, "parent": "card_group", "time_range": [0, 3],
+     "position": {"a": false, "value": [170, 20, 1]}, "anchor": {"a": false, "value": [30, 30, 0]},
+     "scale": {"a": false, "value": [1, 1, 1]},
+     "rotation": {"a": true, "animation": [{"t": [0, 3], "start": [0, 0, 0], "end": [0, 0, 360], "easing": [0, 0, 1, 1]}]},
+     "opacity": {"a": false, "value": 1},
+     "asset": {"url": "https://example.com/edit_base/badge.png", "source": "user", "prompt": ""}, "children": []
+    }
+   ]
+  },
+  {
+   "id": "sparkles", "name": "sparkles", "type": "null", "width": 400, "height": 300,
+   "description": {"self": "sparkles", "composite": ""}, "parent": null, "time_range": [0, 3],
+   "position": {"a": false, "value": [200, 150, 3]}, "anchor": {"a": false, "value": [200, 150, 0]},
+   "scale": {"a": false, "value": [1, 1, 1]}, "rotation": {"a": false, "value": [0, 0, 0]},
+   "opacity": {"a": false, "value": 1},
+   "children": [
+    {
+     "id": "sparkles__precomp_main__emitter", "name": "sparkles", "type": "particle", "width": 120, "height": 90,
+     "description": {"self": "sparkles", "composite": ""}, "parent": "sparkles", "time_range": [0, 3],
+     "position": {"a": false, "value": [200, 100, 0]}, "anchor": {"a": false, "value": [0, 0, 0]},
+     "scale": {"a": false, "value": [1, 1, 1]}, "rotation": {"a": false, "value": [0, 0, 0]},
+     "opacity": {"a": false, "value": 1}, "children": [],
+     "particle": {"options": {"maxCount": 40, "startLifetime": [0, 1.5]}, "emission": {"rateOverTime": [0, 12]}}
+    }
+   ]
+  }
+ ]
+}

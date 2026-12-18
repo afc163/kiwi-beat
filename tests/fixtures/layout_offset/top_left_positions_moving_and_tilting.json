@@ -1,0 +1,53 @@
+{
+ "note": "ball's first keyframe is its box top-left under a centre anchor and it keeps moving (never within 25 px); pet is written by its box top-left under a bottom-centre anchor, appears at 0.5 s (time_range) and then holds a 30 degree tilt. anchor_pair_tl shifts ball by (25, 25) and pet by (50, 100); once repaired pet rests 26 px from its box centre (the held tilt) but starts on it, so nothing stays unresolved.",
+ "request": {
+  "layer_urls": ["https://example.com/layout/ball.png", "https://example.com/layout/pet.png"],
+  "layer_positions": [[100, 400, 50, 50], [350, 100, 100, 100]], "canvas_size": [600, 600]
+ },
+ "dsl": {
+  "meta": {"duration": 3, "fps": 30, "width": 600, "height": 600},
+  "layers": [
+   {
+    "id": "ball", "type": "layer", "width": 50, "height": 50,
+    "position": {
+     "a": true,
+     "animation": [
+      {"t": [0, 1], "start": [100, 400, 1], "end": [300, 200, 1], "easing": [0, 0, 0.58, 1]},
+      {"t": [1, 2], "start": [300, 200, 1], "end": [500, 400, 1], "easing": [0.42, 0, 1, 1]},
+      {"t": [2, 3], "start": [500, 400, 1], "end": [100, 400, 1], "easing": [0.42, 0, 0.58, 1]}
+     ]
+    },
+    "anchor": {"a": false, "value": [25, 25, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+    "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+    "asset": {"source": "user", "url": "https://example.com/layout/ball.png"}
+   },
+   {
+    "id": "pet", "type": "layer", "width": 100, "height": 100, "time_range": [0.5, 3],
+    "position": {"a": false, "value": [350, 100, 2]}, "anchor": {"a": false, "value": [50, 100, 0]},
+    "scale": {"a": false, "value": [1, 1, 1]},
+    "rotation": {
+     "a": true,
+     "animation": [
+      {"t": [0.5, 1], "start": [0, 0, 0], "end": [0, 0, 30], "easing": [0, 0, 0.58, 1]},
+      {"t": [1, 3], "start": [0, 0, 30], "end": [0, 0, 30], "easing": [0, 0, 1, 1]}
+     ]
+    },
+    "opacity": {
+     "a": true,
+     "animation": [
+      {"t": [0.5, 0.8], "start": [0], "end": [1], "easing": [0, 0, 1, 1]},
+      {"t": [0.8, 3], "start": [1], "end": [1], "easing": [0, 0, 1, 1]}
+     ]
+    },
+    "asset": {"source": "user", "url": "https://example.com/layout/pet.png"}
+   }
+  ]
+ },
+ "expected": {
+  "edits": [
+   {"layer": "ball", "rule": "anchor_pair_tl", "delta": [25.0, 25.0]},
+   {"layer": "pet", "rule": "anchor_pair_tl", "delta": [50.0, 100.0]}
+  ],
+  "declined": [], "never_reaching_before": ["ball", "pet"], "never_reaching_after": []
+ }
+}

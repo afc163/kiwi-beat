@@ -1,0 +1,65 @@
+{
+ "note": "Three children of a group whose rest frame origin is (100, 200) are written in canvas coordinates (position - anchor == box top-left): child_canvas shifts each by (-100, -200). The group bobs, squashes and wobbles but is authored at scale 1 / rotation 0.",
+ "request": {
+  "layer_urls": [
+   "https://example.com/layout/card.png", "https://example.com/layout/badge.png",
+   "https://example.com/layout/title.png"
+  ],
+  "layer_positions": [[150, 250, 300, 200], [420, 220, 80, 80], [120, 480, 360, 60]], "canvas_size": [600, 800]
+ },
+ "dsl": {
+  "meta": {"duration": 4, "fps": 30, "width": 600, "height": 800},
+  "layers": [
+   {
+    "id": "stack", "type": "null", "width": 400, "height": 500,
+    "position": {
+     "a": true,
+     "animation": [
+      {"t": [0, 1], "start": [300, 700, 0], "end": [300, 680, 0], "easing": [0.42, 0, 0.58, 1]},
+      {"t": [1, 2], "start": [300, 680, 0], "end": [300, 700, 0], "easing": [0.42, 0, 0.58, 1]},
+      {"t": [2, 4], "start": [300, 700, 0], "end": [300, 700, 0], "easing": [0, 0, 1, 1]}
+     ]
+    },
+    "anchor": {"a": false, "value": [200, 500, 0]},
+    "scale": {
+     "a": true,
+     "animation": [
+      {"t": [0, 0.5], "start": [1, 1, 1], "end": [1.04, 0.96, 1], "easing": [0, 0, 0.58, 1]},
+      {"t": [0.5, 1], "start": [1.04, 0.96, 1], "end": [1, 1, 1], "easing": [0.42, 0, 1, 1]},
+      {"t": [1, 4], "start": [1, 1, 1], "end": [1, 1, 1], "easing": [0, 0, 1, 1]}
+     ]
+    },
+    "rotation": {
+     "a": true,
+     "animation": [
+      {"t": [0, 1], "start": [0, 0, 0], "end": [0, 0, 3], "easing": [0.42, 0, 0.58, 1]},
+      {"t": [1, 2], "start": [0, 0, 3], "end": [0, 0, -3], "easing": [0.42, 0, 0.58, 1]},
+      {"t": [2, 2.5], "start": [0, 0, -3], "end": [0, 0, 0], "easing": [0.42, 0, 0.58, 1]},
+      {"t": [2.5, 4], "start": [0, 0, 0], "end": [0, 0, 0], "easing": [0, 0, 1, 1]}
+     ]
+    },
+    "opacity": {"a": false, "value": 1},
+    "children": [
+     {
+      "id": "card", "type": "layer", "width": 300, "height": 200, "position": {"a": false, "value": [300, 350, 1]},
+      "anchor": {"a": false, "value": [150, 100, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+      "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+      "asset": {"source": "user", "url": "https://example.com/layout/card.png"}, "parent": "stack"
+     },
+     {
+      "id": "badge", "type": "layer", "width": 80, "height": 80, "position": {"a": false, "value": [460, 260, 2]},
+      "anchor": {"a": false, "value": [40, 40, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+      "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+      "asset": {"source": "user", "url": "https://example.com/layout/badge.png"}, "parent": "stack"
+     },
+     {
+      "id": "title", "type": "layer", "width": 360, "height": 60, "position": {"a": false, "value": [300, 510, 3]},
+      "anchor": {"a": false, "value": [180, 30, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+      "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+      "asset": {"source": "user", "url": "https://example.com/layout/title.png"}, "parent": "stack"
+     }
+    ]
+   }
+  ]
+ }
+}

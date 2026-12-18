@@ -1,0 +1,289 @@
+{
+  "version": "3.9",
+  "playerVersion": {"web": "2.0.0", "native": "0.0.1"},
+  "type": "ge",
+  "compositionId": "kb-golden_rain-composition",
+  "images": [
+    {
+      "url": "textures/coin.png",
+      "renderLevel": "B+",
+      "id": "kb-golden_rain-image-coin"
+    },
+    {
+      "url": "textures/envelope.png",
+      "renderLevel": "B+",
+      "id": "kb-golden_rain-image-envelope"
+    }
+  ],
+  "textures": [
+    {
+      "source": {"id": "kb-golden_rain-image-coin"},
+      "flipY": true,
+      "id": "kb-golden_rain-texture-coin",
+      "dataType": "Texture"
+    },
+    {
+      "source": {"id": "kb-golden_rain-image-envelope"},
+      "flipY": true,
+      "id": "kb-golden_rain-texture-envelope",
+      "dataType": "Texture"
+    }
+  ],
+  "shapes": [],
+  "plugins": [],
+  "requires": [],
+  "bins": [],
+  "compositions": [
+    {
+      "id": "kb-golden_rain-composition",
+      "name": "golden rain",
+      "duration": 5,
+      "startTime": 0,
+      "endBehavior": 5,
+      "previewSize": [750, 1000],
+      "camera": {
+        "fov": 60,
+        "far": 40,
+        "near": 0.1,
+        "clipMode": 1,
+        "position": [0, 0, 8],
+        "rotation": [0, 0, 0]
+      },
+      "items": [
+        {"id": "kb-golden_rain-item-coins"},
+        {"id": "kb-golden_rain-item-envelopes"}
+      ],
+      "components": [
+        {"id": "kb-golden_rain-compositioncomponent"}
+      ],
+      "children": [
+        {"id": "kb-golden_rain-item-coins"},
+        {"id": "kb-golden_rain-item-envelopes"}
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "kb-golden_rain-item-coins",
+      "name": "coins",
+      "duration": 5,
+      "type": "2",
+      "visible": true,
+      "endBehavior": 0,
+      "delay": 0,
+      "renderLevel": "B+",
+      "transform": {
+        "position": {"x": 0, "y": 7.0206, "z": 0},
+        "eulerHint": {"x": 0, "y": 0, "z": 0},
+        "scale": {"x": 1, "y": 1, "z": 1}
+      },
+      "components": [
+        {"id": "kb-golden_rain-particle-coins"}
+      ],
+      "dataType": "VFXItemData",
+      "children": []
+    },
+    {
+      "id": "kb-golden_rain-item-envelopes",
+      "name": "envelopes",
+      "duration": 5,
+      "type": "2",
+      "visible": true,
+      "endBehavior": 0,
+      "delay": 0,
+      "renderLevel": "B+",
+      "transform": {
+        "position": {"x": 0, "y": 7.0206, "z": 0},
+        "eulerHint": {"x": 0, "y": 0, "z": 0},
+        "scale": {"x": 1, "y": 1, "z": 1}
+      },
+      "components": [
+        {"id": "kb-golden_rain-particle-envelopes"}
+      ],
+      "dataType": "VFXItemData",
+      "children": []
+    }
+  ],
+  "components": [
+    {
+      "options": {
+        "startColor": [8, [1, 1, 1, 1]],
+        "maxCount": 40,
+        "startLifetime": [4, [3.3, 3.8]],
+        "startDelay": [0, 0],
+        "startSize": [4, [0.5, 0.72]],
+        "sizeAspect": [0, 1],
+        "start3DSize": false,
+        "looping": true,
+        "startRotationZ": [4, [-25, 25]]
+      },
+      "renderer": {
+        "renderMode": 0,
+        "texture": {"id": "kb-golden_rain-texture-coin"},
+        "blending": 0,
+        "side": 1032,
+        "occlusion": false,
+        "transparentOcclusion": false,
+        "anchor": [0, 0]
+      },
+      "shape": {
+        "arcMode": 0,
+        "alignSpeedDirection": false,
+        "upDirection": [0, 0, 1],
+        "type": 6,
+        "width": 9.3608,
+        "height": 0.9853
+      },
+      "emission": {"rateOverTime": [0, 8], "bursts": [], "burstOffsets": []},
+      "positionOverLifetime": {
+        "asMovement": false,
+        "gravity": [0, -2.6, 0],
+        "gravityOverLifetime": [0, 1],
+        "linearX": [4, [-0.3, 0.3]],
+        "linearY": [4, [-1.2, -0.3]]
+      },
+      "sizeOverLifetime": {
+        "separateAxes": true,
+        "x": [
+          21,
+          [
+            [4, [0, 1]],
+            [4, [0.12, 0.2]],
+            [4, [0.24, 1]],
+            [4, [0.36, 0.2]],
+            [4, [0.48, 1]],
+            [4, [0.6, 0.2]],
+            [4, [0.72, 1]],
+            [4, [0.84, 0.2]],
+            [4, [1, 1]]
+          ]
+        ],
+        "y": [0, 1]
+      },
+      "colorOverLifetime": {"opacity": [21, [[4, [0, 0]], [4, [0.05, 1]], [4, [0.92, 1]], [4, [1, 0]]]]},
+      "rotationOverLifetime": {"asRotation": false, "z": [4, [-30, 30]]},
+      "id": "kb-golden_rain-particle-coins",
+      "item": {"id": "kb-golden_rain-item-coins"},
+      "dataType": "ParticleSystem"
+    },
+    {
+      "options": {
+        "startColor": [8, [1, 1, 1, 1]],
+        "maxCount": 20,
+        "startLifetime": [4, [3.8, 4.4]],
+        "startDelay": [0, 0],
+        "startSize": [4, [0.55, 0.75]],
+        "sizeAspect": [0, 0.75],
+        "start3DSize": false,
+        "looping": true,
+        "startRotationZ": [4, [-35, 35]]
+      },
+      "renderer": {
+        "renderMode": 0,
+        "texture": {"id": "kb-golden_rain-texture-envelope"},
+        "blending": 0,
+        "side": 1032,
+        "occlusion": false,
+        "transparentOcclusion": false,
+        "anchor": [0, 0]
+      },
+      "shape": {
+        "arcMode": 0,
+        "alignSpeedDirection": false,
+        "upDirection": [0, 0, 1],
+        "type": 6,
+        "width": 9.3608,
+        "height": 0.9853
+      },
+      "emission": {"rateOverTime": [0, 3], "bursts": [], "burstOffsets": []},
+      "positionOverLifetime": {
+        "asMovement": false,
+        "gravity": [0, -2, 0],
+        "gravityOverLifetime": [0, 1],
+        "linearX": [4, [-0.45, 0.45]],
+        "linearY": [4, [-1, -0.3]]
+      },
+      "colorOverLifetime": {"opacity": [21, [[4, [0, 0]], [4, [0.05, 1]], [4, [0.92, 1]], [4, [1, 0]]]]},
+      "rotationOverLifetime": {"asRotation": false, "z": [4, [-50, 50]]},
+      "id": "kb-golden_rain-particle-envelopes",
+      "item": {"id": "kb-golden_rain-item-envelopes"},
+      "dataType": "ParticleSystem"
+    },
+    {
+      "id": "kb-golden_rain-compositioncomponent",
+      "dataType": "CompositionComponent",
+      "timelineAsset": {"id": "kb-golden_rain-timeline-asset-1"},
+      "sceneBindings": [
+        {
+          "key": {"id": "kb-golden_rain-object-binding-track-1"},
+          "value": {"id": "kb-golden_rain-item-coins"}
+        },
+        {
+          "key": {"id": "kb-golden_rain-object-binding-track-2"},
+          "value": {"id": "kb-golden_rain-item-envelopes"}
+        }
+      ],
+      "item": {"id": "kb-golden_rain-composition"}
+    }
+  ],
+  "materials": [],
+  "shaders": [],
+  "geometries": [],
+  "animations": [],
+  "miscs": [
+    {
+      "tracks": [
+        {"id": "kb-golden_rain-object-binding-track-1"},
+        {"id": "kb-golden_rain-object-binding-track-2"}
+      ],
+      "id": "kb-golden_rain-timeline-asset-1",
+      "dataType": "TimelineAsset"
+    },
+    {
+      "id": "kb-golden_rain-activation-track-1",
+      "dataType": "ActivationTrack",
+      "children": [],
+      "clips": [
+        {"id": "kb-golden_rain-activation-playable-asset-1"}
+      ]
+    },
+    {
+      "id": "kb-golden_rain-object-binding-track-1",
+      "dataType": "ObjectBindingTrack",
+      "children": [
+        {"id": "kb-golden_rain-activation-track-1"}
+      ],
+      "clips": []
+    },
+    {
+      "id": "kb-golden_rain-activation-track-2",
+      "dataType": "ActivationTrack",
+      "children": [],
+      "clips": [
+        {"id": "kb-golden_rain-activation-playable-asset-2"}
+      ]
+    },
+    {
+      "id": "kb-golden_rain-object-binding-track-2",
+      "dataType": "ObjectBindingTrack",
+      "children": [
+        {"id": "kb-golden_rain-activation-track-2"}
+      ],
+      "clips": []
+    },
+    {
+      "id": "kb-golden_rain-activation-playable-asset-1",
+      "dataType": "ActivationPlayableAsset",
+      "start": 0,
+      "duration": 5,
+      "endBehavior": 0
+    },
+    {
+      "id": "kb-golden_rain-activation-playable-asset-2",
+      "dataType": "ActivationPlayableAsset",
+      "start": 0,
+      "duration": 5,
+      "endBehavior": 0
+    }
+  ]
+}

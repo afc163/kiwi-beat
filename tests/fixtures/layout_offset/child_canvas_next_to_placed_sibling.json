@@ -1,0 +1,42 @@
+{
+ "note": "Group origin (180, 160): mug is placed in the group frame, sprig is written in canvas coordinates (350 - 30, 290 - 30 == its box top-left) and sits 241 px off: child_canvas shifts it by (-180, -160); its placed sibling does not block the edit.",
+ "request": {
+  "layer_urls": ["https://example.com/layout/mug.png", "https://example.com/layout/sprig.png"],
+  "layer_positions": [[200, 200, 100, 100], [320, 260, 60, 60]], "canvas_size": [500, 500]
+ },
+ "dsl": {
+  "meta": {"duration": 3, "fps": 30, "width": 500, "height": 500},
+  "layers": [
+   {
+    "id": "shelf", "type": "null", "width": 300, "height": 200, "position": {"a": false, "value": [180, 160, 0]},
+    "anchor": {"a": false, "value": [0, 0, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+    "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+    "children": [
+     {
+      "id": "mug", "type": "layer", "width": 100, "height": 100, "position": {"a": false, "value": [70, 90, 1]},
+      "anchor": {"a": false, "value": [50, 50, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+      "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+      "asset": {"source": "user", "url": "https://example.com/layout/mug.png"}, "parent": "shelf"
+     },
+     {
+      "id": "sprig", "type": "layer", "width": 60, "height": 60, "position": {"a": false, "value": [350, 290, 2]},
+      "anchor": {"a": false, "value": [30, 30, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+      "rotation": {
+       "a": true,
+       "animation": [
+        {"t": [0, 1.5], "start": [0, 0, 0], "end": [0, 0, 8], "easing": [0.42, 0, 0.58, 1]},
+        {"t": [1.5, 3], "start": [0, 0, 8], "end": [0, 0, 0], "easing": [0.42, 0, 0.58, 1]}
+       ]
+      },
+      "opacity": {"a": false, "value": 1}, "asset": {"source": "user", "url": "https://example.com/layout/sprig.png"},
+      "parent": "shelf"
+     }
+    ]
+   }
+  ]
+ },
+ "expected": {
+  "edits": [{"layer": "sprig", "rule": "child_canvas", "delta": [-180.0, -160.0]}], "declined": [],
+  "never_reaching_before": ["sprig"], "never_reaching_after": []
+ }
+}

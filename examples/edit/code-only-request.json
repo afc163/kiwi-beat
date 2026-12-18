@@ -1,0 +1,6 @@
+{
+  "base_dsl": "../../out/celebration-gift/final.json",
+  "target_layers": ["gift"],
+  "replacement_assets": {"gift": "crown_gift_small.png"},
+  "meta_overrides": {"duration": 3}
+}

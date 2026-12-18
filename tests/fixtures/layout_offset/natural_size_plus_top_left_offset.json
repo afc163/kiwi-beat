@@ -1,0 +1,66 @@
+{
+ "note": "underline is written at its 210x30 pixel size for a 196x28 box, top-left on the box under a zero anchor: the fit only resizes (delta 0, rest error 7.1 -> 0). In the same pass packet, written by its box top-left under a centre anchor, gets anchor_pair_tl (40, 50). A rotated URL (sticker) is not judged and an unbound root text does not block root edits.",
+ "request": {
+  "layer_urls": [
+   "https://example.com/layout/underline.png", "https://example.com/layout/packet.png",
+   "https://example.com/layout/sticker.png"
+  ],
+  "layer_positions": [[100, 200, 196, 28], [450, 80, 80, 100], [240, 30, 120, 60]], "canvas_size": [600, 400],
+  "image_sizes": [[210, 30], [80, 100], [120, 60]], "layer_rotations": [0, 0, 10]
+ },
+ "dsl": {
+  "meta": {"duration": 3, "fps": 30, "width": 600, "height": 400},
+  "layers": [
+   {
+    "id": "underline", "type": "layer", "width": 210, "height": 30, "position": {"a": false, "value": [100, 200, 1]},
+    "anchor": {"a": false, "value": [0, 0, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+    "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+    "asset": {"source": "user", "url": "https://example.com/layout/underline.png"}
+   },
+   {
+    "id": "packet", "type": "layer", "width": 80, "height": 100,
+    "position": {
+     "a": true,
+     "animation": [
+      {"t": [0, 0.5], "start": [530, 80, 2], "end": [450, 80, 2], "easing": [0, 0, 0.58, 1]},
+      {"t": [0.5, 1.5], "start": [450, 80, 2], "end": [450, 70, 2], "easing": [0.42, 0, 0.58, 1]},
+      {"t": [1.5, 2.5], "start": [450, 70, 2], "end": [450, 90, 2], "easing": [0.42, 0, 0.58, 1]},
+      {"t": [2.5, 3], "start": [450, 90, 2], "end": [450, 80, 2], "easing": [0.42, 0, 0.58, 1]}
+     ]
+    },
+    "anchor": {"a": false, "value": [40, 50, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+    "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+    "asset": {"source": "user", "url": "https://example.com/layout/packet.png"}
+   },
+   {
+    "id": "caption", "type": "text", "width": 240, "height": 40, "position": {"a": false, "value": [300, 360, 3]},
+    "anchor": {"a": false, "value": [0, 0, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+    "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+    "text": {"content": "示例标题", "font": "AlibabaPuHuiTi", "size": 24, "color": "#FFFFFF", "align": "center"}
+   },
+   {
+    "id": "sticker__rot", "type": "null", "width": 120, "height": 60, "position": {"a": false, "value": [300, 60, 4]},
+    "anchor": {"a": false, "value": [60, 30, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+    "rotation": {"a": false, "value": [0, 0, 10]}, "opacity": {"a": false, "value": 1},
+    "children": [
+     {
+      "id": "sticker", "type": "layer", "width": 120, "height": 60, "position": {"a": false, "value": [0, 0, 0]},
+      "anchor": {"a": false, "value": [0, 0, 0]}, "scale": {"a": false, "value": [1, 1, 1]},
+      "rotation": {"a": false, "value": [0, 0, 0]}, "opacity": {"a": false, "value": 1},
+      "asset": {"source": "user", "url": "https://example.com/layout/sticker.png"}, "parent": "sticker__rot"
+     }
+    ]
+   }
+  ]
+ },
+ "expected": {
+  "size_edits": [
+   {
+    "layer": "underline", "rule": "natural_size", "size_from": [210, 30], "size_to": [196, 28], "anchor_to": [0, 0],
+    "delta": [0.0, 0.0]
+   }
+  ],
+  "edits": [{"layer": "packet", "rule": "anchor_pair_tl", "delta": [40.0, 50.0]}], "declined": [],
+  "rest_error_before": {"underline": 7.1}, "rest_error_after": {"underline": 0.0}
+ }
+}
