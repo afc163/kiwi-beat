@@ -1,0 +1,16 @@
+README-zh_CN.md
+  h_8022b5d40acb39 117-119
+README.md
+  h_8022b5d40acb39 123-125,132
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "cb9becc5a3df3a75c592796829e16a6dccd016be",
+  "prompts": {},
+  "humans": {
+    "h_8022b5d40acb39": {
+      "author": "yiiqii <yfj5tzl2005@sina.com>"
+    }
+  }
+}
