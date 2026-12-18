@@ -1,0 +1,543 @@
+.github/workflows/ci.yml
+  s_fe6947decdc147::t_e2e3b1137865f3 1-42
+.gitignore
+  s_fe6947decdc147::t_be39707bc685a7 1-8
+LICENSE
+  s_fe6947decdc147::t_8a936f1db04c1a 1-22
+NOTICE
+  s_fe6947decdc147::t_63d0e7c00a0181 1-36
+README-zh_CN.md
+  s_fe6947decdc147::t_ce642df4b189c6 1-154
+README.md
+  s_fe6947decdc147::t_b082f232167b8e 1-162
+bridge/common.mjs
+  s_fe6947decdc147::t_b71f331aabe1d9 1-178
+bridge/convert.mjs
+  s_fe6947decdc147::t_2008b2a43a89c6 1-474
+bridge/package.json
+  s_fe6947decdc147::t_38d06722d2aa98 1-22
+bridge/particles.mjs
+  s_fe6947decdc147::t_67c3df4db0f14c 1-434
+bridge/preview/template.html
+  s_fe6947decdc147::t_ca3b6242b1e88d 1-419
+bridge/test/bridge.test.mjs
+  s_fe6947decdc147::t_f9913c23f69a48 1-312
+bridge/test/particles.test.mjs
+  s_fe6947decdc147::t_3588fbef4260b0 1-347
+bridge/validate.mjs
+  s_fe6947decdc147::t_50f9a306034f8e 1-37
+docs/error-codes.md
+  s_fe6947decdc147::t_a39219bc56a598 1-130
+examples/edit/README.md
+  s_fe6947decdc147::t_e48a16f954f4b8 1-89
+examples/edit/code-only-request.json
+  s_fe6947decdc147::t_1049c6b7ca9ca5 1-6
+examples/edit/make_raw.py
+  s_fe6947decdc147::t_b2e7123cc7f1c5 1-70
+examples/edit/request.json
+  s_fe6947decdc147::t_21e116329ffa48 1-4
+examples/edit/targeted-request.json
+  s_fe6947decdc147::t_8b0d3bbebfacf4 1-7
+examples/gift-box/draw_images.py
+  s_fe6947decdc147::t_8fd6f215c7c90a 1-57
+examples/gift-box/make_raw.py
+  s_fe6947decdc147::t_ced5d7a4c5d78c 1-73
+examples/gift-box/request.json
+  s_fe6947decdc147::t_5c886d8abada06 1-9
+examples/particles/README.md
+  s_fe6947decdc147::t_5c334ecbca979e 1-126
+examples/particles/celebration-gift/make_raw.py
+  s_fe6947decdc147::t_3403cb3b4f968c 1-299
+examples/particles/celebration-gift/request.json
+  s_fe6947decdc147::t_97a9d0741c3f05 1-19
+examples/particles/flash-sale-banner/make_raw.py
+  s_fe6947decdc147::t_f3ec85830aba1e 1-218
+examples/particles/flash-sale-banner/request.json
+  s_fe6947decdc147::t_864d93d930492c 1-23
+examples/particles/fresh-beverage/make_raw.py
+  s_fe6947decdc147::t_0ee103de3bdf9e 1-185
+examples/particles/fresh-beverage/request.json
+  s_fe6947decdc147::t_1b8c74faf2ca04 1-23
+examples/particles/lucky-treasure/make_raw.py
+  s_fe6947decdc147::t_c5a0622ff42721 1-231
+examples/particles/lucky-treasure/request.json
+  s_fe6947decdc147::t_f897dd757d2ee5 1-23
+examples/split/README.md
+  s_fe6947decdc147::t_327d13f178a7d3 1-147
+examples/split/full_canvas_layers.py
+  s_fe6947decdc147::t_86ad32043110a6 1-39
+examples/text-only/request.json
+  s_fe6947decdc147::t_392e1fb1e03975 1-5
+kiwibeat/__init__.py
+  s_fe6947decdc147::t_6a90ba7c8cdef4 1-6
+kiwibeat/__main__.py
+  s_fe6947decdc147::t_4f5bcda07a275a 1-6
+kiwibeat/bridge.py
+  s_fe6947decdc147::t_089dba77ff53fe 1-329
+kiwibeat/cli.py
+  s_fe6947decdc147::t_5b980752295fe1 1-315
+kiwibeat/commands/__init__.py
+  s_fe6947decdc147::t_dff02c96b5e9ba 1
+kiwibeat/commands/check.py
+  s_fe6947decdc147::t_1fe9a587e247a9 1-556
+kiwibeat/commands/convert.py
+  s_fe6947decdc147::t_39902ff808a9cd 1-387
+kiwibeat/commands/enrich.py
+  s_fe6947decdc147::t_58791f56c26add 1-148
+kiwibeat/commands/prepare.py
+  s_fe6947decdc147::t_965fd7aaccf5df 1-715
+kiwibeat/commands/presets.py
+  s_fe6947decdc147::t_e11abb3917f9bf 1-303
+kiwibeat/commands/split.py
+  s_fe6947decdc147::t_fe79ded281628f 1-404
+kiwibeat/config.py
+  s_fe6947decdc147::t_4a1ac7c9772129 1-920
+kiwibeat/context.py
+  s_fe6947decdc147::t_a5904a8f46432e 1-482
+kiwibeat/converter.py
+  s_fe6947decdc147::t_bcff4bb41555b9 1-39
+kiwibeat/core/__init__.py
+  s_fe6947decdc147::t_535dd0b70cb36e 1
+kiwibeat/core/bridge_compat.py
+  s_fe6947decdc147::t_0748b2f2179856 1-232
+kiwibeat/core/easing.py
+  s_fe6947decdc147::t_1a2c2c7807be78 1-63
+kiwibeat/core/error_codes.py
+  s_fe6947decdc147::t_6f9f9c3e617718 1-197
+kiwibeat/core/errors.py
+  s_fe6947decdc147::t_36f7e5a295a8c5 1-122
+kiwibeat/core/image_meta.py
+  s_fe6947decdc147::t_ebcd401344f12a 1-64
+kiwibeat/core/image_resources.py
+  s_fe6947decdc147::t_d2294869f6c80b 1-156
+kiwibeat/core/input_parsing.py
+  s_fe6947decdc147::t_0dea6f73b1cc0e 1-102
+kiwibeat/core/io_utils.py
+  s_fe6947decdc147::t_1cfc2960afbb0c 1-59
+kiwibeat/core/local_files.py
+  s_fe6947decdc147::t_bfdffae53233d4 1-161
+kiwibeat/core/particle_contract.py
+  s_fe6947decdc147::t_17f57b76ec47ae 1-1703
+kiwibeat/core/request_urls.py
+  s_fe6947decdc147::t_d9ddd320a24226 1-143
+kiwibeat/core/response_warnings.py
+  s_fe6947decdc147::t_e8aacd0d5fc8fd 1-334
+kiwibeat/core/types.py
+  s_fe6947decdc147::t_a617a2a6dd3de8 1-124
+kiwibeat/core/validators/animation_schema.py
+  s_fe6947decdc147::t_799837414a0a16 1-539
+kiwibeat/core/validators/hidden_wait.py
+  s_fe6947decdc147::t_026c1e7862a897 1-128
+kiwibeat/core/validators/image_assets.py
+  s_fe6947decdc147::t_8acd0ee33c701c 1-52
+kiwibeat/core/validators/inline_svg.py
+  s_fe6947decdc147::t_04263ee2240d3d 1-229
+kiwibeat/core/validators/layer_rotation.py
+  s_fe6947decdc147::t_67c193c42bae04 1-614
+kiwibeat/core/validators/layout_offset.py
+  s_fe6947decdc147::t_1d8385b801a89a 1-1414
+kiwibeat/core/validators/layout_overlap.py
+  s_fe6947decdc147::t_d77a1e33e2ce9e 1-678
+kiwibeat/core/validators/llm_svg_guard.py
+  s_fe6947decdc147::t_240d0b8b3fe207 1-780
+kiwibeat/core/validators/motion.py
+  s_fe6947decdc147::t_90b00078f34921 1-64
+kiwibeat/core/validators/particle_edit_guard.py
+  s_fe6947decdc147::t_39c93273231a55 1-399
+kiwibeat/core/validators/position_recovery.py
+  s_fe6947decdc147::t_aeb89de9546347 1-151
+kiwibeat/core/validators/source_layer_order.py
+  s_fe6947decdc147::t_6d9a945dce7b63 1-986
+kiwibeat/core/validators/source_layout.py
+  s_fe6947decdc147::t_68cf4820f86f41 1-525
+kiwibeat/core/validators/structure.py
+  s_fe6947decdc147::t_d9e3e1196108c7 1-196
+kiwibeat/core/validators/svg_assets.py
+  s_fe6947decdc147::t_3f0dc2bd9e5ee7 1-337
+kiwibeat/core/validators/text_blocks.py
+  s_fe6947decdc147::t_52628c7b86675c 1-166
+kiwibeat/core/validators/text_layers.py
+  s_fe6947decdc147::t_d8de7eb6e6f1e9 1-333
+kiwibeat/core/validators/text_pivot.py
+  s_fe6947decdc147::t_64c0917f897bf4 1-146
+kiwibeat/core/validators/user_assets.py
+  s_fe6947decdc147::t_e126eaee063af1 1-198
+kiwibeat/core/validators/z_order.py
+  s_fe6947decdc147::t_b9255d9cab7a97 1-467
+kiwibeat/deadline.py
+  s_fe6947decdc147::t_d414096f2404ae 1-373
+kiwibeat/llm/client.py
+  s_fe6947decdc147::t_38857763e1cd28 1-1822
+kiwibeat/llm/http_diagnostics.py
+  s_fe6947decdc147::t_9bf64f8dcf0078 1-99
+kiwibeat/llm/parsing.py
+  s_fe6947decdc147::t_51529bea74d277 1-376
+kiwibeat/llm/redaction.py
+  s_fe6947decdc147::t_174abfad19f0bd 1-148
+kiwibeat/observability.py
+  s_fe6947decdc147::t_15a72278d39828 1-417
+kiwibeat/orchestrator.py
+  s_fe6947decdc147::t_fc533689ec1756 1-438
+kiwibeat/pipelines/base.py
+  s_fe6947decdc147::t_233e100e7d6510 1-52
+kiwibeat/pipelines/edit_common.py
+  s_fe6947decdc147::t_0566a6dd27b28d 1-370
+kiwibeat/pipelines/edit_dsl.py
+  s_fe6947decdc147::t_7bbe8ddb73ba55 1-835
+kiwibeat/pipelines/edit_layers.py
+  s_fe6947decdc147::t_050d9204459b8e 1-1074
+kiwibeat/pipelines/from_ref_image.py
+  s_fe6947decdc147::t_b1bc886d3f1c6f 1-206
+kiwibeat/pipelines/postprocessing.py
+  s_fe6947decdc147::t_bf82f418258e6b 1-562
+kiwibeat/pipelines/summary_preview.py
+  s_fe6947decdc147::t_c1ed6420f2301c 1-186
+kiwibeat/pipelines/text_only.py
+  s_fe6947decdc147::t_155fa648f3da70 1-311
+kiwibeat/pipelines/with_layer_urls.py
+  s_fe6947decdc147::t_4bc504677e3cb2 1-1467
+kiwibeat/pipelines/with_particle_effects.py
+  s_fe6947decdc147::t_7a094d16908af0 1-980
+kiwibeat/presets/README.md
+  s_fe6947decdc147::t_fb37ff42830d84 1-123
+kiwibeat/presets/__init__.py
+  s_fe6947decdc147::t_fe91324804b392 1-193
+kiwibeat/presets/particles/bubbles/draw_textures.py
+  s_fe6947decdc147::t_1a27e7cd18b2b5 1-80
+kiwibeat/presets/particles/bubbles/preset.json
+  s_fe6947decdc147::t_170e58dc1a751b 1-84
+kiwibeat/presets/particles/bubbles/source.ge.json
+  s_fe6947decdc147::t_f8da84c8fa126f 1-269
+kiwibeat/presets/particles/confetti/draw_textures.py
+  s_fe6947decdc147::t_112117dc4ae547 1-94
+kiwibeat/presets/particles/confetti/preset.json
+  s_fe6947decdc147::t_5a7789e7ea8999 1-85
+kiwibeat/presets/particles/confetti/source.ge.json
+  s_fe6947decdc147::t_4a28ab30b55fff 1-312
+kiwibeat/presets/particles/golden_rain/draw_textures.py
+  s_fe6947decdc147::t_363307d4f1b884 1-140
+kiwibeat/presets/particles/golden_rain/preset.json
+  s_fe6947decdc147::t_ae390ff7d2887b 1-85
+kiwibeat/presets/particles/golden_rain/source.ge.json
+  s_fe6947decdc147::t_ebf3e56b0c225b 1-289
+kiwibeat/presets/particles/sparkle_burst/draw_textures.py
+  s_fe6947decdc147::t_e749132d4a2a81 1-79
+kiwibeat/presets/particles/sparkle_burst/preset.json
+  s_fe6947decdc147::t_92508f7fe3d953 1-94
+kiwibeat/presets/particles/sparkle_burst/source.ge.json
+  s_fe6947decdc147::t_805e8f924b0935 1-283
+kiwibeat/prompts/__init__.py
+  s_fe6947decdc147::t_7968e79b8960e9 1
+kiwibeat/prompts/dsl_edit.txt
+  s_fe6947decdc147::t_c66f3760fbfe70 1-56
+kiwibeat/prompts/dsl_gen_text_only.txt
+  s_fe6947decdc147::t_23f150963aa9ef 1-811
+kiwibeat/prompts/dsl_gen_with_layers.txt
+  s_fe6947decdc147::t_f262059382453e 1-886
+kiwibeat/prompts/dsl_layer_edit.txt
+  s_fe6947decdc147::t_151a7314b1b3c6 1-45
+kiwibeat/prompts/layer_summary.py
+  s_fe6947decdc147::t_d7724128e00ca6 1-29
+kiwibeat/prompts/no_llm_svg.py
+  s_fe6947decdc147::t_b795680171af9c 1-270
+kiwibeat/prompts/particle_text.py
+  s_fe6947decdc147::t_64b8da84a9e2c9 1-96
+kiwibeat/prompts/registry.py
+  s_fe6947decdc147::t_4aa586f534e3c0 1-422
+kiwibeat/prompts/retry_text.py
+  s_fe6947decdc147::t_462428a203e679 1-44
+kiwibeat/prompts/text_layer_text.py
+  s_fe6947decdc147::t_ccdaf810e06952 1-32
+kiwibeat/request.py
+  s_fe6947decdc147::t_ff581df6a7261d 1-428
+kiwibeat/router.py
+  s_fe6947decdc147::t_72dc6ac2df3b2e 1-93
+kiwibeat/splitter/__init__.py
+  s_fe6947decdc147::t_ed0b498b1b7f16 1-23
+kiwibeat/splitter/base.py
+  s_fe6947decdc147::t_8b2be9706d6f2e 1-94
+kiwibeat/splitter/gemini_layers.py
+  s_fe6947decdc147::t_cc5af9bf0d4eb3 1-172
+kiwibeat/splitter/layers.py
+  s_fe6947decdc147::t_8b6b1b7a89b378 1-228
+kiwibeat/splitter/ming_public.py
+  s_fe6947decdc147::t_7a90c8222845bc 1-289
+kiwibeat/splitter/mock.py
+  s_fe6947decdc147::t_9b87b6e75bf415 1-34
+kiwibeat/splitter/public.py
+  s_fe6947decdc147::t_51f787aac274e6 1-178
+kiwibeat/splitter/settings.py
+  s_fe6947decdc147::t_d1514db249bf34 1-143
+kiwibeat/splitter/transport.py
+  s_fe6947decdc147::t_53b291dd0cccba 1-223
+kiwibeat/storage/__init__.py
+  s_fe6947decdc147::t_9ed6e7636b2c91 1-5
+kiwibeat/storage/local.py
+  s_fe6947decdc147::t_6bb32bcd513407 1-63
+pyproject.toml
+  s_fe6947decdc147::t_9e63d6b92810c1 1-45
+skills/kiwi-beat/SKILL.md
+  s_fe6947decdc147::t_fd59105f36d592 1-225
+skills/kiwi-beat/references/dsl-checklist.md
+  s_fe6947decdc147::t_2fb4a0946fc04a 1-127
+skills/kiwi-beat/references/particles.md
+  s_fe6947decdc147::t_227eb103c65ed4 1-117
+skills/kiwi-beat/references/request.md
+  s_fe6947decdc147::t_827be8e3c3a323 1-77
+skills/kiwi-beat/references/setup.md
+  s_fe6947decdc147::t_38373996a587a6 1-53
+skills/kiwi-beat/references/split.md
+  s_fe6947decdc147::t_aff5c31df3c8d9 1-224
+skills/kiwi-beat/references/storyboard.md
+  s_fe6947decdc147::t_49ac0e618ad985 1-152
+tests/conftest.py
+  s_fe6947decdc147::t_23e66eb5d14b08 1-104
+tests/fixtures/edit_bases/inline_svg_in_group_percent_encoded_base.json
+  s_fe6947decdc147::t_95341523625c7f 1-58
+tests/fixtures/edit_bases/particle_pair_and_inline_svg_base.json
+  s_fe6947decdc147::t_9261c5ad0c207d 1-92
+tests/fixtures/layout_offset/centre_position_under_low_anchor_tilting.json
+  s_fe6947decdc147::t_323751d6569d75 1-32
+tests/fixtures/layout_offset/centre_position_under_top_anchor_drop_passes_through.json
+  s_fe6947decdc147::t_4cf5a63dc7edd4 1-29
+tests/fixtures/layout_offset/child_canvas_declined_for_unexplained_sibling.json
+  s_fe6947decdc147::t_26ee423cf471cc 1-38
+tests/fixtures/layout_offset/child_canvas_next_to_placed_sibling.json
+  s_fe6947decdc147::t_39b1b8f67300ec 1-42
+tests/fixtures/layout_offset/falling_layers_x_on_box_edge.json
+  s_fe6947decdc147::t_6dc24c9c1ab845 1-53
+tests/fixtures/layout_offset/group_centre_position_under_bottom_anchor.json
+  s_fe6947decdc147::t_3cc2906d25d287 1-71
+tests/fixtures/layout_offset/group_child_centre_pairing_with_relocated_siblings.json
+  s_fe6947decdc147::t_08dd4b701de848 1-58
+tests/fixtures/layout_offset/group_children_in_canvas_coordinates.json
+  s_fe6947decdc147::t_ea1e7761bad7c7 1-65
+tests/fixtures/layout_offset/intentional_falls_and_shifted_background_untouched.json
+  s_fe6947decdc147::t_165e3bfea41a5b 1-41
+tests/fixtures/layout_offset/layer_larger_than_box_without_image_sizes_untouched.json
+  s_fe6947decdc147::t_33298e3533a8dd 1-27
+tests/fixtures/layout_offset/natural_size_card_larger_than_box.json
+  s_fe6947decdc147::t_5f2f12c9b42656 1-35
+tests/fixtures/layout_offset/natural_size_figure_smaller_than_box.json
+  s_fe6947decdc147::t_7cc6150171a725 1-55
+tests/fixtures/layout_offset/natural_size_in_group_x_centre_y_top.json
+  s_fe6947decdc147::t_0459c8b169cb5f 1-54
+tests/fixtures/layout_offset/natural_size_plus_top_left_offset.json
+  s_fe6947decdc147::t_1985a647a58cf2 1-66
+tests/fixtures/layout_offset/natural_size_sweep_free_x_centre_y.json
+  s_fe6947decdc147::t_3d357d1993f805 1-48
+tests/fixtures/layout_offset/near_miss_without_witness_untouched.json
+  s_fe6947decdc147::t_25a4ccba01afe6 1-39
+tests/fixtures/layout_offset/nested_groups_with_zooming_root_untouched.json
+  s_fe6947decdc147::t_4a4e0916c367f3 1-48
+tests/fixtures/layout_offset/parked_off_canvas_between_turns_untouched.json
+  s_fe6947decdc147::t_7e69ee9551215f 1-41
+tests/fixtures/layout_offset/rocking_group_never_at_rest_child_skipped.json
+  s_fe6947decdc147::t_4eea7c0c16fdb0 1-32
+tests/fixtures/layout_offset/small_decorations_top_left_under_centre_anchor.json
+  s_fe6947decdc147::t_b03b79666c2d87 1-39
+tests/fixtures/layout_offset/thrown_objects_never_on_box_untouched.json
+  s_fe6947decdc147::t_b00fdf8d9fb06f 1-44
+tests/fixtures/layout_offset/title_resting_above_box_unexplained.json
+  s_fe6947decdc147::t_9eab9176080fdd 1-53
+tests/fixtures/layout_offset/top_left_position_under_bottom_left_anchor_scaling.json
+  s_fe6947decdc147::t_5be18041b697c6 1-43
+tests/fixtures/layout_offset/top_left_positions_at_canvas_corners.json
+  s_fe6947decdc147::t_a58fc523fc0e8a 1-38
+tests/fixtures/layout_offset/top_left_positions_moving_and_tilting.json
+  s_fe6947decdc147::t_3f6e25611015e2 1-53
+tests/fixtures/layout_offset/zooming_camera_children_placed_untouched.json
+  s_fe6947decdc147::t_a15c9bfce17699 1-46
+tests/fixtures/particle_effects/single_and_infinite_burst_request.json
+  s_fe6947decdc147::t_578a2d0e31ff08 1-30
+tests/fixtures/text_pivot/centre_anchor_written_from_box_top_left.json
+  s_fe6947decdc147::t_83ecc3850f438d 1-105
+tests/test_anchor_animation.py
+  s_fe6947decdc147::t_89502fe5790270 1-272
+tests/test_auto_plan_default.py
+  s_fe6947decdc147::t_6a2a9809453e58 1-159
+tests/test_base_dsl_url.py
+  s_fe6947decdc147::t_2b83a14817ce2c 1-351
+tests/test_bridge_compat.py
+  s_fe6947decdc147::t_5faa49cf887798 1-415
+tests/test_candidate_functions.py
+  s_fe6947decdc147::t_9ac5cdbcfbf699 1-101
+tests/test_choreography_prompt.py
+  s_fe6947decdc147::t_3c3a96c532bd65 1-106
+tests/test_cmd_check.py
+  s_fe6947decdc147::t_7ebcb34a51dfd3 1-306
+tests/test_cmd_edit_layers.py
+  s_fe6947decdc147::t_ee56e9fd451452 1-403
+tests/test_cmd_enrich.py
+  s_fe6947decdc147::t_e93d21f7ea65b3 1-76
+tests/test_cmd_particles.py
+  s_fe6947decdc147::t_c4424f09f13ca6 1-502
+tests/test_cmd_prepare.py
+  s_fe6947decdc147::t_b560fda0e9685d 1-380
+tests/test_config_env.py
+  s_fe6947decdc147::t_7a775632e6a0a6 1-282
+tests/test_config_splitter.py
+  s_fe6947decdc147::t_2b03d007065e93 1-74
+tests/test_convert_command.py
+  s_fe6947decdc147::t_c306ee5815fab8 1-348
+tests/test_convert_particles.py
+  s_fe6947decdc147::t_69cebadeeabb09 1-413
+tests/test_deadline_hard_limit.py
+  s_fe6947decdc147::t_8dcf774b097b70 1-385
+tests/test_dropped_layer_retry_feedback.py
+  s_fe6947decdc147::t_3dbc53840d4e4e 1-92
+tests/test_dsl_layer_order.py
+  s_fe6947decdc147::t_ecd10a4760c798 1-268
+tests/test_error_codes_doc.py
+  s_fe6947decdc147::t_071f21c031a568 1-49
+tests/test_error_structure.py
+  s_fe6947decdc147::t_491c9c8ba2745c 1-416
+tests/test_file_urls_off.py
+  s_fe6947decdc147::t_e1597bb38b2156 1-162
+tests/test_format_autofix.py
+  s_fe6947decdc147::t_5466ced32b5748 1-182
+tests/test_ge_import_and_enrich_detail.py
+  s_fe6947decdc147::t_fb30bd42bd393b 1-53
+tests/test_generate_bridge_and_context.py
+  s_fe6947decdc147::t_f4848c17783b5e 1-304
+tests/test_generation_animation_validation.py
+  s_fe6947decdc147::t_98fd8bddfab6ad 1-162
+tests/test_hidden_wait.py
+  s_fe6947decdc147::t_5311ad3c0dc444 1-143
+tests/test_image_resources.py
+  s_fe6947decdc147::t_7f3d9ed45e49b0 1-205
+tests/test_inline_svg.py
+  s_fe6947decdc147::t_1b769ea5c5e759 1-315
+tests/test_jump_bridge_and_error_codes.py
+  s_fe6947decdc147::t_c9855de1a02644 1-186
+tests/test_kiwibeat_hooks.py
+  s_fe6947decdc147::t_e454867b631fc1 1-205
+tests/test_layer_rotation.py
+  s_fe6947decdc147::t_2f2a30622d41ed 1-399
+tests/test_layer_summary_and_layout_prompt.py
+  s_fe6947decdc147::t_cbb1774d3175cd 1-145
+tests/test_layout_offset.py
+  s_fe6947decdc147::t_81a6c4464e880e 1-1192
+tests/test_layout_overlap.py
+  s_fe6947decdc147::t_31e38bae3313f6 1-551
+tests/test_llm_client_resilience.py
+  s_fe6947decdc147::t_1b20821cc6a31e 1-804
+tests/test_llm_http_diagnostics.py
+  s_fe6947decdc147::t_978dc308c082fc 1-257
+tests/test_llm_request_body.py
+  s_fe6947decdc147::t_71bc0d0a14af4f 1-353
+tests/test_local_files.py
+  s_fe6947decdc147::t_7e3467a5665471 1-338
+tests/test_ming_text_rasterizer.py
+  s_fe6947decdc147::t_aef60d235685e6 1-38
+tests/test_motion_check.py
+  s_fe6947decdc147::t_74b35c9b98cdf1 1-57
+tests/test_no_llm_svg.py
+  s_fe6947decdc147::t_0e0f5de28b0977 1-713
+tests/test_observability.py
+  s_fe6947decdc147::t_91395c2f8e4fea 1-297
+tests/test_order_fallback_structure.py
+  s_fe6947decdc147::t_2c22b2aa8347c3 1-206
+tests/test_order_keeping_fixes.py
+  s_fe6947decdc147::t_93d78133afa53e 1-175
+tests/test_p2b_fix_review_bugs.py
+  s_fe6947decdc147::t_27009f2b43a6ba 1-468
+tests/test_parallel_layer_enrichment.py
+  s_fe6947decdc147::t_19cc7185d13ae5 1-182
+tests/test_parsing.py
+  s_fe6947decdc147::t_9187b9b25da1a1 1-96
+tests/test_particle_aspect.py
+  s_fe6947decdc147::t_e1e1ea72a4ad3c 1-88
+tests/test_particle_edit_guard.py
+  s_fe6947decdc147::t_8419fbf047a913 1-287
+tests/test_particle_generation.py
+  s_fe6947decdc147::t_8f50c19ba854ce 1-1524
+tests/test_particle_text_layers.py
+  s_fe6947decdc147::t_1513d75bfbc72a 1-129
+tests/test_pipeline_edit.py
+  s_fe6947decdc147::t_a330b52e736972 1-229
+tests/test_pipeline_edit_layers.py
+  s_fe6947decdc147::t_50fc2d546e55c8 1-246
+tests/test_pipeline_from_ref_image.py
+  s_fe6947decdc147::t_f01b8aada95a1b 1-282
+tests/test_pipeline_text_only.py
+  s_fe6947decdc147::t_ac7b8455a43507 1-79
+tests/test_pipeline_with_layers.py
+  s_fe6947decdc147::t_b3d04b4c7bf299 1-120
+tests/test_position_recovery.py
+  s_fe6947decdc147::t_d878e887b3fd79 1-131
+tests/test_preserve_layer_order.py
+  s_fe6947decdc147::t_ba550d365b8890 1-404
+tests/test_presets.py
+  s_fe6947decdc147::t_47ea44fc952e1a 1-406
+tests/test_presets_command.py
+  s_fe6947decdc147::t_a188b38587c44e 1-210
+tests/test_request_and_cli.py
+  s_fe6947decdc147::t_ba277b932b607d 1-422
+tests/test_request_deadline.py
+  s_fe6947decdc147::t_fb593ddacf6363 1-364
+tests/test_retry_text_digests.py
+  s_fe6947decdc147::t_432f409b2a9e1d 1-226
+tests/test_review_round2.py
+  s_fe6947decdc147::t_7d04adac3729bc 1-266
+tests/test_router.py
+  s_fe6947decdc147::t_65a523b939e598 1-40
+tests/test_source_anchor_prompt.py
+  s_fe6947decdc147::t_15a6684847ec22 1-63
+tests/test_source_layer_order.py
+  s_fe6947decdc147::t_365aad6728275d 1-207
+tests/test_source_layout.py
+  s_fe6947decdc147::t_4515b21f5fa723 1-687
+tests/test_split_adapters.py
+  s_fe6947decdc147::t_e45c93f4fe941c 1-787
+tests/test_split_command.py
+  s_fe6947decdc147::t_4cb00875644bd3 1-544
+tests/test_split_layers.py
+  s_fe6947decdc147::t_87a46fbcc16ab1 1-158
+tests/test_splitter_mock.py
+  s_fe6947decdc147::t_06ce12dd691e2a 1-45
+tests/test_stage2_transport.py
+  s_fe6947decdc147::t_90b3f006798b50 1-279
+tests/test_structure_checks.py
+  s_fe6947decdc147::t_e72ae3babca4ad 1-297
+tests/test_summary_preview.py
+  s_fe6947decdc147::t_53b35126399908 1-230
+tests/test_svg_safety.py
+  s_fe6947decdc147::t_f5edc5d8dc588a 1-331
+tests/test_text_blocks.py
+  s_fe6947decdc147::t_6fa4c5c750ec84 1-138
+tests/test_text_layers.py
+  s_fe6947decdc147::t_0add759172f431 1-371
+tests/test_text_origin_contract.py
+  s_fe6947decdc147::t_d894c223dfa70c 1-169
+tests/test_text_pivot.py
+  s_fe6947decdc147::t_3815419828f492 1-386
+tests/test_validators_animation_schema.py
+  s_fe6947decdc147::t_0420185aedc18d 1-180
+tests/test_validators_image.py
+  s_fe6947decdc147::t_bee57ccbc871f9 1-44
+tests/test_validators_svg.py
+  s_fe6947decdc147::t_91cd757679c496 1-70
+tests/test_validators_user.py
+  s_fe6947decdc147::t_bba30a29567dbd 1-174
+tests/test_vision_endpoint.py
+  s_fe6947decdc147::t_b701f4b94bad61 1-379
+tests/test_z_order.py
+  s_fe6947decdc147::t_ff829a681d7a00 1-250
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "626848160625bb63fa36b5e7c1d9b812f94cff54",
+  "prompts": {},
+  "sessions": {
+    "s_fe6947decdc147": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a286e9-6091-7c91-806a-403f958405d4",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "yiiqii <yfj5tzl2005@sina.com>"
+    }
+  }
+}
