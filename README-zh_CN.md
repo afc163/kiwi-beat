@@ -1,4 +1,10 @@
-# KiwiBeat
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./site/public/brand-mark-dark.svg">
+    <img src="./site/public/brand-mark.svg" width="40" height="40" align="top" alt="">
+  </picture>
+  KiwiBeat
+</h1>
 
 [English](./README.md) | 简体中文
 
@@ -25,8 +31,10 @@ KiwiBeat 是一个用于生成、校验和编辑结构化动效数据的 AI 动�
 git clone https://github.com/galacean/kiwi-beat.git
 cd kiwi-beat
 pip install -e .            # 旧版 pip 若报错请先执行 python -m pip install -U pip
-cd bridge && npm install    # 安装 Design Bridge 转换器与预览页播放器
+npm --prefix bridge ci      # 安装 Design Bridge 转换器与预览页播放器
 ```
+
+使用 GNU Make 时，可在仓库根目录执行 `make install` 完成以上两步安装。CLI 和转换桥无需安装 pnpm 或文档站依赖。
 
 若使用非可编辑安装（`pip install .`）且不在仓库根目录运行，请设置 `KIWIBEAT_BRIDGE_DIR=/path/to/kiwi-beat/bridge`。
 
@@ -114,7 +122,9 @@ kiwibeat convert  --input out/gift/dsl.json --out out/gift/preview              
 | `kiwibeat convert` | 将通过校验的 DSL 转换为 Lottie、Galacean Effects JSONScene 与独立预览页 | [particles.md](./skills/kiwi-beat/references/particles.md) |
 | `kiwibeat presets` | 查看、生成请求模板或导出四套内置 2.5D 粒子预设（`bubbles`、`confetti`、`sparkle_burst`、`golden_rain`） | [presets/README.md](./kiwibeat/presets/README.md) |
 | [`skills/kiwi-beat`](./skills/kiwi-beat/SKILL.md) | 覆盖拆层规划、分镜编排、生成校验与局部编辑的 Agent Skill | [SKILL.md](./skills/kiwi-beat/SKILL.md) |
-| [`bridge/`](./bridge/package.json) | 基于 `@galacean/dsl-ir`、`@galacean/lottie-ir` 与 `@galacean/ge-ir` 的 Node 校验与转换桥 | [Design Bridge](https://github.com/galacean/design-bridge) |
+| [`bridge/`](./bridge/package.json) | 基于 `@galacean/dsl-ir`、`@galacean/lottie-ir` 与 `@galacean/ge-ir` 的 Node 校验与转换桥 | [DSL 校验与导出原理][design-bridge-guide] |
+
+[design-bridge-guide]: https://galacean.github.io/design-bridge/zh-CN/manual/kiwi-beat/
 
 ## 兼容性
 
@@ -129,6 +139,8 @@ kiwibeat convert  --input out/gift/dsl.json --out out/gift/preview              
 
 ## 示例与文档
 
+- [动效 DSL 规范](./site/content/manual/zh-CN/motion-dsl.md) 定义图层、时间轴、素材和粒子的字段与约束。用 [JSON Schema](./site/public/schemas/motion-dsl.schema.json) 检查文件结构，再用 `kiwibeat check` 验证图层关系、时间连续性和素材引用。
+- [动效 DSL 示例](./examples/motion-dsl/title.json) 用一个文字图层演示如何用 JSON 描述两秒循环。对照[创作请求](./examples/motion-dsl/request.json)，可以直接修改关键帧，再用 `check` 和 `convert` 校验与导出。
 - [示例目录](./examples) 提供单图拆层、3D 海报粒子动效、白名单局部换图编辑及纯文字生成的完整可运行用例。
 - [Skill 与参考手册](./skills/kiwi-beat/SKILL.md) 及 [错误码文档](./docs/error-codes.md) 说明拆层配置调用、商业分镜编排与命令行诊断码。
 - 在 [GitHub Issues](https://github.com/galacean/kiwi-beat/issues) 报告问题或提出功能请求。
@@ -142,9 +154,11 @@ KiwiBeat 的完整动效工作流离不开以下兄弟开源项目的协同支�
 
 ## 贡献
 
+在仓库根目录激活 Python 虚拟环境后，用 GNU Make 安装开发依赖并运行 Python 和转换桥测试。
+
 ```bash
-pip install -e ".[test]" && python -m pytest tests -q
-cd bridge && npm test
+make install-dev
+make test
 ```
 
 欢迎通过 [GitHub Pull Request](https://github.com/galacean/kiwi-beat/pulls) 贡献代码。请说明受影响的模块、验证命令、兼容性影响，以及相关测试夹具或素材资源的授权信息。

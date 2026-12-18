@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 116" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="17" y="15" width="124" height="86" rx="10" fill="var(--flow-paper, #fff)" />
+  <rect x="24" y="22" width="110" height="54" rx="5" fill="var(--flow-sky, #dff2fe)" stroke="none" />
+  <path d="M24 64q19-11 48 0t62-6v13q0 5-5 5H29q-5 0-5-5Z" fill="#78b436" stroke="none" />
+  <ellipse cx="80" cy="71" rx="16" ry="2.6" fill="#122d22" stroke="none" opacity=".3" />
+  <g class="flow-jump">
+    <g transform="translate(79 44) rotate(-9) scale(.9)"><use href="#workflow-bird" /></g>
+  </g>
+  <path d="m30 84 8 5-8 5Z" fill="currentColor" stroke-width="1.8" />
+  <path d="M49 89h77" stroke="var(--grid-dot, #cbd2c3)" stroke-width="4" />
+  <path d="M49 89h41" stroke="var(--site-accent, #609321)" stroke-width="4" />
+  <circle cx="90" cy="89" r="4" fill="var(--kiwi, #b0ef49)" stroke-width="1.8" />
+  <use href="#workflow-spark" transform="translate(40 46) scale(0.5)" stroke="var(--flow-paper, #fff)" fill="var(--flow-paper, #fff)" />
+  <use href="#workflow-spark" transform="translate(121 25) scale(1.2)" stroke="#ffa524" fill="#ffa524" />
+  <use href="#workflow-spark" transform="translate(141 9) scale(0.6)" stroke="currentColor" fill="currentColor" />
+</svg>

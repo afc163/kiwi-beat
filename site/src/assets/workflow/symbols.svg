@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0">
+  <defs>
+    <g id="workflow-bird" stroke="none">
+      <path fill="#ffa524" d="M-9 14q-1 5-10 6c-6 2 4 9 13 4l4-8m6-1q5 12 15 10c4-1 2-8-3-7l-6-5" />
+      <path fill="#86d124" d="M13-1q8 1 12-6c4-2 3 4 1 7 6-2 2 7-10 7Z" />
+      <path fill="#a4ec3c" d="M-19 1q0-16 14-19l-5-6 10 3-1-5q6 1 8 9Q20-13 20 3q0 17-20 17T-19 1" />
+      <ellipse cx="5" cy="12" rx="11" ry="6" fill="#f8ffdf" />
+      <path d="m-1 12 3 0 2-3 2 6 2-3h3" stroke="#7bc225" stroke-width="1.9" />
+      <path fill="#122d22" d="M-19-3Q-17-21 8-17Q-12-17-15-3M-24-11h9q2 0 4 2l6 5q2 2 0 4l-6 5q-5 4-8-1h3a1 1 0 0 0 0-2h-6a1.6 1.6 0 0 1 0-3h3a1 1 0 0 0 0-2h-5a1.5 1.5 0 1 1 0-3h4a1 1 0 1 0 0-2h-4a1.5 1.5 0 0 1 0-3" />
+      <path fill="#a4ec3c" d="m-14-6 1 3 3 1-3 1-1 3-1-3-3-1 3-1zM-13 6q-8 1-14-3-4-1 0 5-4-1 0 4 12 7 17-4Z" />
+      <g fill="#122d22">
+        <ellipse cy="-5" rx="2.3" ry="3" />
+        <ellipse cx="13" cy="-5" rx="2.2" ry="3" />
+      </g>
+      <path fill="#ff9418" d="M2 0q4-5 9 0Q7 8 2 0" />
+    </g>
+    <path id="workflow-spark" d="M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10Z" stroke-width="1.8" />
+  </defs>
+</svg>

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <path id="kiwi-spark"
+      d="M-10-90Q0-110 10-90C24-34 34-24 90-10Q110 0 90 10C34 24 24 34 10 90Q0 110-10 90C-24 34-34 24-90 10Q-110 0-90-10C-34-24-24-34-10-90Z"/>
+    <linearGradient id="kiwi-trajectory">
+      <stop stop-color="currentColor"/>
+      <stop offset=".27" stop-color="currentColor" stop-opacity="0"/>
+      <stop offset=".69" stop-color="currentColor" stop-opacity="0"/>
+      <stop offset="1" stop-color="currentColor"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Keyframes and Bézier handles -->
+  <g stroke="currentColor" stroke-width="2.6">
+    <path d="M20 267C61 260 72 191 112 153C196 73 423 387 553 309C599 281 637 224 650 196"
+      stroke="url(#kiwi-trajectory)" stroke-dasharray="6 9">
+      <animate attributeName="stroke-dashoffset" values="0;-30" dur="2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M49 213 175 93M478 354 628 264" stroke-opacity=".5" stroke-width="1.6"/>
+    <g fill="var(--site-background, #fcfcf9)">
+      <circle cx="49" cy="213" r="5"/>
+      <circle cx="175" cy="93" r="5"/>
+      <circle cx="478" cy="354" r="5"/>
+      <circle cx="628" cy="264" r="5"/>
+    </g>
+    <path fill="#ffa524" d="m112 140 13 13-13 13-13-13z"/>
+    <path fill="#a4ec3c" d="m553 296 13 13-13 13-13-13z"/>
+  </g>
+  <g transform="translate(88 317)">
+    <animateTransform attributeName="transform" additive="sum" type="scale" values="1;.62;1" dur="2s" repeatCount="indefinite"/>
+    <use href="#kiwi-spark" transform="scale(0.23)" fill="currentColor"/>
+  </g>
+  <use href="#kiwi-spark" transform="translate(163 344) scale(0.12)" fill="#a4ec3c"/>
+  <use href="#kiwi-spark" transform="translate(63 95) scale(0.14)" fill="#a4ec3c"/>
+  <ellipse cx="337" cy="398" rx="96" ry="10" fill="currentColor" opacity=".13">
+    <animate attributeName="rx" values="96;119;96" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values=".1;.2;.1" dur="2s" repeatCount="indefinite"/>
+  </ellipse>
+
+  <!-- Two hops and one wink per four-second loop. -->
+  <g transform="translate(340 193)">
+    <animateTransform attributeName="transform" type="translate" dur="2s" repeatCount="indefinite"
+      values="340 193;331 241;332 243;340 193" keyTimes="0;.45;.54;1"
+      calcMode="spline" keySplines=".42 0 .86 .55;.3 .7 .68 1;.12 .57 .5 1"/>
+    <g transform="scale(.92)">
+      <animateTransform attributeName="transform" additive="sum" type="rotate" dur="2s" repeatCount="indefinite"
+        values="-11;1;-11" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/>
+      <g transform="translate(-340 -190)">
+        <!-- Feet land together and kick out on lift-off. -->
+        <g fill="#ffa524">
+          <path d="M267 261q-10 27-42 27c-31 0-50 10-45 28 7 29 107 30 127-39Z">
+            <animateTransform attributeName="transform" type="rotate" dur="2s" repeatCount="indefinite"
+              values="0 271 281;-31 271 281;0 271 281" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/>
+          </path>
+          <path d="M344 273c4 28 25 64 67 68 31 3 49-44 26-55c-15-7-25 2-33 10-9 10-19-5-25-21Z">
+            <animateTransform attributeName="transform" type="rotate" dur="2s" repeatCount="indefinite"
+              values="0 371 281;30 371 281;0 371 281" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/>
+          </path>
+        </g>
+        <path fill="#86d124" d="M409 180c48 8 68-12 95-39 16-17 35-10 28 15-4 14-9 20-15 27 20-11 30 5 10 25-25 25-67 32-107 12Z">
+          <animateTransform attributeName="transform" type="rotate" dur="2s" repeatCount="indefinite"
+            values="0 426 199;48 426 199;-9 426 199;0 426 199" keyTimes="0;.48;.85;1"
+            calcMode="spline" keySplines=".35 0 .55 1;.54 0 .48 1;.35 0 .58 1"/>
+        </path>
+        <rect x="411" y="117" width="58" height="74" rx="29" fill="var(--kiwi-headset, #122d22)"/>
+
+        <!-- Crest, belly and pulse -->
+        <path fill="#a4ec3c" d="M215 192c0-66 36-109 93-121-21-6-37-18-41-43 24 1 40 5 56 18l-9-27c29 3 44 19 55 51 62 14 83 64 83 124 0 76-47 117-118 117-75 0-119-43-119-119Z"/>
+        <path fill="#f8ffdf" d="M289 265c0-31 29-55 76-55 39 0 64 17 64 40 0 27-38 53-87 53-28 0-53-14-53-38Z"/>
+        <path d="M319 256h20l9-20 13 39 10-28 5 9h19" stroke="#83cc1c" stroke-width="9"/>
+        <g>
+          <animateTransform attributeName="transform" type="rotate" dur="2s" repeatCount="indefinite"
+            values="0 244 222;-24 244 222;0 244 222" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/>
+          <path fill="#86d124" d="M249 201c-12 5-20 9-36 13l1 46c35-2 64-19 64-43 0-16-11-20-29-16Z"/>
+          <path fill="#a4ec3c" d="M249 201c-34 7-68-3-93-20-12-7-27-1-20 18 4 13 10 21 21 28-20-5-23 13-5 25 20 13 44 16 68 7 28-10 53-63 29-58Z"/>
+        </g>
+
+        <!-- Face -->
+        <g fill="#122d22">
+          <ellipse cx="332" cy="145" rx="13" ry="17">
+            <animate attributeName="ry" values="17;17;1.5;17;17" keyTimes="0;.724;.744;.764;1" dur="4s" repeatCount="indefinite"/>
+          </ellipse>
+          <ellipse cx="413" cy="145" rx="12" ry="0">
+            <animate attributeName="ry" values="0;0;16;16;1.5;16;16;0;0" keyTimes="0;.09;.11;.724;.744;.764;.9;.92;1" dur="4s" repeatCount="indefinite"/>
+          </ellipse>
+          <path d="M399 146q13-20 29 0" stroke="#122d22" stroke-width="11.5" fill="none">
+            <animate attributeName="opacity" values="1;0;1" keyTimes="0;.1;.91" calcMode="discrete" dur="4s" repeatCount="indefinite"/>
+          </path>
+        </g>
+        <path d="M348 170c12-20 41-20 52 0-6 31-44 31-52 0Z" fill="#fa7f16"/>
+        <path d="M348 170c12-22 41-22 52 0-12 9-40 9-52 0Z" fill="#ffb018"/>
+        <path d="M303 174h16m100-3h13" stroke="#ff925e" stroke-width="14"/>
+
+        <!-- The same play mark as the navigation logo. -->
+        <g fill="var(--kiwi-headset, #122d22)">
+          <path d="M211 143C215 66 322 22 392 77c-75-23-140 15-151 65Z"/>
+          <g transform="translate(157 91) scale(1.75 1.78)">
+            <path d="M6 0h29q6 0 12 4l26 17q10 6.5 0 13L45 52c-13 8-27 0-32-11q-2-4 2-4h5a4 4 0 1 0 0-8H10a5 5 0 1 1 0-10h8a4 4 0 1 0 0-8H6a5.5 5.5 0 1 1 0-11Z"/>
+            <use href="#kiwi-spark" transform="translate(44 27.5) scale(0.185)" fill="var(--kiwi-spark, #a4ec3c)"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- The wing flick releases a spark at take-off. -->
+  <g transform="translate(541 72)">
+    <animateTransform attributeName="transform" type="translate" dur="2s" repeatCount="indefinite"
+      values="541 72;562 87;570 76;496 122;541 72" keyTimes="0;.42;.58;.8;1"
+      calcMode="spline" keySplines=".3 .1 .7 1;.4 0 .65 1;.3 0 .6 1;.2 .5 .45 1"/>
+    <g>
+      <animateTransform attributeName="transform" type="scale" dur="2s" repeatCount="indefinite"
+        values="1;.78;0;0;1.06;1" keyTimes="0;.32;.58;.8;.97;1"/>
+      <use href="#kiwi-spark" transform="scale(0.45)" fill="#ffa524"/>
+      <use href="#kiwi-spark" transform="translate(55 38) scale(0.21)" fill="currentColor"/>
+    </g>
+  </g>
+</svg>

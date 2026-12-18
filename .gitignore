@@ -6,3 +6,8 @@ dist/
 .venv/
 .pytest_cache/
 node_modules/
+
+.plans
+# Documentation site
+/site/public/data/
+/site/*.tsbuildinfo

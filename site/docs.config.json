@@ -1,0 +1,63 @@
+{
+  "siteName": "KiwiBeat",
+  "routePaths": {
+    "home": "/:locale/",
+    "manual": "/:locale/manual/"
+  },
+  "sourceLocale": "en",
+  "defaultLocale": "zh-CN",
+  "locales": [
+    "zh-CN",
+    "en",
+    "zh-TW",
+    "ja",
+    "ko",
+    "de",
+    "pt",
+    "es",
+    "fr",
+    "tr",
+    "ar",
+    "ru",
+    "uk",
+    "th"
+  ],
+  "pages": [
+    {
+      "slug": null,
+      "seo": {
+        "description": {
+          "zh-CN": "输入文字、图片或分层素材，逐层调整节奏。支持导出为 Lottie 或 Galacean Effects。",
+          "en": "Start with a prompt, an image or a set of layers. Adjust the timing of each layer, then export to Lottie or Galacean Effects.",
+          "zh-TW": "輸入文字、圖片或分層素材，逐層調整節奏。支援匯出為 Lottie 或 Galacean Effects。",
+          "ja": "テキストや画像、レイヤー素材からアニメーションを作成。レイヤーごとにタイミングを調整し、Lottie または Galacean Effects に書き出せます。",
+          "ko": "텍스트나 이미지, 레이어로 애니메이션을 만드세요. 레이어별로 타이밍을 조정한 뒤 Lottie 또는 Galacean Effects로 내보낼 수 있습니다.",
+          "de": "Erstelle Animationen aus Text, Bildern oder Ebenen. Passe das Timing jeder Ebene an und exportiere das Ergebnis für Lottie oder Galacean Effects.",
+          "pt": "Crie animações a partir de texto, imagens ou camadas. Ajuste o tempo de cada camada e exporte para Lottie ou Galacean Effects.",
+          "es": "Crea animaciones a partir de texto, imágenes o capas. Ajusta los tiempos de cada capa y exporta a Lottie o Galacean Effects.",
+          "fr": "Créez des animations à partir de texte, d’images ou de calques. Réglez le rythme de chaque calque, puis exportez vers Lottie ou Galacean Effects.",
+          "tr": "Metin, görsel veya katmanlardan animasyon oluşturun. Her katmanın zamanlamasını ayarlayıp Lottie veya Galacean Effects için dışa aktarın.",
+          "ar": "ابدأ بنص أو صورة أو مجموعة طبقات. اضبط توقيت كل طبقة، ثم صدّر الرسوم المتحركة إلى Lottie أو Galacean Effects.",
+          "ru": "Создавайте анимацию из текста, изображения или слоёв. Настройте время движения каждого слоя и экспортируйте результат в Lottie или Galacean Effects.",
+          "uk": "Створюйте анімацію з тексту, зображення або шарів. Налаштуйте час руху кожного шару й експортуйте результат у Lottie або Galacean Effects.",
+          "th": "สร้างแอนิเมชันจากข้อความ รูปภาพ หรือเลเยอร์ ปรับจังหวะของแต่ละเลเยอร์ แล้วส่งออกเป็น Lottie หรือ Galacean Effects"
+        }
+      }
+    }
+  ],
+  "distDirectory": "dist",
+  "manual": {
+    "dataDirectory": "public/data/manual",
+    "collections": [
+      {
+        "key": "local-guides",
+        "source": {
+          "type": "local",
+          "directory": "content/manual",
+          "locale": "zh-CN"
+        }
+      }
+    ]
+  },
+  "translationDirectory": "tmp/docs-tools"
+}

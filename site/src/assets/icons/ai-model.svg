@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <path d="M29.5 18V8L16 1.5 2.5 8v15.5l13.5 7 2-1M2.5 8 16 15l13.5-7M16 15v15.5"
+    stroke="var(--flow-model-outline, #71777e)" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M25.5 17q1 5.5 6.5 6.5-5.5 1-6.5 6.5-1-5.5-6.5-6.5 5.5-1 6.5-6.5Z"
+    fill="var(--flow-model-spark, #106cfe)"/>
+</svg>

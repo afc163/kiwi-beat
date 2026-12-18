@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "name": "Floating title",
+    "width": 640,
+    "height": 360,
+    "duration": 2,
+    "fps": 30,
+    "loop": true
+  },
+  "layers": [
+    {
+      "id": "title",
+      "name": "KiwiBeat",
+      "type": "text",
+      "parent": null,
+      "description": {
+        "self": "Green KiwiBeat title",
+        "composite": "Green KiwiBeat title"
+      },
+      "width": 320,
+      "height": 80,
+      "time_range": [0, 2],
+      "content": "KiwiBeat",
+      "font": "Arial",
+      "size": 64,
+      "color": "#609321",
+      "align": "center",
+      "anchor": { "a": false, "value": [0, 0, 0] },
+      "position": {
+        "a": true,
+        "animation": [
+          {
+            "t": [0, 1],
+            "start": [320, 224, 0],
+            "end": [320, 176, 0],
+            "easing": [0.45, 0, 0.55, 1]
+          },
+          {
+            "t": [1, 2],
+            "start": [320, 176, 0],
+            "end": [320, 224, 0],
+            "easing": [0.45, 0, 0.55, 1]
+          }
+        ]
+      },
+      "rotation": { "a": false, "value": [0, 0, 0] },
+      "scale": { "a": false, "value": [1, 1, 1] },
+      "opacity": { "a": false, "value": 1 },
+      "children": []
+    }
+  ]
+}

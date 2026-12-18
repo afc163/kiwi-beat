@@ -1,0 +1,30 @@
+@import './manual-overview.css';
+
+body {
+  margin: 0;
+}
+.docs-root[data-layout='site'] {
+  --site-content-width: 1440px;
+  --site-doc-font-family: 'DM Sans', 'Noto Sans SC', system-ui, sans-serif;
+  --site-code-font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  --site-brand-mark-height: 32px;
+  --site-background: #fcfcf9;
+  --site-ink: #171c16;
+  --site-muted: #61685f;
+  --site-border: #191f161c;
+  --site-accent: #609321;
+  --site-link: #44731a;
+  --site-link-hover: #284810;
+  --kiwi: #b0ef49;
+  --grid-dot: #cbd2c3;
+}
+.docs-root[data-layout='site'][data-theme='dark'] {
+  --site-background: #151714;
+  --site-ink: #f1f4eb;
+  --site-muted: #aeb4a9;
+  --site-border: #e9ffe024;
+  --site-accent: #b0ef49;
+  --site-link: #b8e580;
+  --site-link-hover: #d9ffa4;
+  --grid-dot: #42493e;
+}

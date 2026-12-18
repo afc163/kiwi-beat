@@ -1,0 +1,48 @@
+.home-page {
+  --section-spacing: clamp(36px, 3.5vw, 64px);
+  --gutter: max(5%, (100% - var(--site-content-width)) / 2);
+}
+.home-page > section {
+  padding-inline: var(--gutter);
+}
+.home-page h2 {
+  font-weight: 650;
+  font-size: clamp(26px, 2.2vw, 36px);
+  letter-spacing: -.035em;
+  line-height: 1.25;
+  margin: 0;
+}
+.home-page a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+.home-page a:hover {
+  color: var(--site-link);
+}
+.home-page a:dir(rtl) > svg:last-child {
+  transform: scaleX(-1);
+}
+/* Shared controls and rows */
+.home-icon-button {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--site-border);
+  background: var(--site-background);
+  color: inherit;
+}
+.home-icon-button:hover {
+  background: var(--site-wash);
+}
+.home-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
