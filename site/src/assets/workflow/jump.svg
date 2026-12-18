@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="142" cy="196" rx="44" ry="4.5" fill="#456324" opacity=".19"/>
+  <path d="M17 171Q58 160 80 117C119 42 164 37 205 120Q229 169 264 172" stroke="currentColor" stroke-dasharray="3 6" stroke-width="1.7" opacity=".6"/>
+  <path d="m58 151 45-69m76-14 49 94" stroke="currentColor" opacity=".45"/>
+  <g stroke="currentColor" stroke-width="1.4" fill="var(--flow-paper,#fff)">
+    <circle cx="58" cy="151" r="3"/><circle cx="103" cy="82" r="3"/>
+    <circle cx="179" cy="68" r="3"/><circle cx="228" cy="162" r="3"/>
+    <path d="m80 110 7 7-7 7-7-7Z" fill="#ffa524"/>
+    <path d="m205 113 7 7-7 7-7-7Z" fill="#b0ef49"/>
+  </g>
+  <g class="airborne">
+    <use href="#workflow-bird" transform="translate(143 116) rotate(-9) scale(1.95)"/>
+    <use href="#workflow-spark" transform="translate(218 70) scale(1.1)" fill="#ffa524" stroke="#ffa524"/>
+    <use href="#workflow-spark" transform="translate(234 85) scale(.56)" fill="currentColor" stroke="currentColor"/>
+    <use href="#workflow-spark" transform="translate(60 76) scale(.7)" fill="#8acc25" stroke="#8acc25"/>
+  </g>
+</svg>

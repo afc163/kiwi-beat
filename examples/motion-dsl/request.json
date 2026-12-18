@@ -1,0 +1,5 @@
+{
+  "text": "Make the green title 'KiwiBeat' float up 48 pixels and return to its starting point in a two-second loop.",
+  "canvas_size": [640, 360],
+  "duration_hint": 2
+}

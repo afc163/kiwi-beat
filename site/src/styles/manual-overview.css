@@ -1,0 +1,132 @@
+/* The overview supplies its own introduction. Chapters have no .manual-intro. */
+.docs-root .manual-article .manual-intro {
+  display: none;
+}
+.manual-intro + .markdown-content {
+  container-type: inline-size;
+  text-wrap: pretty;
+}
+.docs-root .manual-intro + .markdown-content > h2 {
+  font-size: 21px;
+  font-weight: 650;
+}
+.docs-root .manual-intro + .markdown-content > h2:first-child,
+.manual-intro + .markdown-content > h2:first-child + p {
+  display: inline;
+  font-size: 16px;
+}
+.manual-intro + .markdown-content > h2:first-child::after {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-inline: 9px 5px;
+  border-radius: 50%;
+  background: var(--site-muted);
+  vertical-align: middle;
+}
+
+/* Featured walkthrough */
+.docs-root .manual-intro + .markdown-content > blockquote {
+  max-width: none;
+  margin: 24px 0 0;
+  padding: 26px;
+  padding-inline-end: 36%;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--kiwi) 13%, var(--site-background));
+}
+.docs-root .manual-intro + .markdown-content > blockquote::before {
+  inset: 0;
+  margin-block: auto;
+  margin-inline-start: auto;
+  width: min(35%, 254px);
+  height: auto;
+  aspect-ratio: 260 / 228;
+  background:
+    url('https://mdn.alipayobjects.com/rms/uri/file/as/d6adce48/examples/gift.webp') center 42% / 52% auto no-repeat,
+    url('../assets/manual/gift-arc.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+.docs-root .manual-intro + .markdown-content > blockquote > p {
+  opacity: 1;
+  margin-block: 0 10px;
+  --site-quote-text: var(--site-ink);
+}
+.docs-root .manual-intro + .markdown-content > blockquote strong {
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.docs-root .manual-intro + .markdown-content > blockquote > p:nth-last-child(2) {
+  --site-quote-text: var(--site-muted);
+  font-size: 13px;
+}
+.docs-root .manual-intro + .markdown-content > blockquote > p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-block: 18px 0;
+  font-size: 14px;
+}
+.docs-root .manual-intro + .markdown-content > blockquote a {
+  font-weight: 600;
+}
+.docs-root .manual-intro + .markdown-content > blockquote a:first-child {
+  padding: 9px 17px;
+  color: #172210;
+  background: var(--kiwi);
+  border-radius: 7px;
+}
+.docs-root .manual-intro + .markdown-content > blockquote a:first-child:hover {
+  background: #9be130;
+}
+.manual-intro + .markdown-content > blockquote a:first-child::after,
+.manual-intro + .markdown-content > ul:first-of-type a::after {
+  display: inline-block;
+  content: '→';
+  margin-inline-start: 9px;
+}
+.manual-intro + .markdown-content:dir(rtl) a::after {
+  transform: scaleX(-1);
+}
+
+/* Task links */
+.docs-root .manual-intro + .markdown-content > ul:first-of-type {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 32px;
+  padding: 0;
+  list-style: none;
+}
+.docs-root .manual-intro + .markdown-content > ul:first-of-type li {
+  margin: 0;
+  padding-block-start: 13px;
+  border-top: 1px solid var(--site-border);
+  color: var(--site-muted);
+  font-size: 14px;
+}
+.docs-root .manual-intro + .markdown-content > ul:first-of-type a {
+  display: block;
+  margin-block-end: 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+@container (max-width: 560px) {
+  .docs-root .manual-intro + .markdown-content > blockquote {
+    padding: 20px;
+  }
+  .docs-root .manual-intro + .markdown-content > blockquote::before {
+    position: static;
+    float: inline-end;
+    width: min(32%, 120px);
+    margin-inline-start: 8px;
+  }
+  .docs-root .manual-intro + .markdown-content > blockquote strong {
+    font-size: 20px;
+  }
+  .docs-root .manual-intro + .markdown-content > ul:first-of-type {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}

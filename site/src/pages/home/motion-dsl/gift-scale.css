@@ -1,0 +1,124 @@
+.gift-scale {
+  container-type: inline-size;
+  margin: 0;
+  border: 1px solid var(--site-border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.gift-scale figcaption, .scale-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px clamp(14px, 4cqi, 26px);
+  gap: 12px;
+  font-size: 14px;
+}
+.gift-scale figcaption, .gift-scale code, .scale-controls output {
+  font: 500 13px var(--site-code-font-family);
+}
+.gift-scale figcaption span {
+  color: var(--site-muted);
+}
+.scale-example {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  align-items: center;
+  background: var(--site-code-background);
+  border-block: 1px solid var(--site-border);
+}
+.scale-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, var(--grid-dot) 1px, transparent 1.2px) center / 16px 16px;
+  mask-image: linear-gradient(to right, black 80%, transparent);
+  padding-block: 38px;
+}
+.scale-stage img {
+  width: 58%;
+  height: auto;
+  transform-origin: bottom center;
+}
+.scale-stage::before, .scale-stage::after {
+  content: '';
+  position: absolute;
+  bottom: 38px;
+}
+.scale-stage::before {
+  width: 58%;
+  aspect-ratio: 377 / 392;
+  border: 1px dashed var(--site-muted);
+  opacity: .65;
+}
+.scale-stage::after {
+  width: 11px;
+  height: 11px;
+  background: var(--kiwi);
+  border: 2px solid #171c16;
+  transform: translateY(50%) rotate(45deg);
+}
+.scale-example pre {
+  margin: 0;
+  padding: 22px 0;
+}
+.scale-example code {
+  display: block;
+  font-size: clamp(12px, 2.35cqi, 16px);
+  line-height: 1.9;
+}
+.scale-example strong {
+  display: inline-block;
+  color: var(--site-link);
+  background: color-mix(in srgb, var(--kiwi) 20%, transparent);
+  padding-inline-end: 1ch;
+  border-radius: 4px;
+}
+.scale-controls {
+  flex-wrap: wrap;
+}
+.scale-controls input {
+  flex: 1 0 80px;
+  margin: 0;
+  height: 32px;
+  accent-color: var(--site-accent);
+  cursor: ew-resize;
+}
+.scale-controls output {
+  min-width: 3ch;
+  color: var(--site-link);
+}
+.scale-controls button {
+  border: 0;
+  padding: 6px 0;
+  background: transparent;
+  color: var(--site-link);
+  font: inherit;
+}
+.scale-controls button:disabled {
+  color: var(--site-muted);
+  cursor: default;
+}
+@container (max-width: 440px) {
+  .scale-example {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .scale-stage {
+    width: 100%;
+    padding-block: 24px 38px;
+    mask-image: linear-gradient(black 75%, transparent);
+  }
+  .scale-stage img, .scale-stage::before {
+    width: 125px;
+  }
+  .scale-example pre {
+    padding: 0 0 16px;
+  }
+  .scale-controls input {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .scale-controls output {
+    margin-inline-end: auto;
+  }
+}

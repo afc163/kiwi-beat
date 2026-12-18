@@ -1,0 +1,315 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://galacean.github.io/kiwi-beat/schemas/motion-dsl.schema.json",
+  "title": "KiwiBeat Motion DSL",
+  "description": "Portable authoring structure for a complete composition, including the flat text input accepted by kiwibeat check. Run check for relationships, timing, assets and context-dependent constraints.",
+  "type": "object",
+  "required": ["meta", "layers"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": { "$ref": "#/$defs/Meta" },
+    "layers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          { "$ref": "#/$defs/Layer" },
+          { "$ref": "#/$defs/ParticleLayer" }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "Positive": { "type": "number", "exclusiveMinimum": 0 },
+    "NonNegative": { "type": "number", "minimum": 0 },
+    "Unit": { "type": "number", "minimum": 0, "maximum": 1 },
+    "Color": { "type": "string", "pattern": "^#(?:[0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$" },
+    "Id": { "type": "string", "pattern": "\\S", "description": "Unique throughout the layer tree." },
+    "Resource": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:.+", "description": "Absolute URL or Data URL." },
+    "TimeRange": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": { "$ref": "#/$defs/NonNegative" },
+      "description": "Start and end on the composition timeline in seconds."
+    },
+    "Vec3": {
+      "type": "array", "minItems": 3, "maxItems": 3,
+      "items": { "type": "number" }
+    },
+    "Meta": {
+      "type": "object",
+      "required": ["name", "duration", "fps", "width", "height", "loop"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "duration": { "$ref": "#/$defs/Positive", "description": "Seconds." },
+        "fps": { "$ref": "#/$defs/Positive", "description": "Frames per second." },
+        "width": { "$ref": "#/$defs/Positive", "description": "Canvas width in pixels." },
+        "height": { "$ref": "#/$defs/Positive", "description": "Canvas height in pixels." },
+        "loop": { "type": "boolean" },
+        "background_color": { "anyOf": [{ "$ref": "#/$defs/Color" }, { "type": "null" }] }
+      }
+    },
+    "Description": {
+      "type": "object",
+      "required": ["self", "composite"],
+      "additionalProperties": false,
+      "properties": {
+        "self": { "type": "string", "description": "This layer alone." },
+        "composite": { "type": "string", "description": "This layer together with its descendants." }
+      }
+    },
+    "Layer": {
+      "description": "An image, text or grouping layer. The string null denotes a group.",
+      "type": "object",
+      "required": ["id", "name", "type", "width", "height", "description", "position", "anchor", "rotation", "scale", "opacity"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "name": { "type": "string" },
+        "description": { "$ref": "#/$defs/Description" },
+        "width": { "$ref": "#/$defs/NonNegative" },
+        "height": { "$ref": "#/$defs/NonNegative" },
+        "parent": { "anyOf": [{ "$ref": "#/$defs/Id" }, { "type": "null" }] },
+        "children": { "type": "array", "items": { "$ref": "#/$defs/Layer" } },
+        "time_range": { "$ref": "#/$defs/TimeRange" },
+        "position": { "$ref": "#/$defs/Position", "description": "Parent-local x and y in pixels. Initial z ranks siblings." },
+        "anchor": { "$ref": "#/$defs/StaticVector", "description": "Fixed pivot in layer-local pixels." },
+        "rotation": { "$ref": "#/$defs/VectorProperty", "description": "Degrees." },
+        "scale": { "$ref": "#/$defs/VectorProperty", "description": "Axis multipliers. [1, 1, 1] is the original size." },
+        "opacity": { "$ref": "#/$defs/Opacity" }
+      },
+      "oneOf": [
+        { "properties": { "type": { "const": "null" } } },
+        {
+          "properties": {
+            "type": { "const": "layer" },
+            "width": { "$ref": "#/$defs/Positive" },
+            "height": { "$ref": "#/$defs/Positive" },
+            "asset": { "$ref": "#/$defs/Asset" }
+          },
+          "required": ["asset"]
+        },
+        {
+          "properties": { "type": { "const": "text" } },
+          "oneOf": [
+            {
+              "properties": { "text": { "$ref": "#/$defs/TextFields", "unevaluatedProperties": false } },
+              "required": ["text"]
+            },
+            { "$ref": "#/$defs/TextFields", "description": "Flat input form, normalized by check." }
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "TextFields": {
+      "type": "object",
+      "required": ["content", "size", "color"],
+      "properties": {
+        "content": { "type": "string" },
+        "size": { "$ref": "#/$defs/Positive", "description": "Font size in pixels." },
+        "color": { "$ref": "#/$defs/Color" },
+        "font": { "type": "string" },
+        "align": { "enum": ["left", "center", "right"] },
+        "letter_spacing": { "type": "number", "description": "Extra spacing in pixels, possibly negative." }
+      }
+    },
+    "Asset": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["source", "url", "prompt"],
+          "additionalProperties": false,
+          "properties": {
+            "source": { "const": "user" },
+            "url": { "$ref": "#/$defs/Resource", "description": "Exact slot_url supplied by prepare." },
+            "format": { "const": "" },
+            "prompt": { "const": "" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["source", "format", "svg", "prompt"],
+          "additionalProperties": false,
+          "properties": {
+            "source": { "const": "llm_svg" },
+            "format": { "const": "svg" },
+            "url": { "anyOf": [{ "const": "" }, { "$ref": "#/$defs/Resource" }] },
+            "svg": { "type": "string", "pattern": "\\S" },
+            "prompt": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "StaticVector": {
+      "type": "object",
+      "required": ["a", "value"],
+      "additionalProperties": false,
+      "properties": { "a": { "const": false }, "value": { "$ref": "#/$defs/Vec3" } }
+    },
+    "Animated": {
+      "type": "object",
+      "required": ["a", "animation"],
+      "additionalProperties": false,
+      "properties": {
+        "a": { "const": true },
+        "animation": { "type": "array", "minItems": 1 }
+      }
+    },
+    "Position": {
+      "oneOf": [
+        { "$ref": "#/$defs/StaticVector" },
+        {
+          "$ref": "#/$defs/Animated",
+          "properties": { "animation": { "items": { "$ref": "#/$defs/PositionSegment" } } }
+        }
+      ]
+    },
+    "VectorProperty": {
+      "oneOf": [
+        { "$ref": "#/$defs/StaticVector" },
+        {
+          "$ref": "#/$defs/Animated",
+          "properties": { "animation": { "items": { "$ref": "#/$defs/VectorSegment", "unevaluatedProperties": false } } }
+        }
+      ]
+    },
+    "Opacity": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["a", "value"],
+          "additionalProperties": false,
+          "properties": { "a": { "const": false }, "value": { "$ref": "#/$defs/Unit" } }
+        },
+        {
+          "$ref": "#/$defs/Animated",
+          "properties": { "animation": { "items": { "$ref": "#/$defs/OpacitySegment" } } }
+        }
+      ]
+    },
+    "Segment": {
+      "type": "object",
+      "required": ["t", "start", "end", "easing"],
+      "properties": {
+        "t": { "$ref": "#/$defs/TimeRange" },
+        "easing": {
+          "description": "Cubic Bézier [x1, y1, x2, y2] in normalized time and progress.",
+          "type": "array", "minItems": 4, "maxItems": 4,
+          "prefixItems": [
+            { "$ref": "#/$defs/Unit" }, { "type": "number" },
+            { "$ref": "#/$defs/Unit" }, { "type": "number" }
+          ]
+        }
+      }
+    },
+    "VectorSegment": {
+      "$ref": "#/$defs/Segment",
+      "properties": {
+        "start": { "$ref": "#/$defs/Vec3" },
+        "end": { "$ref": "#/$defs/Vec3" }
+      }
+    },
+    "PositionSegment": {
+      "$ref": "#/$defs/VectorSegment",
+      "properties": {
+        "out": { "$ref": "#/$defs/Vec3", "description": "Spatial control offset from start." },
+        "in": { "$ref": "#/$defs/Vec3", "description": "Spatial control offset from end." }
+      },
+      "unevaluatedProperties": false
+    },
+    "OpacityEndpoint": {
+      "type": "array", "minItems": 1, "maxItems": 1,
+      "items": { "$ref": "#/$defs/Unit" }
+    },
+    "OpacitySegment": {
+      "$ref": "#/$defs/Segment",
+      "properties": {
+        "start": { "$ref": "#/$defs/OpacityEndpoint" },
+        "end": { "$ref": "#/$defs/OpacityEndpoint" }
+      },
+      "unevaluatedProperties": false
+    },
+    "ParticleLayer": {
+      "type": "object",
+      "description": "Top-level layer copied from the prepared particle contract. Preserve ID, name, description, emitter shape and aspect ratio.",
+      "required": ["id", "name", "type", "width", "height", "description", "position", "particle"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "name": { "type": "string" },
+        "type": { "const": "particle" },
+        "width": { "$ref": "#/$defs/Positive" },
+        "height": { "$ref": "#/$defs/Positive" },
+        "description": { "$ref": "#/$defs/Description" },
+        "position": { "$ref": "#/$defs/StaticVector", "description": "Center in canvas pixels and stacking rank." },
+        "particle": {
+          "type": "object",
+          "required": ["shape", "options", "emission"],
+          "additionalProperties": false,
+          "properties": {
+            "shape": {
+              "type": "object",
+              "readOnly": true,
+              "description": "Opaque emitter geometry from the source. Copy verbatim. The bridge normalizes its private copy before export."
+            },
+            "options": {
+              "type": "object",
+              "required": ["maxCount", "startLifetime"],
+              "additionalProperties": false,
+              "properties": {
+                "maxCount": { "type": "integer", "minimum": 1, "maximum": 16384 },
+                "startLifetime": { "$ref": "#/$defs/Lifetime", "description": "Seconds per particle." }
+              }
+            },
+            "emission": {
+              "type": "object",
+              "required": ["rateOverTime"],
+              "additionalProperties": false,
+              "properties": {
+                "rateOverTime": { "$ref": "#/$defs/Rate", "description": "Particles per second." },
+                "bursts": { "type": "array", "items": { "$ref": "#/$defs/Burst" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Lifetime": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "oneOf": [
+        { "prefixItems": [{ "const": 0 }, { "$ref": "#/$defs/Positive" }] },
+        {
+          "prefixItems": [
+            { "const": 4 },
+            { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/$defs/Positive" } }
+          ]
+        }
+      ]
+    },
+    "Rate": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "oneOf": [
+        { "prefixItems": [{ "const": 0 }, { "$ref": "#/$defs/NonNegative" }] },
+        {
+          "prefixItems": [
+            { "const": 4 },
+            { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/$defs/NonNegative" } }
+          ]
+        }
+      ]
+    },
+    "Burst": {
+      "type": "object",
+      "required": ["time", "count"],
+      "additionalProperties": false,
+      "properties": {
+        "time": { "$ref": "#/$defs/NonNegative", "description": "Seconds since the emitter became active." },
+        "count": { "type": "integer", "minimum": 0 },
+        "cycles": { "type": "integer", "minimum": 0, "default": 0, "description": "Zero repeats until the layer ends." },
+        "interval": { "$ref": "#/$defs/NonNegative", "description": "Seconds between bursts. Positive for repeating bursts." }
+      },
+      "if": { "required": ["cycles"], "properties": { "cycles": { "const": 1 } } },
+      "else": { "required": ["interval"], "properties": { "interval": { "$ref": "#/$defs/Positive" } } }
+    }
+  }
+}

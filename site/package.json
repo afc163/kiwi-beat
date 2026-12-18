@@ -1,0 +1,45 @@
+{
+  "name": "site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm run site-data && vite",
+    "manual-sync": "galacean-docs manual sync --config docs.config.json",
+    "search-index": "galacean-docs search build --config docs.config.json",
+    "site-data": "pnpm run manual-sync && pnpm run search-index",
+    "static-routes": "galacean-docs routes build --config docs.config.json",
+    "prebuild": "pnpm clean",
+    "build": "pnpm run site-data && vite build && pnpm run static-routes",
+    "clean": "rimraf dist *.tsbuildinfo",
+    "check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@galacean/docs-site": "^0.4.0",
+    "highlight.js": "^11.11.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@galacean/docs-tools": "^0.4.0",
+    "@types/node": "^25.5.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "rimraf": "^6.1.3",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.5",
+    "vite-plugin-svgr": "^5.2.0",
+    "vitest": "^4.1.2"
+  },
+  "engines": {
+    "node": ">=24.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "packageManager": "pnpm@10.33.0",
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  }
+}

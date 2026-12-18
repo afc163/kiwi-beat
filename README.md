@@ -1,4 +1,10 @@
-# KiwiBeat
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./site/public/brand-mark-dark.svg">
+    <img src="./site/public/brand-mark.svg" width="40" height="40" align="top" alt="">
+  </picture>
+  KiwiBeat
+</h1>
 
 English | [简体中文](./README-zh_CN.md)
 
@@ -27,8 +33,11 @@ Requirements: Python 3.9+, Node.js 20.19+.
 git clone https://github.com/galacean/kiwi-beat.git
 cd kiwi-beat
 pip install -e .            # run `python -m pip install -U pip` first if an older pip fails
-cd bridge && npm install    # installs Design Bridge converters and preview players
+npm --prefix bridge ci      # installs Design Bridge converters and preview players
 ```
+
+With GNU Make, `make install` runs both installation steps from the repository root.
+The CLI and bridge do not require pnpm or the documentation site.
 
 For non-editable installs (`pip install .`) run outside the repository root, point
 `KIWIBEAT_BRIDGE_DIR=/path/to/kiwi-beat/bridge` at the `bridge` folder.
@@ -120,14 +129,16 @@ then split it into independent layers and animate a 4s reward reveal with golden
 | `kiwibeat convert` | Convert validated DSL into Lottie, Galacean Effects JSONScene, and a standalone browser preview | [particles.md](./skills/kiwi-beat/references/particles.md) |
 | `kiwibeat presets` | Inspect, scaffold requests for, or export built-in 2.5D particle presets (`bubbles`, `confetti`, `sparkle_burst`, `golden_rain`) | [presets/README.md](./kiwibeat/presets/README.md) |
 | [`skills/kiwi-beat`](./skills/kiwi-beat/SKILL.md) | Agent Skill for four-stage planning, layer splitting, choreography, and targeted editing | [SKILL.md](./skills/kiwi-beat/SKILL.md) |
-| [`bridge/`](./bridge/package.json) | Node.js conversion and validation bridge powered by `@galacean/dsl-ir`, `@galacean/lottie-ir`, and `@galacean/ge-ir` | [Design Bridge](https://github.com/galacean/design-bridge) |
+| [`bridge/`](./bridge/package.json) | Node.js conversion and validation bridge powered by `@galacean/dsl-ir`, `@galacean/lottie-ir`, and `@galacean/ge-ir` | [How DSL validation and export work][design-bridge-guide] |
+
+[design-bridge-guide]: https://galacean.github.io/design-bridge/en/manual/kiwi-beat/
 
 ## Compatibility
 
 | Component | Runtime and entry-point notes |
 | --- | --- |
 | `kiwibeat` (Python CLI & core) | Python 3.9+; installable via `pip` (`setuptools >= 77`) with `kiwibeat` and `python -m kiwibeat` entry points |
-| `bridge/` (Design Bridge CLI) | Node.js 20.19+; ESM scripts wrapping `@galacean/dsl-ir`, `@galacean/lottie-ir`, `@galacean/ge-ir`, and `@galacean/animation-ir` |
+| `bridge/` (Node bridge for Design Bridge) | Node.js 20.19+; ESM scripts wrapping `@galacean/dsl-ir`, `@galacean/lottie-ir`, `@galacean/ge-ir`, and `@galacean/animation-ir` |
 | `kiwibeat split` | Supports `ming` ([Ant Digital MaaS](https://maas.antdigital.com/models/modelservice-1788923727244001352), [Novita AI](https://blogs.novita.ai/ming-image-0-1-design-on-novita-ai/), self-hosted [`Ming-Image`](https://github.com/inclusionAI/Ming-Image)), `gemini`, and key-free `--from-layers`; see [calling guide](./skills/kiwi-beat/references/split.md) |
 | Particle presets & GE playback | Particle layers render in Galacean Effects (WebGL); Lottie output plays all standard image, vector, and text layers |
 
@@ -136,6 +147,8 @@ particle preset bounds, and format-specific behavior.
 
 ## Examples and documentation
 
+- The [motion DSL specification](./site/content/manual/en/motion-dsl.md) defines layers, timing, assets and particles. Validate the document structure with the [JSON Schema](./site/public/schemas/motion-dsl.schema.json), then use `kiwibeat check` to verify hierarchy, continuity and asset references.
+- The [motion DSL example](./examples/motion-dsl/title.json) describes a two-second loop with one text layer. Compare it with the [request](./examples/motion-dsl/request.json), edit the keyframes, then run `check` and `convert` to validate and export.
 - The [examples directory](./examples) contains runnable workflows for single-image layer splitting, 2.5D particle posters, targeted layer editing, and text-only generation.
 - The [Skill & reference manuals](./skills/kiwi-beat/SKILL.md) and [error code reference](./docs/error-codes.md) cover splitter configuration, motion choreography, and CLI diagnostics.
 - Report bugs and request features in [GitHub Issues](https://github.com/galacean/kiwi-beat/issues).
@@ -149,9 +162,11 @@ KiwiBeat builds on the following sibling open-source projects — special thanks
 
 ## Contributing
 
+From the repository root, activate a Python virtual environment and run the core and bridge tests with GNU Make.
+
 ```bash
-pip install -e ".[test]" && python -m pytest tests -q
-cd bridge && npm test
+make install-dev
+make test
 ```
 
 Contributions are welcome through [GitHub pull requests](https://github.com/galacean/kiwi-beat/pulls). Include the

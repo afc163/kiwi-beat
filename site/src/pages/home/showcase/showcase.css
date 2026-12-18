@@ -1,0 +1,122 @@
+.showcase {
+  padding-block: var(--section-spacing);
+}
+.showcase-heading {
+  margin-bottom: 26px;
+}
+.showcase-heading a {
+  font-size: 14px;
+}
+.examples {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 27px);
+}
+.examples button {
+  text-align: start;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+}
+.example-cover {
+  display: block;
+  position: relative;
+  aspect-ratio: 1.48;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.example-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .3s;
+}
+.example-play {
+  position: absolute;
+  bottom: 12px;
+  inset-inline-start: 12px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: #1119;
+  border: 1px solid #fff6;
+  color: white;
+  border-radius: 50%;
+}
+.example-details {
+  margin-top: 15px;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.example-details span {
+  color: var(--site-muted);
+  font: 12px var(--site-code-font-family);
+}
+.examples button:hover .example-play {
+  color: #171c16;
+  background: var(--kiwi);
+  border-color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .examples button:hover img {
+    transform: scale(1.05);
+  }
+}
+.showcase dialog {
+  width: fit-content;
+  min-width: min(400px, 92vw);
+  max-width: min(90vw, 940px);
+  padding: 0;
+  border: none;
+  border-radius: 15px;
+  background: var(--site-surface);
+  color: inherit;
+}
+.showcase dialog::backdrop {
+  background: #080d07b8;
+}
+.showcase dialog :is(header, footer) {
+  padding: 16px 20px;
+}
+.showcase dialog h3 {
+  margin: 0;
+}
+.showcase video {
+  display: block;
+  width: 100%;
+  max-height: 68dvh;
+  background: #111;
+}
+@media (max-width: 960px) {
+  .examples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 28px;
+  }
+}
+@media (max-width: 760px) {
+  .showcase-heading {
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .showcase-heading a {
+    font-size: 13px;
+  }
+  .example-details {
+    font-size: 14px;
+    margin-top: 10px;
+  }
+  .example-play {
+    width: 26px;
+    height: 26px;
+    inset-inline-start: 8px;
+    bottom: 8px;
+  }
+}
+@media (max-width: 380px) {
+  .examples {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

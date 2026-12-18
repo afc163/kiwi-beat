@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 116" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="25" y="16" width="106" height="66" rx="10" fill="var(--flow-paper, #fff)" />
+  <path d="M25 33h106" />
+  <path d="M36 25h.2m7 0h.2m7 0h.2" stroke-width="4" />
+  <path d="M51 45q-6 0-6 6v3q0 5-6 5 6 0 6 5v3q0 6 6 6m54-28q6 0 6 6v3q0 5 6 5-6 0-6 5v3q0 6-6 6" stroke-width="3.5" />
+  <path d="M62 49h15M62 69h22" stroke="var(--site-accent, #609321)" stroke-width="5" />
+  <path d="M71 59h22" stroke="#ffa524" stroke-width="5" />
+  <path d="M20 95c44-17 69 25 120-3" />
+  <path fill="#ffa524" d="m20 87 8 8-8 8-8-8Z" />
+  <path fill="var(--kiwi, #b0ef49)" d="m139 84 8 8-8 8-8-8Z" />
+  <g class="flow-star">
+    <use href="#workflow-spark" transform="translate(126 23) scale(1.7)" stroke="var(--flow-paper, #fff)" fill="var(--flow-paper, #fff)" />
+    <use href="#workflow-spark" transform="translate(126 23) scale(1.4)" stroke="var(--site-accent, #609321)" fill="var(--site-accent, #609321)" />
+    <use href="#workflow-spark" transform="translate(145 38) scale(0.6)" stroke="#ffa524" fill="#ffa524" />
+  </g>
+</svg>

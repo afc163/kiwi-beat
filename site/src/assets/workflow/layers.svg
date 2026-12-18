@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 116" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M21 76v-27m118 0v27" stroke-dasharray="2 5" stroke-width="1.8" />
+  <path d="m24 77 51-20q5-2 10 0l51 20q6 3 0 6l-51 21q-5 2-10 0L24 83q-6-3 0-6Z" fill="#86c837" />
+  <path d="M38 82q26-10 43-3t36 3L82 96q-2 1-4 0Z" fill="#baf657" stroke="none" />
+  <g class="flow-sheet">
+    <path d="m24 53 51-20q5-2 10 0l51 20q6 3 0 6l-51 21q-5 2-10 0L24 59q-6-3 0-6Z" fill="var(--flow-sky, #dff2fe)" />
+    <path d="M53 57h23m15-7h15" stroke="var(--flow-paper, #fff)" stroke-width="4" />
+  </g>
+  <g class="flow-cutout">
+    <path d="m24 30 51-20q5-2 10 0l51 20q6 3 0 6l-51 21q-5 2-10 0L24 36q-6-3 0-6Z" fill="var(--flow-paper, #fff)" />
+    <g transform="translate(80 32) scale(.77)"><use href="#workflow-bird" /></g>
+  </g>
+  <use href="#workflow-spark" transform="translate(131 12) scale(0.7)" stroke="#ffa524" fill="#ffa524" />
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 116" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="rotate(7 76 55)">
+    <rect x="28" y="16" width="90" height="80" rx="10" fill="var(--flow-paper, #fff)" />
+    <path d="M42 37h62M42 56h62M42 75h62" />
+    <circle class="flow-knob" cx="61" cy="37" r="6" fill="var(--kiwi, #b0ef49)" />
+    <circle cx="84" cy="56" r="6" fill="#ffa524" />
+    <circle cx="53" cy="75" r="6" fill="var(--flow-paper, #fff)" />
+  </g>
+  <g class="flow-tick">
+    <circle cx="113" cy="80" r="24" fill="var(--kiwi, #b0ef49)" />
+    <path d="m101 80 8 8 16-17" stroke="#122d22" stroke-width="5" />
+  </g>
+  <path d="m21 28-9-2m13-7-6-8" stroke="#ffa524" stroke-width="3.5" />
+</svg>
