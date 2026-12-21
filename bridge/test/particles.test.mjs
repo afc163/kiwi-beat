@@ -1,6 +1,7 @@
 // Particle Layers in convert.mjs and validate.mjs. Run with `npm test` (needs `npm install`).
 // The GE scenes are written here by hand after @galacean/effects-specification (invented ids,
-// sizes and timings) and the texture is a 16x16 PNG built without any image library.
+// sizes and timings) and the texture is a 16x16 PNG built without any image library; the last
+// test converts the built-in presets of the Python package (kiwibeat/presets/particles).
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -345,3 +346,75 @@ test('a malformed --particle-sources file is a usage error', (t) => {
     assert.ok(!fs.existsSync(f.out));
   }
 });
+
+// The built-in particle presets of the Python package (kiwibeat/presets/particles/<id>): each GE
+// scene converts as the particle source of its own request item, as `kiwibeat convert` passes it.
+const PRESETS = path.join(BRIDGE, '..', 'kiwibeat', 'presets', 'particles');
+const PRESET_IDS = ['ambient_dust', 'bubbles', 'confetti', 'fire_embers', 'golden_rain', 'neon_pixels',
+  'petal_breeze', 'snow_drift', 'sparkle_burst'];
+
+test('every built-in preset converts with its own GE scene as the particle source',
+  { skip: !fs.existsSync(PRESETS) && 'no preset folder next to the bridge' }, async (t) => {
+    const found = fs.readdirSync(PRESETS).filter((name) => fs.existsSync(path.join(PRESETS, name, 'preset.json')));
+    assert.deepEqual(found.sort(), PRESET_IDS);
+    for (const id of PRESET_IDS) {
+      await t.test(id, (st) => {
+        const folder = path.join(PRESETS, id);
+        const preset = JSON.parse(fs.readFileSync(path.join(folder, 'preset.json'), 'utf8'));
+        const geSource = path.join(folder, preset.ge_source);
+        const scene = JSON.parse(fs.readFileSync(geSource, 'utf8'));
+        const dir = workspace(st);
+        const image = write(path.join(dir, 'picture.png'), dotPng());
+        const [width, height] = preset.default_size;
+        const dsl = write(path.join(dir, 'dsl.json'), {
+          meta: { name: id, duration: 3, fps: 30, width, height, loop: true },
+          layers: [
+            {
+              id: 'picture', name: 'picture', type: 'layer', width: 16, height: 16, time_range: [0, 3],
+              description: { self: 'picture', composite: 'picture' },
+              asset: { url: pathToFileURL(image).href, source: 'user', format: 'png', prompt: '' },
+              position: { a: false, value: [60, 60, 0] }, ...STATIC,
+            },
+            ...preset.particle_effect.particle_layers,
+          ],
+        });
+        const out = path.join(dir, 'out');
+        const { status, result } = run('convert.mjs', ['--input', dsl, '--out', out, '--particle-sources', sources(dir, [{
+          ge_source: geSource, bindings: preset.bindings, authoring_bounds: preset.authoring_bounds,
+          texture_fills: preset.texture_fills, label: `preset ${id}`,
+        }])]);
+        assert.equal(status, 0);
+        assert.equal(result.ok, true, JSON.stringify(result));
+        assert.deepEqual(result.skipped, {});
+        const p = result.particles;
+        const systems = Object.keys(preset.bindings).length;
+        assert.equal(p.count, systems);
+        assert.deepEqual(Object.fromEntries(p.bound.map((row) => [row.layer, row.ge_item])), preset.bindings);
+        assert.deepEqual(p.unbound, []);
+        // The request item's shape is already in design-bridge's form: nothing to normalise.
+        assert.deepEqual(p.normalized, []);
+        assert.equal(p.sources[0].version, preset.ge_version);
+        assert.equal(p.sources[0].upgraded_from, null);
+        const codes = p.diagnostics.map((item) => item.code);
+        assert.ok(codes.includes('GE_PARTICLE_SIZE_COMPENSATION'), codes.join());
+        assert.ok(!codes.includes('GE_PARTICLE_TEXTURE_FILL_MISSING'), codes.join());
+        assert.ok(!codes.includes('GE_PARTICLE_MOTION_APPROXIMATED'), codes.join());
+        assert.equal(p.diagnostics.filter((item) => item.code === 'GE_PARTICLE_TEXTURE_FILL'
+          && /source: given/.test(item.message)).length, Object.keys(preset.texture_fills).length);
+
+        // GE: one particle system per binding; every texture of the scene copied byte for byte.
+        const ge = JSON.parse(fs.readFileSync(result.files.ge, 'utf8'));
+        assert.equal(ge.items.filter((item) => item.type === '2').length, systems);
+        const copied = p.sources[0].textures;
+        assert.equal(copied.length, scene.images.length);
+        for (const { url } of scene.images) {
+          const copy = copied.find((item) => item.endsWith(`-${path.basename(url)}`));
+          assert.ok(copy && /^assets\//.test(copy), `${url} -> ${copied.join()}`);
+          assert.ok(fs.readFileSync(path.join(out, copy)).equals(fs.readFileSync(path.join(folder, url))));
+        }
+        // Lottie: the picture alone (no particle system in Lottie).
+        const lottie = JSON.parse(fs.readFileSync(result.files.lottie, 'utf8'));
+        assert.deepEqual(lottie.layers.map((layer) => layer.nm), ['picture']);
+      });
+    }
+  });

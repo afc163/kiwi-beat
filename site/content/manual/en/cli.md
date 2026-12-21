@@ -35,6 +35,8 @@ kiwibeat presets request confetti sparkle_burst --canvas 864 1152 --text "Celebr
 kiwibeat presets export sparkle_burst --out out/sparkle
 ```
 
+Built-in presets: `ambient_dust`, `bubbles`, `confetti`, `fire_embers`, `golden_rain`, `neon_pixels`, `petal_breeze`, `snow_drift` and `sparkle_burst`. All but `sparkle_burst`, a local burst, cover the whole canvas.
+
 `show` displays settings. `request` creates a template. Add at least one image to `layer_urls` before running `prepare`. `export` copies the scene and textures for editing.
 
 ## Environment variables

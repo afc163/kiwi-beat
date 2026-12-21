@@ -9,11 +9,16 @@ from PIL import Image
 
 from kiwibeat import cli, presets
 from kiwibeat.commands import presets as presets_command
+from kiwibeat.core.particle_contract import MAX_PARTICLE_EFFECTS
 from kiwibeat.core.types import PipelineName
 from kiwibeat.request import parse_request
 from kiwibeat.router import Router
 
-EXPECTED = ["bubbles", "confetti", "golden_rain", "sparkle_burst"]
+EXPECTED = ["ambient_dust", "bubbles", "confetti", "fire_embers", "golden_rain", "neon_pixels", "petal_breeze",
+            "snow_drift", "sparkle_burst"]
+# A request carries at most MAX_PARTICLE_EFFECTS effects: every run of that many presets, in order.
+FULL_REQUESTS = [EXPECTED[start:start + MAX_PARTICLE_EFFECTS]
+                 for start in range(len(EXPECTED) - MAX_PARTICLE_EFFECTS + 1)]
 
 
 def _run(capsys, *argv):
@@ -106,15 +111,16 @@ def test_request_with_text_canvas_and_two_presets(capsys, tmp_path):
                                             *presets.load_particle_preset("sparkle_burst").layer_ids]
 
 
-def test_a_filled_in_request_routes_to_the_particle_pipeline(capsys, tmp_path):
+@pytest.mark.parametrize("chosen", FULL_REQUESTS)
+def test_a_filled_in_request_routes_to_the_particle_pipeline(capsys, tmp_path, chosen):
     out = tmp_path / "request.json"
-    assert _run(capsys, "request", *EXPECTED, "--out", str(out), "--text", "celebrate")[0] == 0
+    assert _run(capsys, "request", *chosen, "--out", str(out), "--text", "celebrate")[0] == 0
     Image.new("RGBA", (60, 40), (30, 120, 220, 255)).save(tmp_path / "card.png")
     data = json.loads(out.read_text(encoding="utf-8"))
     data["layer_urls"] = ["card.png"]
     inp = parse_request(data, base_dir=tmp_path, asset_store=None)
     assert Router.route(inp) == PipelineName.WITH_PARTICLE_EFFECTS
-    assert len(inp.particle_effects) == 4
+    assert len(inp.particle_effects) == len(chosen) == MAX_PARTICLE_EFFECTS
 
 
 def test_request_refuses_to_overwrite_without_force(capsys, tmp_path):
@@ -128,6 +134,7 @@ def test_request_refuses_to_overwrite_without_force(capsys, tmp_path):
 
 @pytest.mark.parametrize("argv, text", [
     (["bubbles", "bubbles"], "each preset may be named once"),
+    (EXPECTED, "at most 8 particle effects, got 9 presets"),
     (["nope"], "unknown particle preset 'nope'"),
     (["bubbles", "--canvas", "0", "100"], "--canvas must be two positive numbers"),
     (["bubbles", "--canvas", "-5", "100"], "--canvas must be two positive numbers"),

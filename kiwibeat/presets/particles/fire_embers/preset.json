@@ -1,0 +1,80 @@
+{
+  "id": "fire_embers",
+  "title": "Fire embers",
+  "description": "Hot golden sparks and glowing orange-red embers fly up from the bottom edge, weaving sideways, flickering and fading as they rise. Continuous, full canvas.",
+  "use_cases": [
+    "game battles, versus screens and boss or level intros",
+    "action, sports or energy-themed posters on a dark background",
+    "a heated, high-energy foreground over a full-screen scene"
+  ],
+  "default_size": [750, 1000],
+  "authoring_bounds": [0, 0, 750, 1000],
+  "entry_edge": "bottom",
+  "scaling_note": "Authored on 750x1000 as a full-canvas effect (box 750x1000 at the centre). design-bridge places the source by the layer box (one uniform scale, box / authoring_bounds; time is not scaled) and applies its sprite-size compensation (a box that is small for its canvas gets enlarged sprites). Rendered checks: on a 375x500 or 960x1280 canvas with the box scaled by the same 0.5x / 1.28x, the frames match the authored ones at display size (size factor 1). On a 1344x756 canvas the box is scaled 1.792x to cover it with its bottom edge on the canvas bottom: only the lower 42% of the box is on the canvas, which is where sparks and embers are densest, so a wide banner fills well; sparks and embers are 1.8x larger and rise 1.8x faster in pixels. Safest: let the box cover the canvas and keep it between about 0.5x and 1.8x of 750x1000. Reads best on dark backgrounds; on very light ones the embers show as soft orange dots and the thin sparks are faint.",
+  "ge_source": "source.ge.json",
+  "ge_version": "3.9",
+  "bindings": {
+    "kb_fire_embers_sparks": "kb-fire_embers-item-sparks",
+    "kb_fire_embers_embers": "kb-fire_embers-item-embers"
+  },
+  "texture_fills": {"kb-fire_embers-particle-sparks": 0.094003, "kb-fire_embers-particle-embers": 0.115292},
+  "particle_effect": {
+    "motion_profile": {
+      "behavior_summary": "Hot sparks and glowing embers rise from the bottom edge, weaving from side to side, flickering and fading out on the way up (continuous emission)",
+      "entry_side": "bottom edge, just below the canvas",
+      "motion_direction": "upward, weaving from side to side",
+      "motion_scope": "the whole canvas, densest in the lower half; most sparks fade out before the top",
+      "emission_pattern": "continuous (rateOverTime)"
+    },
+    "particle_layers": [
+      {
+        "id": "kb_fire_embers_sparks",
+        "name": "sparks",
+        "type": "particle",
+        "width": 750,
+        "height": 1000,
+        "description": {
+          "self": "small hot sparks: short orange-gold streaks",
+          "composite": "sparks shooting up from the bottom edge and weaving as they rise"
+        },
+        "position": {"a": false, "value": [375, 500, 12]},
+        "particle": {
+          "shape": {
+            "type": 8,
+            "shape": "Edge",
+            "arcMode": 0,
+            "alignSpeedDirection": false,
+            "upDirection": [0, 0, 1],
+            "width": 9.9766
+          },
+          "options": {"maxCount": 168, "startLifetime": [4, [1.3, 2.4]]},
+          "emission": {"rateOverTime": [0, 70]}
+        }
+      },
+      {
+        "id": "kb_fire_embers_embers",
+        "name": "embers",
+        "type": "particle",
+        "width": 750,
+        "height": 1000,
+        "description": {
+          "self": "glowing orange-red embers",
+          "composite": "embers drifting up from the bottom edge, flickering and fading"
+        },
+        "position": {"a": false, "value": [375, 500, 12]},
+        "particle": {
+          "shape": {
+            "type": 8,
+            "shape": "Edge",
+            "arcMode": 0,
+            "alignSpeedDirection": false,
+            "upDirection": [0, 0, 1],
+            "width": 9.9766
+          },
+          "options": {"maxCount": 62, "startLifetime": [4, [2.2, 3.4]]},
+          "emission": {"rateOverTime": [0, 18]}
+        }
+      }
+    ]
+  }
+}

@@ -127,7 +127,7 @@ then split it into independent layers and animate a 4s reward reveal with golden
 | `kiwibeat check` | Validate and auto-repair DSL geometry, timing, layer order, particle contracts, and Design Bridge schema | [dsl-checklist.md](./skills/kiwi-beat/references/dsl-checklist.md) |
 | `kiwibeat generate` | Run the end-to-end prompt, generation, validation, and self-repair loop with your model | [error-codes.md](./docs/error-codes.md) |
 | `kiwibeat convert` | Convert validated DSL into Lottie, Galacean Effects JSONScene, and a standalone browser preview | [particles.md](./skills/kiwi-beat/references/particles.md) |
-| `kiwibeat presets` | Inspect, scaffold requests for, or export built-in 2.5D particle presets (`bubbles`, `confetti`, `sparkle_burst`, `golden_rain`) | [presets/README.md](./kiwibeat/presets/README.md) |
+| `kiwibeat presets` | Inspect, scaffold requests for, or export the nine built-in 2.5D particle presets (`bubbles`, `confetti`, `sparkle_burst`, `golden_rain`, `fire_embers`, `ambient_dust`, `snow_drift`, `petal_breeze`, `neon_pixels`) | [presets/README.md](./kiwibeat/presets/README.md) |
 | [`skills/kiwi-beat`](./skills/kiwi-beat/SKILL.md) | Agent Skill for four-stage planning, layer splitting, choreography, and targeted editing | [SKILL.md](./skills/kiwi-beat/SKILL.md) |
 | [`bridge/`](./bridge/package.json) | Node.js conversion and validation bridge powered by `@galacean/dsl-ir`, `@galacean/lottie-ir`, and `@galacean/ge-ir` | [How DSL validation and export work][design-bridge-guide] |
 

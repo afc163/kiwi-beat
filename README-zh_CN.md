@@ -120,7 +120,7 @@ kiwibeat convert  --input out/gift/dsl.json --out out/gift/preview              
 | `kiwibeat check` | 执行 DSL 语法、几何边界、层序、粒子契约与 Design Bridge 校验及自动修复 | [dsl-checklist.md](./skills/kiwi-beat/references/dsl-checklist.md) |
 | `kiwibeat generate` | 连接自有模型执行提示词组装、生成、校验与带诊断重试闭环 | [error-codes.md](./docs/error-codes.md) |
 | `kiwibeat convert` | 将通过校验的 DSL 转换为 Lottie、Galacean Effects JSONScene 与独立预览页 | [particles.md](./skills/kiwi-beat/references/particles.md) |
-| `kiwibeat presets` | 查看、生成请求模板或导出四套内置 2.5D 粒子预设（`bubbles`、`confetti`、`sparkle_burst`、`golden_rain`） | [presets/README.md](./kiwibeat/presets/README.md) |
+| `kiwibeat presets` | 查看、生成请求模板或导出九套内置 2.5D 粒子预设（`bubbles`、`confetti`、`sparkle_burst`、`golden_rain`、`fire_embers`、`ambient_dust`、`snow_drift`、`petal_breeze`、`neon_pixels`） | [presets/README.md](./kiwibeat/presets/README.md) |
 | [`skills/kiwi-beat`](./skills/kiwi-beat/SKILL.md) | 覆盖拆层规划、分镜编排、生成校验与局部编辑的 Agent Skill | [SKILL.md](./skills/kiwi-beat/SKILL.md) |
 | [`bridge/`](./bridge/package.json) | 基于 `@galacean/dsl-ir`、`@galacean/lottie-ir` 与 `@galacean/ge-ir` 的 Node 校验与转换桥 | [DSL 校验与导出原理][design-bridge-guide] |
 

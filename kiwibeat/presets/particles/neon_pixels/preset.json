@@ -1,0 +1,81 @@
+{
+  "id": "neon_pixels",
+  "title": "Neon pixels",
+  "description": "Cyan, magenta and electric-green pixel squares and tiny 0 and 1 digits hop upward in short steps and flicker like a glitching display. Continuous, full canvas.",
+  "use_cases": [
+    "retro arcade, gaming and e-sports visuals",
+    "cyber, tech or street-culture posters",
+    "a digital, glitchy foreground over a dark scene"
+  ],
+  "default_size": [750, 1000],
+  "authoring_bounds": [0, 0, 750, 1000],
+  "entry_edge": "bottom",
+  "scaling_note": "Authored on 750x1000 as a full-canvas effect (box 750x1000 at the centre). design-bridge places the source by the layer box (one uniform scale, box / authoring_bounds; time is not scaled) and applies its sprite-size compensation (a box that is small for its canvas gets enlarged sprites). Rendered checks: on a 375x500 or 960x1280 canvas with the box scaled by the same 0.5x / 1.28x, the frames match the authored ones at display size (size factor 1). On a 1344x756 canvas the box is scaled 1.792x to cover it with its bottom edge on the canvas bottom: only the lower 42% of the box is on the canvas, where pixels and digits are densest; they are 1.8x larger and hop 1.8x further in pixels. Safest: let the box cover the canvas and keep it between about 0.5x and 1.8x of 750x1000. Reads on light and dark backgrounds; the glow only shows on dark ones.",
+  "ge_source": "source.ge.json",
+  "ge_version": "3.9",
+  "bindings": {
+    "kb_neon_pixels_pixels": "kb-neon_pixels-item-pixels",
+    "kb_neon_pixels_digits": "kb-neon_pixels-item-digits"
+  },
+  "texture_fills": {"kb-neon_pixels-particle-pixels": 0.238901, "kb-neon_pixels-particle-digits": 0.161884},
+  "particle_effect": {
+    "motion_profile": {
+      "behavior_summary": "Neon pixel squares flicker on over the lower canvas and tiny 0/1 digits rise from the bottom edge; both hop upward in short steps and flicker (continuous emission)",
+      "entry_side": "bottom edge (digits); the lower four fifths of the canvas (pixels)",
+      "motion_direction": "upward in short hops",
+      "motion_scope": "the whole canvas, densest in the lower half",
+      "emission_pattern": "continuous (rateOverTime)"
+    },
+    "particle_layers": [
+      {
+        "id": "kb_neon_pixels_pixels",
+        "name": "pixels",
+        "type": "particle",
+        "width": 750,
+        "height": 1000,
+        "description": {
+          "self": "glowing neon pixel squares and pixel bits",
+          "composite": "pixels hopping upward and flickering over the canvas"
+        },
+        "position": {"a": false, "value": [375, 500, 8]},
+        "particle": {
+          "shape": {
+            "type": 6,
+            "shape": "Rectangle",
+            "arcMode": 0,
+            "alignSpeedDirection": false,
+            "upDirection": [0, 0, 1],
+            "width": 9.4839,
+            "height": 10.0998
+          },
+          "options": {"maxCount": 84, "startLifetime": [4, [1.8, 3.2]]},
+          "emission": {"rateOverTime": [0, 26]}
+        }
+      },
+      {
+        "id": "kb_neon_pixels_digits",
+        "name": "digits",
+        "type": "particle",
+        "width": 750,
+        "height": 1000,
+        "description": {
+          "self": "tiny glowing 0 and 1 digits",
+          "composite": "digits hopping up from the bottom edge"
+        },
+        "position": {"a": false, "value": [375, 500, 8]},
+        "particle": {
+          "shape": {
+            "type": 8,
+            "shape": "Edge",
+            "arcMode": 0,
+            "alignSpeedDirection": false,
+            "upDirection": [0, 0, 1],
+            "width": 9.7303
+          },
+          "options": {"maxCount": 46, "startLifetime": [4, [2.5, 3.8]]},
+          "emission": {"rateOverTime": [0, 12]}
+        }
+      }
+    ]
+  }
+}

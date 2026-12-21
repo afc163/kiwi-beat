@@ -35,6 +35,8 @@ kiwibeat presets request confetti sparkle_burst --canvas 864 1152 --text "Celebr
 kiwibeat presets export sparkle_burst --out out/sparkle
 ```
 
+内置预设：`ambient_dust`、`bubbles`、`confetti`、`fire_embers`、`golden_rain`、`neon_pixels`、`petal_breeze`、`snow_drift` 和 `sparkle_burst`。除局部爆发的 `sparkle_burst` 外，其余预设都覆盖整个画布。
+
 `show` 查看配置，`request` 生成请求模板。在 `layer_urls` 中至少添加一张图片再运行 `prepare`。`export` 复制场景和纹理，方便修改。
 
 ## 环境变量

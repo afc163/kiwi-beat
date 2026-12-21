@@ -1,0 +1,82 @@
+{
+  "id": "snow_drift",
+  "title": "Snow drift",
+  "description": "Depth-of-field snowfall: large soft out-of-focus flakes close to the camera fall faster, small sharp ice crystals further away fall slowly, all swaying gently left and right. Continuous, full canvas.",
+  "use_cases": [
+    "winter events, holiday sales and greeting cards",
+    "snow globe or cosy winter scenes around a product",
+    "a quiet, festive foreground over a full poster"
+  ],
+  "default_size": [750, 1000],
+  "authoring_bounds": [0, 0, 750, 1000],
+  "entry_edge": "top",
+  "scaling_note": "Authored on 750x1000 as a full-canvas effect (box 750x1000 at the centre). design-bridge places the source by the layer box (one uniform scale, box / authoring_bounds; time is not scaled) and applies its sprite-size compensation (a box that is small for its canvas gets enlarged sprites). Rendered checks: on a 375x500 or 960x1280 canvas with the box scaled by the same 0.5x / 1.28x, the frames match the authored ones at display size (size factor 1). On a 1344x756 canvas the box is scaled 1.792x to cover it with its top edge on the canvas top: only the upper 42% of the box is on the canvas; the near flakes still fall in through it, the far crystals are sparser, and everything is 1.8x larger, so the near flakes become big soft blurs. Safest: let the box cover the canvas and keep it between about 0.5x and 1.8x of 750x1000. White snow is quieter on very light backgrounds: the crystals' blue edges and the flakes' cool rims keep them readable there.",
+  "ge_source": "source.ge.json",
+  "ge_version": "3.9",
+  "bindings": {
+    "kb_snow_drift_flakes": "kb-snow_drift-item-flakes",
+    "kb_snow_drift_crystals": "kb-snow_drift-item-crystals"
+  },
+  "texture_fills": {"kb-snow_drift-particle-flakes": 0.21592, "kb-snow_drift-particle-crystals": 0.18952},
+  "particle_effect": {
+    "motion_profile": {
+      "behavior_summary": "Large soft near flakes and small sharp far ice crystals fall with a gentle left-right sway; the near flakes fall faster (continuous emission)",
+      "entry_side": "top edge and upper third (near flakes); fading in over the whole canvas (far crystals)",
+      "motion_direction": "downward with a gentle left-right sway",
+      "motion_scope": "the whole canvas from top to bottom",
+      "emission_pattern": "continuous (rateOverTime)"
+    },
+    "particle_layers": [
+      {
+        "id": "kb_snow_drift_flakes",
+        "name": "flakes",
+        "type": "particle",
+        "width": 750,
+        "height": 1000,
+        "description": {
+          "self": "large soft out-of-focus snowflakes",
+          "composite": "near flakes falling past the camera, swaying"
+        },
+        "position": {"a": false, "value": [375, 500, 18]},
+        "particle": {
+          "shape": {
+            "type": 6,
+            "shape": "Rectangle",
+            "arcMode": 0,
+            "alignSpeedDirection": false,
+            "upDirection": [0, 0, 1],
+            "width": 10.7156,
+            "height": 5.9121
+          },
+          "options": {"maxCount": 34, "startLifetime": [4, [5, 6.5]]},
+          "emission": {"rateOverTime": [0, 5]}
+        }
+      },
+      {
+        "id": "kb_snow_drift_crystals",
+        "name": "crystals",
+        "type": "particle",
+        "width": 750,
+        "height": 1000,
+        "description": {
+          "self": "small sharp six-armed ice crystals",
+          "composite": "far ice crystals falling slowly behind the near flakes"
+        },
+        "position": {"a": false, "value": [375, 500, 18]},
+        "particle": {
+          "shape": {
+            "type": 6,
+            "shape": "Rectangle",
+            "arcMode": 0,
+            "alignSpeedDirection": false,
+            "upDirection": [0, 0, 1],
+            "width": 9.8534,
+            "height": 12.5631
+          },
+          "options": {"maxCount": 156, "startLifetime": [4, [4.5, 7]]},
+          "emission": {"rateOverTime": [0, 22]}
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "ambient_dust",
+  "title": "Ambient dust",
+  "description": "Fine warm-gold light motes and a few small out-of-focus light orbs float over the whole canvas, each fading in, glowing and fading out again while it drifts slowly. No burst. Continuous, full canvas.",
+  "use_cases": [
+    "a calm, warm atmosphere: morning interiors, sunlit rooms, fantasy forests",
+    "premium product or brand ambience behind a hero image",
+    "floating dust in deep space or a quiet night scene"
+  ],
+  "default_size": [750, 1000],
+  "authoring_bounds": [0, 0, 750, 1000],
+  "scaling_note": "Authored on 750x1000 as a full-canvas effect (box 750x1000 at the centre). design-bridge places the source by the layer box (one uniform scale, box / authoring_bounds; time is not scaled) and applies its sprite-size compensation (a box that is small for its canvas gets enlarged sprites). Rendered checks: on a 375x500 or 960x1280 canvas with the box scaled by the same 0.5x / 1.28x, the frames match the authored ones at display size (size factor 1). On a 1344x756 canvas the box is scaled 1.792x to cover it and stays centred: the middle 42% of the box is on the canvas, so motes and orbs are 1.8x larger and sparser. Motes and orbs fade in where they are, so any placement that covers the canvas works. Safest: let the box cover the canvas and keep it between about 0.5x and 1.8x of 750x1000. On very light backgrounds it turns into soft golden dots and blurs, quieter than on dark ones.",
+  "ge_source": "source.ge.json",
+  "ge_version": "3.9",
+  "bindings": {
+    "kb_ambient_dust_motes": "kb-ambient_dust-item-motes",
+    "kb_ambient_dust_orbs": "kb-ambient_dust-item-orbs"
+  },
+  "texture_fills": {"kb-ambient_dust-particle-motes": 0.092207, "kb-ambient_dust-particle-orbs": 0.288595},
+  "particle_effect": {
+    "motion_profile": {
+      "behavior_summary": "Warm light motes and soft out-of-focus orbs fade in where they are, drift slowly and fade out again, like breathing; no burst (continuous emission)",
+      "entry_side": "anywhere on the canvas: they fade in where they are",
+      "motion_direction": "a slow drift in all directions, slightly upward",
+      "motion_scope": "the whole canvas",
+      "emission_pattern": "continuous (rateOverTime)"
+    },
+    "particle_layers": [
+      {
+        "id": "kb_ambient_dust_motes",
+        "name": "motes",
+        "type": "particle",
+        "width": 750,
+        "height": 1000,
+        "description": {
+          "self": "small warm light motes",
+          "composite": "light motes floating over the whole canvas, glowing and fading"
+        },
+        "position": {"a": false, "value": [375, 500, 2]},
+        "particle": {
+          "shape": {
+            "type": 6,
+            "shape": "Rectangle",
+            "arcMode": 0,
+            "alignSpeedDirection": false,
+            "upDirection": [0, 0, 1],
+            "width": 9.8534,
+            "height": 12.9326
+          },
+          "options": {"maxCount": 130, "startLifetime": [4, [3, 5]]},
+          "emission": {"rateOverTime": [0, 26]}
+        }
+      },
+      {
+        "id": "kb_ambient_dust_orbs",
+        "name": "orbs",
+        "type": "particle",
+        "width": 750,
+        "height": 1000,
+        "description": {
+          "self": "soft out-of-focus light orbs",
+          "composite": "a few small blurred lights drifting in the depth of the scene"
+        },
+        "position": {"a": false, "value": [375, 500, 2]},
+        "particle": {
+          "shape": {
+            "type": 6,
+            "shape": "Rectangle",
+            "arcMode": 0,
+            "alignSpeedDirection": false,
+            "upDirection": [0, 0, 1],
+            "width": 9.8534,
+            "height": 12.9326
+          },
+          "options": {"maxCount": 30, "startLifetime": [4, [4, 6]]},
+          "emission": {"rateOverTime": [0, 5]}
+        }
+      }
+    ]
+  }
+}

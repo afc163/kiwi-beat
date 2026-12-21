@@ -1,8 +1,9 @@
 # Particle effects
 
-Particle layers add a Galacean Effects particle system (confetti, sparkles, bubbles, falling coins)
-on top of the ordinary layers. They render **only in Galacean Effects**: the Lottie output and the
-Lottie tab of the preview page leave them out. Say this to the user whenever you add particles.
+Particle layers add a Galacean Effects particle system (confetti, sparkles, bubbles, falling coins,
+embers, light dust, snow, petals, neon pixels) on top of the ordinary layers. They render **only in
+Galacean Effects**: the Lottie output and the Lottie tab of the preview page leave them out. Say this
+to the user whenever you add particles.
 
 ## Built-in presets
 
@@ -17,11 +18,24 @@ kiwibeat presets show <id>       # everything about one preset
 | `sparkle_burst` | a burst of gold sparks and star glints from one point, repeating about every 1.6 s | highlighting one element (a gift, a prize, a button) | a 400 px box you place |
 | `bubbles` | soft bubbles and light specks rising slowly, continuous | calm, fresh, drinks, beauty | whole canvas |
 | `golden_rain` | coins and red envelopes falling under gravity, continuous | rewards, cash-back, lucky draws | whole canvas |
+| `fire_embers` | orange-red embers and hot sparks flying up from the bottom, weaving and flickering, continuous | game battles, versus screens, action and sports | whole canvas |
+| `ambient_dust` | warm-gold light motes and soft out-of-focus orbs drifting slowly, fading in and out, no burst, continuous | calm warmth: morning rooms, fantasy forests, space dust, premium product ambience | whole canvas |
+| `snow_drift` | big soft near flakes and small sharp far ice crystals falling with a gentle sway, continuous | winter events, holiday sales, snow globes, greeting cards | whole canvas |
+| `petal_breeze` | pink petals blowing diagonally from the upper left, tumbling, continuous | brand splash screens, spring, beauty and gifting, fantasy nature | whole canvas |
+| `neon_pixels` | cyan, magenta and green pixel squares and tiny 0/1 digits hopping upward and flickering, continuous | retro arcade, cyber and street culture, e-sports | whole canvas |
+
+Which to pick, by the mood the user asks for: celebration or launch → `confetti`; reward, money,
+lucky draw → `golden_rain`; fresh, drinks, skincare → `bubbles`; battle, clash, energy →
+`fire_embers`; calm, warm, premium, dreamy → `ambient_dust`; winter or holidays → `snow_drift`;
+spring, romance, beauty → `petal_breeze`; games, tech, cyber → `neon_pixels`; one element to
+highlight → `sparkle_burst` on it.
 
 Choose at most one whole-canvas preset plus, if needed, one local `sparkle_burst`; more than that
-buries the content. Sizes in `presets list` are for the 750×1000 canvas the presets were authored on;
-`prepare` scales every preset to the request canvas (the `sparkle_burst` box becomes smaller on a
-small or wide canvas, never below about 240 px). `bubbles` and `sparkle_burst` are faint on very light backgrounds.
+buries the content (a request carries at most 8 particle effects anyway). Sizes in `presets list`
+are for the 750×1000 canvas the presets were authored on; `prepare` scales every preset to the
+request canvas (the `sparkle_burst` box becomes smaller on a small or wide canvas, never below about
+240 px). `bubbles` and `sparkle_burst` are faint on very light backgrounds; `fire_embers` and
+`ambient_dust` read best on dark ones; `snow_drift` is quieter on very light ones.
 
 ## Using a preset
 
@@ -36,9 +50,11 @@ small or wide canvas, never below about 240 px). `bubbles` and `sparkle_burst` a
 3. In your storyboard, give the particles a role: where, at which depth, on which beats (below).
    In the DSL, copy each particle layer to the top level of `layers` and adjust only:
    - `position` — the centre of the effect's box. `prepare` has already placed a whole-canvas preset
-     so that the edge its particles enter from (top for `confetti` / `golden_rain`, bottom for
-     `bubbles`) lies on the canvas edge — leave it there; on a wide or square canvas the box is
-     larger than the canvas on purpose. Move `sparkle_burst` onto the element it should highlight;
+     so that the edge its particles enter from (top for `confetti` / `golden_rain` / `snow_drift`,
+     bottom for `bubbles` / `fire_embers` / `neon_pixels`) lies on the canvas edge, and centred
+     `ambient_dust` / `petal_breeze`, whose particles appear over the whole area — leave it there;
+     on a wide or square canvas the box is larger than the canvas on purpose. Move `sparkle_burst`
+     onto the element it should highlight;
    - z (third position value) — decide it like any other layer, by the 2.5D depth rules below
      (a fraction between two image layers is fine). One renderer limit: in Galacean Effects
      particles are currently drawn **over text layers even when their z is lower** (images respect
@@ -59,7 +75,7 @@ scene reads in depth:
 | Depth | z | What |
 |---|---|---|
 | background | 0 | the backdrop image |
-| ambient particles | about 1.5 | `confetti`, `golden_rain`, `bubbles` (whole canvas) |
+| ambient particles | about 1.5 | any whole-canvas preset (`confetti`, `golden_rain`, `bubbles`, `fire_embers`, `ambient_dust`, `snow_drift`, `petal_breeze`, `neon_pixels`) |
 | hero, headline ribbon / badge | 2 to 3 | the 3D product, the ribbon or starburst |
 | foreground burst | 3.5 to 4.5 | `sparkle_burst`, over the hero, badge or CTA it highlights |
 | CTA, front text plates | above the hero | buttons and labels (still above the burst when the burst must not cover the label) |
@@ -84,9 +100,11 @@ that `prepare` gave it (it lines the entry edge up with the canvas edge).
 
 ## What to expect when it plays
 
-- Continuous presets (`confetti`, `golden_rain`, `bubbles`) start empty at the beginning of every
+- Continuous presets (every one except `sparkle_burst`) start empty at the beginning of every
   loop and fill the canvas over the first second or two; a seamless loop of the ordinary layers does
-  not make the particles seamless. Say so if the user asks for a perfect loop.
+  not make the particles seamless. Say so if the user asks for a perfect loop. `ambient_dust`,
+  `petal_breeze`, `neon_pixels` and the far crystals of `snow_drift` fade in over the canvas, so
+  they fill it within about 1.5 s; `fire_embers` stays densest in the lower half.
 - On a canvas much wider or shorter than 750×1000 the pieces keep their scaled size and can look
   large (confetti on a low banner); size can only be changed together with the box, within bounds.
 
