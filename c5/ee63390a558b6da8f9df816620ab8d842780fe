@@ -1,0 +1,55 @@
+site/src/i18n/messages/fr.json
+  s_ecd232e3aaab64::t_f209e7d82dbe37 92-101
+site/src/i18n/messages/ko.json
+  s_ecd232e3aaab64::t_f209e7d82dbe37 92-101
+site/src/i18n/messages/ar.json
+  s_ecd232e3aaab64::t_f209e7d82dbe37 92-101
+site/src/i18n/messages/tr.json
+  s_ecd232e3aaab64::t_f209e7d82dbe37 92-101
+site/src/i18n/messages/pt.json
+  s_ecd232e3aaab64::t_f209e7d82dbe37 92-101
+site/src/i18n/messages/zh-CN.json
+  s_ecd232e3aaab64::t_44ac71b982911c 92-101
+site/src/i18n/messages/en.json
+  s_ecd232e3aaab64::t_44ac71b982911c 92-101
+site/src/pages/home/showcase/showcase.css
+  s_ecd232e3aaab64::t_d749e2a15441a8 414-417
+  s_ecd232e3aaab64::t_61974d2dada554 411-412,418,454,466,497,517,685-700,702
+site/src/i18n/messages/zh-TW.json
+  s_ecd232e3aaab64::t_f209e7d82dbe37 92-101
+site/src/i18n/messages/de.json
+  s_ecd232e3aaab64::t_f209e7d82dbe37 92-101
+site/src/i18n/messages/es.json
+  s_ecd232e3aaab64::t_f209e7d82dbe37 92-101
+site/src/i18n/messages/th.json
+  s_ecd232e3aaab64::t_f209e7d82dbe37 92-101
+site/src/i18n/messages/ja.json
+  s_ecd232e3aaab64::t_f209e7d82dbe37 92-101
+site/src/i18n/messages/ru.json
+  s_ecd232e3aaab64::t_f209e7d82dbe37 92-101
+site/tests/showcase.test.ts
+  s_ecd232e3aaab64::t_c50f7a095038d2 2,92-132,180-200
+  s_ecd232e3aaab64::t_b736fc7075dbde 201
+site/src/i18n/messages/uk.json
+  s_ecd232e3aaab64::t_f209e7d82dbe37 92-101
+site/src/pages/home/showcase/examples.ts
+  s_ecd232e3aaab64::t_c179a9206cf11f 39,43,47,51,55,59,63,67,71,79,150-151,164-166,252-253
+site/src/pages/home/showcase/showcase.tsx
+  s_ecd232e3aaab64::t_2365dd43370e9a 152,159
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "c5ee63390a558b6da8f9df816620ab8d842780fe",
+  "prompts": {},
+  "sessions": {
+    "s_ecd232e3aaab64": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0ac4ec9f-6795-46a5-8268-b6e11cb0b9ab",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "ReynardLin <116177964+ReynardLin@users.noreply.github.com>"
+    }
+  }
+}
