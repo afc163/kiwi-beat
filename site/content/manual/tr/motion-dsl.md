@@ -179,7 +179,7 @@ Zaman etkinleşmeden itibaren ölçülür. Bir döngü tek seferdir. Sıfır vey
       "composite": "Green KiwiBeat title"
     },
     "text": {
-      "content": "KiwiBeat", "font": "Arial", "size": 64,
+      "content": "KiwiBeat", "font": "AlibabaPuHuiTi", "size": 64,
       "color": "#609321", "align": "center"
     },
     "anchor": { "a": false, "value": [0, 0, 0] },

@@ -7,6 +7,11 @@ import Compose from '../../../assets/workflow/compose.svg?react';
 import Export from '../../../assets/workflow/export.svg?react';
 import Layers from '../../../assets/workflow/layers.svg?react';
 import Prompt from '../../../assets/workflow/prompt.svg?react';
+import PromptStage from '../../../assets/workflow/jump.svg?react';
+import CheckStage from '../../../assets/workflow/stage-check.svg?react';
+import ComposeStage from '../../../assets/workflow/stage-compose.svg?react';
+import ExportStage from '../../../assets/workflow/stage-export.svg?react';
+import LayersStage from '../../../assets/workflow/stage-layers.svg?react';
 import type { HomeContent } from '../home-content';
 
 function workflowRoles(t: HomeContent['t']) {
@@ -17,12 +22,13 @@ function workflowRoles(t: HomeContent['t']) {
   };
 }
 
+/** `Art` is the small picker thumbnail; `Stage` is the larger animated illustration shown in the stage. */
 const steps = [
-  { id: 'prompt', role: 'user', guide: 'generation', Art: Prompt },
-  { id: 'assets', role: 'tool', guide: 'layers', Art: Layers },
-  { id: 'compose', role: 'agent', guide: 'dsl-guide', Art: Compose },
-  { id: 'check', role: 'tool', guide: 'edit-motion', Art: Check },
-  { id: 'export', role: 'tool', guide: 'getting-started', Art: Export },
+  { id: 'prompt', role: 'user', guide: 'generation', Art: Prompt, Stage: PromptStage },
+  { id: 'assets', role: 'tool', guide: 'layers', Art: Layers, Stage: LayersStage },
+  { id: 'compose', role: 'agent', guide: 'dsl-guide', Art: Compose, Stage: ComposeStage },
+  { id: 'check', role: 'tool', guide: 'edit-motion', Art: Check, Stage: CheckStage },
+  { id: 'export', role: 'tool', guide: 'getting-started', Art: Export, Stage: ExportStage },
 ] as const;
 
 export function stepNumber(value: number) {
@@ -32,8 +38,8 @@ export function stepNumber(value: number) {
 export function workflowSteps({ t, manual }: HomeContent) {
   const roles = workflowRoles(t);
 
-  return steps.map(({ id, role, guide, Art }, index) => ({
-    id, role, Art,
+  return steps.map(({ id, role, guide, Art, Stage }, index) => ({
+    id, role, Art, Stage,
     actor: roles[role],
     number: stepNumber(index + 1),
     title: t[`${id}Title`],

@@ -1,6 +1,5 @@
 import { DocsLink, Icon } from '@galacean/docs-site';
 import { useState, type KeyboardEvent } from 'react';
-import Jump from '../../../assets/workflow/jump.svg?react';
 import Symbols from '../../../assets/workflow/symbols.svg?react';
 import type { HomeContent } from '../home-content';
 import { stepNumber, workflowSteps, type WorkflowStep } from './steps';
@@ -71,13 +70,11 @@ export function Workflow(content: HomeContent) {
       <p className="workflow-intro">{t.workflowIntro}</p>
       <div className="storyboard">
         <div id="workflow-view" className="workflow-view">
-          <div className="workflow-stage" key={active.id}>
-            {active.id === 'prompt' ? (
-              <>
-                <Jump className="workflow-jump" aria-hidden="true" />
-                <span className="workflow-speech">{t.workflowPrompt}</span>
-              </>
-            ) : <active.Art className="workflow-illustration" aria-hidden="true" />}
+          <div className="workflow-stage" key={active.id} data-step={active.id}>
+            <div className="workflow-scene">
+              <active.Stage className="workflow-illustration" aria-hidden="true" />
+              {active.id === 'prompt' && <span className="workflow-speech">{t.workflowPrompt}</span>}
+            </div>
           </div>
           <div className="workflow-chapter">
             <div className="workflow-copy" aria-live="polite" aria-atomic="true">

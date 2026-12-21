@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="18" y="26" width="256" height="144" rx="14" fill="var(--flow-paper, #fff)" />
+  <path d="M18 54h256" />
+  <path d="M32 40h.2m9 0h.2m9 0h.2" stroke-width="4.5" />
+  <path d="M84 54v116M18 96h256M18 128h256" stroke-width="1.4" opacity=".2" />
+  <path d="M96 41v9m32-9v9m32-9v9m32-9v9m32-9v9m32-9v9M112 45v5m32-5v5m32-5v5m32-5v5m32-5v5" stroke-width="1.6" opacity=".45" />
+  <g stroke-width="1.8">
+    <rect x="30" y="70" width="42" height="20" rx="5" fill="var(--flow-sky, #dff2fe)" stroke="none" />
+    <circle cx="62" cy="76" r="3" fill="#ffa524" stroke="none" />
+    <path d="M30 84q10-6 21-2t21-1v4q0 5-5 5H35q-5 0-5-5Z" fill="#78b436" stroke="none" />
+    <rect x="30" y="70" width="42" height="20" rx="5" />
+    <rect x="30" y="102" width="42" height="20" rx="5" fill="var(--flow-paper, #fff)" />
+    <path d="M31 116q10-6 20-1t20-1v3q0 4-4 4H35q-4 0-4-4Z" fill="#a4e04a" stroke="none" />
+    <circle cx="41" cy="114" r="3.5" fill="#86c837" stroke="none" />
+    <rect x="30" y="102" width="42" height="20" rx="5" />
+    <rect x="30" y="134" width="42" height="20" rx="5" fill="var(--flow-paper, #fff)" />
+    <use href="#workflow-bird" transform="translate(51 144) scale(.32)" />
+  </g>
+  <g stroke-width="10">
+    <path d="M98 80h152" stroke="var(--flow-agent, #345fc3)" opacity=".18" />
+    <path d="M98 112h126" stroke="#8acc25" opacity=".3" />
+    <path d="M106 144h146" stroke="#ffa524" opacity=".3" />
+  </g>
+  <g stroke-width="1.6">
+    <path d="m104 74.5 5.5 5.5-5.5 5.5-5.5-5.5Zm72 0 5.5 5.5-5.5 5.5-5.5-5.5Zm68 0 5.5 5.5-5.5 5.5-5.5-5.5Z" fill="var(--flow-agent, #345fc3)" />
+    <path d="m116 106.5 5.5 5.5-5.5 5.5-5.5-5.5Zm52 0 5.5 5.5-5.5 5.5-5.5-5.5Zm50 0 5.5 5.5-5.5 5.5-5.5-5.5Z" fill="var(--kiwi, #b0ef49)" />
+    <path d="m112 138.5 5.5 5.5-5.5 5.5-5.5-5.5Zm38 0 5.5 5.5-5.5 5.5-5.5-5.5Zm46 0 5.5 5.5-5.5 5.5-5.5-5.5Zm48 0 5.5 5.5-5.5 5.5-5.5-5.5Z" fill="#ffa524" />
+  </g>
+  <g class="wf-playhead">
+    <rect x="166" y="56" width="20" height="108" rx="5" fill="#ffa524" stroke="none" opacity=".14" />
+    <path d="M176 52v112" stroke="#ffa524" stroke-width="2.6" />
+    <path d="M168 33h16q3 0 3 3v8l-11 9-11-9v-8q0-3 3-3Z" fill="#ffa524" stroke-width="1.8" />
+  </g>
+  <circle class="wf-badge-ring" cx="264" cy="172" r="26" stroke="#8acc25" stroke-width="3" opacity="0" />
+  <path class="wf-badge-rays" d="m282 151 5-6m3 17 7-2m-20-12 2-7" stroke="#ffa524" stroke-width="3" />
+  <g class="wf-badge">
+    <circle cx="264" cy="172" r="26" fill="var(--kiwi, #b0ef49)" />
+    <path d="m252 172 8 8 15-16" stroke="#122d22" stroke-width="5" />
+  </g>
+</svg>

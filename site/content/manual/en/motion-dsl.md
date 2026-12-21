@@ -187,7 +187,7 @@ This is the normalized result of checking [title.json](https://github.com/galace
       "composite": "Green KiwiBeat title"
     },
     "text": {
-      "content": "KiwiBeat", "font": "Arial", "size": 64,
+      "content": "KiwiBeat", "font": "AlibabaPuHuiTi", "size": 64,
       "color": "#609321", "align": "center"
     },
     "anchor": { "a": false, "value": [0, 0, 0] },

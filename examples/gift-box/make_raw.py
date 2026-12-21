@@ -26,7 +26,7 @@ def image(idx, id, name, w, h, **kw):
 def text(id, name, content, w, h, size, color, **kw):
     base = {"id": id, "name": name, "type": "text", "parent": None, "width": w, "height": h,
             "description": {"self": name, "composite": name},
-            "content": content, "font": "Arial", "size": size, "color": color, "align": "center",
+            "content": content, "font": "AlibabaPuHuiTi", "size": size, "color": color, "align": "center",
             "time_range": [0, D], "rotation": static([0, 0, 0]), "scale": static([1, 1, 1]),
             "anchor": static([0, 0, 0]), "opacity": static(1)}
     base.update(kw); return base

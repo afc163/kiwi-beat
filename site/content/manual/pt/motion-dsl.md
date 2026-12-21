@@ -179,7 +179,7 @@ Resultado validado de `title.json`. O título sobe 48 pixels e retorna.
       "composite": "Green KiwiBeat title"
     },
     "text": {
-      "content": "KiwiBeat", "font": "Arial", "size": 64,
+      "content": "KiwiBeat", "font": "AlibabaPuHuiTi", "size": 64,
       "color": "#609321", "align": "center"
     },
     "anchor": { "a": false, "value": [0, 0, 0] },

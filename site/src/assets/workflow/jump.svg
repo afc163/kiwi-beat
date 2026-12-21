@@ -1,17 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <ellipse cx="142" cy="196" rx="44" ry="4.5" fill="#456324" opacity=".19"/>
-  <path d="M17 171Q58 160 80 117C119 42 164 37 205 120Q229 169 264 172" stroke="currentColor" stroke-dasharray="3 6" stroke-width="1.7" opacity=".6"/>
-  <path d="m58 151 45-69m76-14 49 94" stroke="currentColor" opacity=".45"/>
-  <g stroke="currentColor" stroke-width="1.4" fill="var(--flow-paper,#fff)">
-    <circle cx="58" cy="151" r="3"/><circle cx="103" cy="82" r="3"/>
-    <circle cx="179" cy="68" r="3"/><circle cx="228" cy="162" r="3"/>
-    <path d="m80 110 7 7-7 7-7-7Z" fill="#ffa524"/>
-    <path d="m205 113 7 7-7 7-7-7Z" fill="#b0ef49"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 196" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse class="wf-hop-shadow" cx="150" cy="188" rx="22" ry="3.4" fill="#456324" stroke="none" opacity=".13" />
+  <g class="wf-trail">
+    <path d="M-30 182c40-44 80-44 120 0c40-44 80-44 120 0c40-44 80-44 120 0c40-44 80-44 120 0c40-44 80-44 120 0" stroke-width="2.2" stroke-dasharray="4 7" opacity=".6" />
+    <g stroke-width="1.3" opacity=".5">
+      <path d="M-48 162.2 -30 182l18-19.8M72 162.2 90 182l18-19.8M192 162.2 210 182l18-19.8M312 162.2 330 182l18-19.8M432 162.2 450 182l18-19.8M552 162.2 570 182l18-19.8" />
+      <g fill="var(--flow-paper, #fff)">
+        <circle cx="-48" cy="162.2" r="2.4" /><circle cx="-12" cy="162.2" r="2.4" /><circle cx="72" cy="162.2" r="2.4" /><circle cx="108" cy="162.2" r="2.4" />
+        <circle cx="192" cy="162.2" r="2.4" /><circle cx="228" cy="162.2" r="2.4" /><circle cx="312" cy="162.2" r="2.4" /><circle cx="348" cy="162.2" r="2.4" />
+        <circle cx="432" cy="162.2" r="2.4" /><circle cx="468" cy="162.2" r="2.4" /><circle cx="552" cy="162.2" r="2.4" /><circle cx="588" cy="162.2" r="2.4" />
+      </g>
+    </g>
+    <g stroke="#8acc25" stroke-width="1.8">
+      <ellipse class="wf-ring wf-ring-a" cx="-30" cy="183" rx="14" ry="3.6" opacity="0" />
+      <ellipse class="wf-ring wf-ring-b" cx="90" cy="183" rx="14" ry="3.6" opacity="0" />
+      <ellipse class="wf-ring wf-ring-a" cx="210" cy="183" rx="14" ry="3.6" opacity="0" />
+      <ellipse class="wf-ring wf-ring-b" cx="330" cy="183" rx="14" ry="3.6" opacity="0" />
+      <ellipse class="wf-ring wf-ring-a" cx="450" cy="183" rx="14" ry="3.6" opacity="0" />
+      <ellipse class="wf-ring wf-ring-b" cx="570" cy="183" rx="14" ry="3.6" opacity="0" />
+    </g>
+    <g stroke-width="1.6">
+      <path class="wf-key wf-key-a" d="m-30 175 7 7-7 7-7-7Z" fill="#ffa524" />
+      <path class="wf-key wf-key-b" d="m90 175 7 7-7 7-7-7Z" fill="var(--kiwi, #b0ef49)" />
+      <path class="wf-key wf-key-a" d="m210 175 7 7-7 7-7-7Z" fill="#ffa524" />
+      <path class="wf-key wf-key-b" d="m330 175 7 7-7 7-7-7Z" fill="var(--kiwi, #b0ef49)" />
+      <path class="wf-key wf-key-a" d="m450 175 7 7-7 7-7-7Z" fill="#ffa524" />
+      <path class="wf-key wf-key-b" d="m570 175 7 7-7 7-7-7Z" fill="var(--kiwi, #b0ef49)" />
+    </g>
   </g>
-  <g class="airborne">
-    <use href="#workflow-bird" transform="translate(143 116) rotate(-9) scale(1.95)"/>
-    <use href="#workflow-spark" transform="translate(218 70) scale(1.1)" fill="#ffa524" stroke="#ffa524"/>
-    <use href="#workflow-spark" transform="translate(234 85) scale(.56)" fill="currentColor" stroke="currentColor"/>
-    <use href="#workflow-spark" transform="translate(60 76) scale(.7)" fill="#8acc25" stroke="#8acc25"/>
+  <g class="wf-hop">
+    <g class="wf-squash">
+      <use href="#workflow-bird" transform="translate(154 103.6) rotate(-9) scale(1.6)" />
+    </g>
   </g>
+  <g class="wf-twinkle wf-tw-1"><use href="#workflow-spark" transform="translate(58 86) scale(.8)" fill="#8acc25" stroke="#8acc25" /></g>
+  <g class="wf-twinkle wf-tw-2"><use href="#workflow-spark" transform="translate(244 70) scale(1.15)" fill="#ffa524" stroke="#ffa524" /></g>
+  <g class="wf-twinkle wf-tw-3"><use href="#workflow-spark" transform="translate(268 100) scale(.52)" fill="currentColor" /></g>
+  <g class="wf-twinkle wf-tw-4"><use href="#workflow-spark" transform="translate(84 120) scale(.46)" fill="#ffa524" stroke="#ffa524" /></g>
 </svg>
