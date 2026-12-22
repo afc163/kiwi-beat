@@ -1,0 +1,79 @@
+site/src/i18n/messages/en.json
+  s_ecd232e3aaab64::t_f804dae7b4551a 51-109
+  s_ecd232e3aaab64::t_ee94db7066835a 110-117
+site/src/i18n/messages/ar.json
+  s_ecd232e3aaab64::t_477331d568e2c4 51-109
+  s_ecd232e3aaab64::t_638ce34ceb982e 110-117
+site/src/i18n/messages/pt.json
+  s_ecd232e3aaab64::t_65b6a76ca77d9c 51-109
+  s_ecd232e3aaab64::t_a2ca533a9b8e3a 110-117
+site/src/i18n/messages/de.json
+  s_ecd232e3aaab64::t_53667decbb7faa 51-109
+  s_ecd232e3aaab64::t_aa902dbdb81562 110-117
+site/src/pages/home/showcase/showcase.tsx
+  s_ecd232e3aaab64::t_b63e33027bf874 2,4-7,10-168,170-177,181,183,186-201,203-218,220-223,229,231,233,236,238-244,250-259,261-267,269-280,282-303
+site/src/pages/home/showcase/showcase.css
+  s_ecd232e3aaab64::t_b07c7d97c9c20b 2-12,14,16-23,27,29-136,138-145,147-153,156,158-161,163-164,166-182,184-186,188-189,191-203,206,208-217,219,222-229,232,234-258,261-282,284-294,296-298,300-345,348-356,359-420,423-459,461-463,465-466,468-469,471-473,475-480,482-494,496-518,520-558,560-590,600,602-709,712-713,715,717-719
+site/src/i18n/messages/tr.json
+  s_ecd232e3aaab64::t_ae9f16cc79a7a1 51-109
+  s_ecd232e3aaab64::t_41ef3c72aabb08 110-117
+site/src/i18n/messages/uk.json
+  s_ecd232e3aaab64::t_75c533ca2389a6 51-109
+  s_ecd232e3aaab64::t_440aa36bae49b3 110-117
+site/src/i18n/messages/zh-CN.json
+  s_ecd232e3aaab64::t_e34981b09b2d0d 51-109
+  s_ecd232e3aaab64::t_abf69cea1d9cba 110-117
+site/src/pages/home/showcase/examples.ts
+  s_ecd232e3aaab64::t_3b4ef4b495b7ea 4-7,9-226,229-233,235-242,247
+  s_ecd232e3aaab64::t_d65a7f63a07fbf 243,245-246,248-251
+site/src/pages/home/hero/hero-artwork.tsx
+  s_ecd232e3aaab64::t_75616dea9e4a54 2,5,7-8,11,13,16-19,21-60,62,64,67,69-71,73-81,87-89,91-92,94,97,100-101,103-134,141,143
+site/src/i18n/messages/ja.json
+  s_ecd232e3aaab64::t_6884f7fce0ee12 51-109
+  s_ecd232e3aaab64::t_fc2023669cc7f7 110-117
+site/tests/hero.test.ts
+  s_ecd232e3aaab64::t_a8bc13cce84918 1-114
+site/src/i18n/messages/ru.json
+  s_ecd232e3aaab64::t_61712df11aa288 51-109
+  s_ecd232e3aaab64::t_811f4862614779 110-117
+site/src/pages/home/hero/hero.css
+  s_ecd232e3aaab64::t_f87f6bde75ca65 89-91,98,113-155,158-161,163-258,260-274,276,278-279,282-284,286,288-297,299-307,309-315,317-322,324,326-327,329-336,339,341-343,345-352,354-381,427-438
+site/src/pages/home/hero/keyframe-tracks.ts
+  s_ecd232e3aaab64::t_fbb7e9add86296 1-87
+site/tests/showcase.test.ts
+  s_ecd232e3aaab64::t_b8239efab6aba4 1-385
+  s_ecd232e3aaab64::t_36477abe02a363 386-391
+site/src/i18n/messages/th.json
+  s_ecd232e3aaab64::t_e6a81063567caa 51-109
+  s_ecd232e3aaab64::t_7b5f8ca674b494 110-117
+site/src/i18n/messages/fr.json
+  s_ecd232e3aaab64::t_2111382149157a 51-109
+  s_ecd232e3aaab64::t_ca379a7068107c 110-117
+site/src/i18n/messages/zh-TW.json
+  s_ecd232e3aaab64::t_1642a4f7a443ea 51-109
+  s_ecd232e3aaab64::t_551155c4c8ced6 110-117
+site/src/i18n/messages/ko.json
+  s_ecd232e3aaab64::t_beefe1631dcc69 51-109
+  s_ecd232e3aaab64::t_cede0c290d6b4b 110-117
+site/src/i18n/messages/es.json
+  s_ecd232e3aaab64::t_8d0395c182a78f 51-109
+  s_ecd232e3aaab64::t_0391128c0e0b3d 110-117
+site/tests/home-page.test.ts
+  s_ecd232e3aaab64::t_4e50e42596c03e 71-73,75-79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "f6a207e8e419270bb87bf721c8c878060185c845",
+  "prompts": {},
+  "sessions": {
+    "s_ecd232e3aaab64": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0ac4ec9f-6795-46a5-8268-b6e11cb0b9ab",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "ReynardLin <116177964+ReynardLin@users.noreply.github.com>"
+    }
+  }
+}

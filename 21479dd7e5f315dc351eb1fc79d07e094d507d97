@@ -1,0 +1,116 @@
+site/content/manual/fr/motion-dsl.md
+  s_ecd232e3aaab64::t_b6c4ebb6e55bd3 182
+site/tests/hero.test.ts
+  s_ecd232e3aaab64::t_a8bc13cce84918 1-114
+site/src/pages/home/hero/hero-artwork.tsx
+  s_ecd232e3aaab64::t_75616dea9e4a54 2,5,7-8,11,13,16-19,21-60,62,64,67,69-71,73-81,87-89,91-92,94,97,100-101,103-134,141,143
+site/src/i18n/messages/en.json
+  s_ecd232e3aaab64::t_f804dae7b4551a 51-109
+  s_ecd232e3aaab64::t_ee94db7066835a 110-117
+site/src/i18n/messages/zh-TW.json
+  s_ecd232e3aaab64::t_551155c4c8ced6 110-117
+  s_ecd232e3aaab64::t_1642a4f7a443ea 51-109
+site/src/i18n/messages/tr.json
+  s_ecd232e3aaab64::t_41ef3c72aabb08 110-117
+  s_ecd232e3aaab64::t_ae9f16cc79a7a1 51-109
+site/content/manual/zh-CN/motion-dsl.md
+  s_ecd232e3aaab64::t_9c3ce047526d89 192
+site/content/manual/ja/motion-dsl.md
+  s_ecd232e3aaab64::t_aa3964c915c25b 182
+site/src/i18n/messages/fr.json
+  s_ecd232e3aaab64::t_2111382149157a 51-109
+  s_ecd232e3aaab64::t_ca379a7068107c 110-117
+site/src/pages/home/showcase/showcase.tsx
+  s_ecd232e3aaab64::t_b63e33027bf874 2,4-7,10-168,170-175,179,181,184-199,201-216,218-221,227,229,231,234,236-242,248-257,259-265,267-278,280-301
+site/tests/showcase.test.ts
+  s_ecd232e3aaab64::t_b8239efab6aba4 1-380,390-391
+  s_ecd232e3aaab64::t_36477abe02a363 381-386
+  s_ecd232e3aaab64::t_2efab049e4a64c 387-389,392-422
+site/content/manual/zh-TW/motion-dsl.md
+  s_ecd232e3aaab64::t_5981d0ff811fb4 192
+site/content/manual/uk/motion-dsl.md
+  s_ecd232e3aaab64::t_06678619ee9a3c 182
+site/src/i18n/messages/th.json
+  s_ecd232e3aaab64::t_e6a81063567caa 51-109
+  s_ecd232e3aaab64::t_7b5f8ca674b494 110-117
+site/content/manual/en/motion-dsl.md
+  s_ecd232e3aaab64::t_22fb8197bef536 190
+site/src/i18n/messages/ko.json
+  s_ecd232e3aaab64::t_cede0c290d6b4b 110-117
+  s_ecd232e3aaab64::t_beefe1631dcc69 51-109
+examples/motion-dsl/title.json
+  s_ecd232e3aaab64::t_888488b01ac930 24
+site/src/i18n/messages/es.json
+  s_ecd232e3aaab64::t_0391128c0e0b3d 110-117
+  s_ecd232e3aaab64::t_8d0395c182a78f 51-109
+site/content/manual/tr/motion-dsl.md
+  s_ecd232e3aaab64::t_90e691c7d9849b 182
+site/content/manual/de/motion-dsl.md
+  s_ecd232e3aaab64::t_bd2bd2dd79cbc6 182
+site/src/i18n/messages/de.json
+  s_ecd232e3aaab64::t_53667decbb7faa 51-109
+  s_ecd232e3aaab64::t_aa902dbdb81562 110-117
+site/content/manual/ru/motion-dsl.md
+  s_ecd232e3aaab64::t_2fc64b6977a4e5 182
+site/content/manual/th/motion-dsl.md
+  s_ecd232e3aaab64::t_ac64a143878e52 182
+site/src/pages/home/hero/keyframe-tracks.ts
+  s_ecd232e3aaab64::t_fbb7e9add86296 1-87
+site/src/i18n/messages/zh-CN.json
+  s_ecd232e3aaab64::t_e34981b09b2d0d 51-109
+  s_ecd232e3aaab64::t_abf69cea1d9cba 110-117
+examples/gift-box/make_raw.py
+  s_ecd232e3aaab64::t_a5e18f95462c3f 29
+site/src/styles/site-style.css
+  s_ecd232e3aaab64::t_9673b735266d26 3-31,37
+site/tests/home-page.test.ts
+  s_ecd232e3aaab64::t_4e50e42596c03e 71-73,75-79
+site/content/manual/es/motion-dsl.md
+  s_ecd232e3aaab64::t_061afd52605bee 182
+site/content/manual/pt/motion-dsl.md
+  s_ecd232e3aaab64::t_4cf858ecf9d9e2 182
+site/src/i18n/messages/ru.json
+  s_ecd232e3aaab64::t_61712df11aa288 51-109
+  s_ecd232e3aaab64::t_811f4862614779 110-117
+site/src/pages/home/showcase/examples.ts
+  s_ecd232e3aaab64::t_3b4ef4b495b7ea 4-7,9-230,233-236,241
+  s_ecd232e3aaab64::t_d65a7f63a07fbf 237,239-240,242-245,251
+  s_ecd232e3aaab64::t_50bff10063f755 246-247,249-250,252-255
+site/src/i18n/messages/uk.json
+  s_ecd232e3aaab64::t_440aa36bae49b3 110-117
+  s_ecd232e3aaab64::t_75c533ca2389a6 51-109
+site/content/manual/ko/motion-dsl.md
+  s_ecd232e3aaab64::t_b6420d9255d6fd 182
+site/content/manual/ar/motion-dsl.md
+  s_ecd232e3aaab64::t_c5a9820915d68c 182
+site/src/i18n/messages/pt.json
+  s_ecd232e3aaab64::t_65b6a76ca77d9c 51-109
+  s_ecd232e3aaab64::t_a2ca533a9b8e3a 110-117
+site/src/i18n/messages/ja.json
+  s_ecd232e3aaab64::t_fc2023669cc7f7 110-117
+  s_ecd232e3aaab64::t_6884f7fce0ee12 51-109
+site/src/pages/home/hero/hero.css
+  s_ecd232e3aaab64::t_f87f6bde75ca65 89-91,98,113-155,158-161,163-258,260-274,276,278-279,282-284,286,288-297,299-307,309-315,317-322,324,326-327,329-336,339,341-343,345-352,354-381,427-438
+site/src/i18n/messages/ar.json
+  s_ecd232e3aaab64::t_477331d568e2c4 51-109
+  s_ecd232e3aaab64::t_638ce34ceb982e 110-117
+site/src/pages/home/showcase/showcase.css
+  s_ecd232e3aaab64::t_b07c7d97c9c20b 2-12,14,16-23,27,29-136,138-144,146-157,160,162-165,167-168,170-186,188-190,192-202,204-207,210,212-221,223,226-233,236,238-262,265-286,288-298,300-302,304-349,352-360,363-371,373-379,381-463,465-467,469-470,472-473,475-477,479-484,486-498,500-522,524-562,564-594,604,606-714,717-718,720
+  s_ecd232e3aaab64::t_74dddfbb450290 722-724
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "21479dd7e5f315dc351eb1fc79d07e094d507d97",
+  "prompts": {},
+  "sessions": {
+    "s_ecd232e3aaab64": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0ac4ec9f-6795-46a5-8268-b6e11cb0b9ab",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "ReynardLin <116177964+ReynardLin@users.noreply.github.com>"
+    }
+  }
+}
