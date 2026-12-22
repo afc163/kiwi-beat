@@ -1,0 +1,26 @@
+site/tests/showcase.test.ts
+  s_34985a65e463c5::t_64bc7b86370eed 29,32-34,37,266
+site/tests/home-page.test.ts
+  s_34985a65e463c5::t_64bc7b86370eed 76
+site/src/pages/home/showcase/examples.ts
+  s_34985a65e463c5::t_64bc7b86370eed 30,99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "7e9cfe82f2d9aaeaf75ad72daf28ee9117a89c63",
+  "prompts": {},
+  "sessions": {
+    "s_34985a65e463c5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29c75-a1f9-75c1-9d71-17ef28ff8285",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "yiiqii <yfj5tzl2005@sina.com>"
+    }
+  },
+  "trace_turns": {
+    "t_64bc7b86370eed": 1
+  }
+}
