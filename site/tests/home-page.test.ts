@@ -73,7 +73,7 @@ it.each(['zh-CN', 'en', 'ar'] as const)('links to guides and respects reduced mo
   const posters = Array.from(showcase.matchAll(/<img src="([^"]+)"/gu), match => match[1]);
 
   expect(posters).toEqual(['heartbeat-sale-banner', 'arcane-grimoire-summon', 'weekly-spend-donut', 'checkin-reward-popup']
-    .map(id => `${siteConfig.baseURL}showcase/${id}.jpg`));
+    .map(id => `https://mdn.alipayobjects.com/rms/uri/file/as/8b330f5f/showcase/${id}.jpg`));
   expect(showcase).toContain('data-filter="featured"');
   expect(showcase).not.toMatch(/\.(?:webp|mp4)"/u);
   expect(html).toContain('src="https://mdn.alipayobjects.com/rms/uri/file/as/d6adce48/examples/gift.webp"');

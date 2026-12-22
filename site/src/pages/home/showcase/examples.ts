@@ -1,4 +1,3 @@
-import siteConfig from '../../../../site.config';
 import type { HomeContent } from '../home-content';
 
 type MessageKey = keyof HomeContent['t'];
@@ -28,7 +27,7 @@ type Clip = {
 };
 
 // Cases made with KiwiBeat. Each has a still cover and a looping H.264 recording of its Galacean Effects
-// preview in public/showcase/, both at `size`; the cover is the first frame of the recording.
+// preview hosted on the CDN, both at `size`; the cover is the first frame of the recording.
 const cases = [
   {
     id: 'single-image-split', domain: 'ad', scene: 'sceneSplit', title: 'splitTitle', blurb: 'splitBlurb', duration: 4,
@@ -97,7 +96,7 @@ const cases = [
 ] as const satisfies readonly Clip[];
 
 function showcaseURL(file: string) {
-  return `${siteConfig.baseURL}showcase/${file}`;
+  return `https://mdn.alipayobjects.com/rms/uri/file/as/8b330f5f/showcase/${file}`;
 }
 
 export type ExampleId = (typeof cases)[number]['id'];

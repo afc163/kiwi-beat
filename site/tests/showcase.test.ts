@@ -3,7 +3,6 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import siteConfig from '../site.config';
 import { messages, type SiteLocale } from '../src/i18n/message-catalog';
 import HomePage from '../src/pages/home/home-page';
 import { dropDuration, dropKeyframes } from '../src/pages/home/motion-dsl/drop';
@@ -27,99 +26,17 @@ function renderShowcase(locale: SiteLocale) {
   return html.slice(html.indexOf('class="showcase"'), html.indexOf('id="motion-dsl"'));
 }
 
-/** Pixel size from a JPEG SOF segment. */
-function imageSize(file: Buffer): [number, number] {
-  for (let offset = 2; offset + 9 < file.length;) {
-    const marker = file[offset + 1];
-    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
-      return [file.readUInt16BE(offset + 7), file.readUInt16BE(offset + 5)];
-    }
-    offset += 2 + file.readUInt16BE(offset + 2);
-  }
-  throw new Error('Unsupported image');
-}
-
-/** The child boxes of an ISO base media (MP4) box, as [type, payload] pairs in file order. */
-function boxes(data: Buffer): [string, Buffer][] {
-  const found: [string, Buffer][] = [];
-
-  for (let offset = 0; offset + 8 <= data.length;) {
-    // A size of 1 is followed by a 64-bit size (large media data); 0 means "to the end of the file".
-    const short = data.readUInt32BE(offset);
-    const header = short === 1 ? 16 : 8;
-    const size = short === 1 ? Number(data.readBigUInt64BE(offset + 8)) : short === 0 ? data.length - offset : short;
-    if (size < header) {
-      break;
-    }
-    found.push([data.toString('latin1', offset + 4, offset + 8), data.subarray(offset + header, offset + size)]);
-    offset += size;
-  }
-  return found;
-}
-
-function box(data: Buffer, type: string) {
-  const payload = boxes(data).find(([name]) => name === type)?.[1];
-  if (!payload) {
-    throw new Error(`Missing ${type} box`);
-  }
-  return payload;
-}
-
-/** What a browser needs to know about a recording, read from the MP4 header boxes. */
-function videoInfo(file: Buffer) {
-  const top = boxes(file).map(([name]) => name);
-  const moov = box(file, 'moov');
-  const mvhd = box(moov, 'mvhd');
-  const tracks = boxes(moov).filter(([name]) => name === 'trak').map(([, payload]) => payload);
-  const tkhd = box(tracks[0], 'tkhd');
-  const mdia = box(tracks[0], 'mdia');
-  const stbl = box(box(box(mdia, 'minf'), 'stbl'), 'stsd');
-  const mdhd = box(mdia, 'mdhd');
-  const stts = box(box(box(mdia, 'minf'), 'stbl'), 'stts');
-
-  return {
-    fastStart: top.indexOf('moov') < top.indexOf('mdat'),
-    tracks: tracks.length,
-    size: [tkhd.readUInt32BE(tkhd.length - 8) / 65536, tkhd.readUInt32BE(tkhd.length - 4) / 65536],
-    seconds: mvhd.readUInt32BE(16) / mvhd.readUInt32BE(12),
-    codec: stbl.toString('latin1', 12, 16),
-    // One stts entry: every frame lasts the same time.
-    frames: stts.readUInt32BE(4) === 1 ? stts.readUInt32BE(8) : 0,
-    fps: stts.readUInt32BE(4) === 1 ? mdhd.readUInt32BE(12) / stts.readUInt32BE(12) : 0,
-  };
-}
-
-function publicFile(url: string) {
-  expect(url.startsWith(`${siteConfig.baseURL}showcase/`), url).toBe(true);
-  return readFileSync(new URL(`../public/${url.slice(siteConfig.baseURL.length)}`, import.meta.url));
-}
+const showcaseBaseURL = 'https://mdn.alipayobjects.com/rms/uri/file/as/8b330f5f/showcase/';
 
 describe('showcase media', () => {
-  it.each(examples.map(example => [example.id, example] as const))('ships an uncropped cover for %s', (_, example) => {
-    expect(imageSize(publicFile(example.poster))).toEqual(example.size);
+  it.each(examples.map(example => [example.id, example] as const))('loads the cover and recording for %s from the CDN', (_, example) => {
+    expect(example.poster).toBe(`${showcaseBaseURL}${example.id}.jpg`);
+    expect(example.video).toBe(`${showcaseBaseURL}${example.id}.mp4`);
   });
 
-  it.each(examples.map(example => [example.id, example] as const))('loops %s as a 30 fps H.264 recording of the same size', (_, example) => {
-    const video = publicFile(example.video);
-    const info = videoInfo(video);
-
-    expect(info.size).toEqual(example.size);
-    expect(example.size.every(side => side % 2 === 0)).toBe(true);
-    expect(info.codec).toBe('avc1');
-    expect(info.tracks).toBe(1);
-    expect(info.fastStart).toBe(true);
-    expect(info.seconds).toBeCloseTo(example.duration, 3);
-    expect(info.fps).toBe(30);
-    expect(info.frames).toBe(example.duration * 30);
-    expect(video.length).toBeLessThan(2.5 * 1024 * 1024);
-  });
-
-  it('ships exactly one cover and one recording per example, and no animated images', () => {
-    const files = readdirSync(new URL('../public/showcase/', import.meta.url)).filter(name => !name.startsWith('.')).sort();
-
+  it('describes 16 examples with stable filenames', () => {
     expect(examples).toHaveLength(16);
     expect(examples.every(example => Number.isInteger(example.layers) && example.layers >= 5)).toBe(true);
-    expect(files).toEqual(examples.flatMap(example => [`${example.id}.jpg`, `${example.id}.mp4`]).sort());
     // File names are the public example ids: lowercase words joined by hyphens, nothing else.
     expect(examples.every(example => /^[a-z]+(?:-[a-z]+)+$/u.test(example.id))).toBe(true);
   });
@@ -314,8 +231,6 @@ describe('showcase layout', () => {
 
   it('plays the recording over its cover in the dialog, and only on request without motion', () => {
     for (const example of examples) {
-      expect(example.poster).toBe(`${siteConfig.baseURL}showcase/${example.id}.jpg`);
-      expect(example.video).toBe(`${siteConfig.baseURL}showcase/${example.id}.mp4`);
       expect(previewMedia(example, false)).toEqual({ src: example.video, poster: example.poster, autoplay: false });
       expect(previewMedia(example, true)).toEqual({ src: example.video, poster: example.poster, autoplay: true });
     }
@@ -348,7 +263,7 @@ describe.each(['zh-CN', 'en', 'ar', 'de'] as const)('showcase markup in %s', loc
   it('shows only the still covers of the featured four, whole and unanimated', () => {
     const covers = Array.from(html.matchAll(/<img src="([^"]+)"/gu), match => match[1]);
 
-    expect(covers).toEqual(featured.map(id => `${siteConfig.baseURL}showcase/${id}.jpg`));
+    expect(covers).toEqual(featured.map(id => `${showcaseBaseURL}${id}.jpg`));
     for (const example of visibleExamples('featured')) {
       expect(html).toContain(`style="aspect-ratio:${example.size[0]} / ${example.size[1]}"`);
       expect(html).toContain(`<img src="${example.poster}" alt="" width="${example.size[0]}" height="${example.size[1]}"`);
