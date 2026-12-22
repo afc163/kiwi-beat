@@ -1,0 +1,261 @@
+{
+  "version": "3.9",
+  "playerVersion": {"web": "2.0.0", "native": "0.0.1"},
+  "type": "ge",
+  "compositionId": "kb-snow_drift-composition",
+  "images": [
+    {"url": "textures/flake.png", "renderLevel": "B+", "id": "kb-snow_drift-image-flake"},
+    {"url": "textures/crystal.png", "renderLevel": "B+", "id": "kb-snow_drift-image-crystal"}
+  ],
+  "textures": [
+    {
+      "source": {"id": "kb-snow_drift-image-flake"},
+      "flipY": true,
+      "id": "kb-snow_drift-texture-flake",
+      "dataType": "Texture"
+    },
+    {
+      "source": {"id": "kb-snow_drift-image-crystal"},
+      "flipY": true,
+      "id": "kb-snow_drift-texture-crystal",
+      "dataType": "Texture"
+    }
+  ],
+  "shapes": [],
+  "plugins": [],
+  "requires": [],
+  "bins": [],
+  "compositions": [
+    {
+      "id": "kb-snow_drift-composition",
+      "name": "snow drift",
+      "duration": 6,
+      "startTime": 0,
+      "endBehavior": 5,
+      "previewSize": [750, 1000],
+      "camera": {
+        "fov": 60,
+        "far": 40,
+        "near": 0.1,
+        "clipMode": 1,
+        "position": [0, 0, 8],
+        "rotation": [0, 0, 0]
+      },
+      "items": [
+        {"id": "kb-snow_drift-item-flakes"},
+        {"id": "kb-snow_drift-item-crystals"}
+      ],
+      "components": [
+        {"id": "kb-snow_drift-compositioncomponent"}
+      ],
+      "children": [
+        {"id": "kb-snow_drift-item-flakes"},
+        {"id": "kb-snow_drift-item-crystals"}
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "kb-snow_drift-item-flakes",
+      "name": "flakes",
+      "duration": 6,
+      "type": "2",
+      "visible": true,
+      "endBehavior": 0,
+      "delay": 0,
+      "renderLevel": "B+",
+      "transform": {
+        "position": {"x": 0, "y": 4.9267, "z": 0},
+        "eulerHint": {"x": 0, "y": 0, "z": 0},
+        "scale": {"x": 1, "y": 1, "z": 1}
+      },
+      "components": [
+        {"id": "kb-snow_drift-particle-flakes"}
+      ],
+      "dataType": "VFXItemData",
+      "children": []
+    },
+    {
+      "id": "kb-snow_drift-item-crystals",
+      "name": "crystals",
+      "duration": 6,
+      "type": "2",
+      "visible": true,
+      "endBehavior": 0,
+      "delay": 0,
+      "renderLevel": "B+",
+      "transform": {
+        "position": {"x": 0, "y": 1.3548, "z": 0},
+        "eulerHint": {"x": 0, "y": 0, "z": 0},
+        "scale": {"x": 1, "y": 1, "z": 1}
+      },
+      "components": [
+        {"id": "kb-snow_drift-particle-crystals"}
+      ],
+      "dataType": "VFXItemData",
+      "children": []
+    }
+  ],
+  "components": [
+    {
+      "options": {
+        "startColor": [13, [[1, 1, 1, 1]]],
+        "maxCount": 34,
+        "startLifetime": [4, [5, 6.5]],
+        "startDelay": [0, 0],
+        "startSize": [4, [0.7, 1.5]],
+        "sizeAspect": [0, 1],
+        "start3DSize": false,
+        "looping": true
+      },
+      "renderer": {
+        "renderMode": 0,
+        "texture": {"id": "kb-snow_drift-texture-flake"},
+        "blending": 0,
+        "side": 1032,
+        "occlusion": false,
+        "transparentOcclusion": false,
+        "anchor": [0, 0]
+      },
+      "shape": {
+        "arcMode": 0,
+        "alignSpeedDirection": false,
+        "upDirection": [0, 0, 1],
+        "type": 6,
+        "width": 10.7156,
+        "height": 5.9121
+      },
+      "emission": {"rateOverTime": [0, 5], "bursts": [], "burstOffsets": []},
+      "positionOverLifetime": {
+        "asMovement": false,
+        "gravity": [0, 0, 0],
+        "gravityOverLifetime": [0, 1],
+        "linearY": [4, [-3.4, -2.3]],
+        "linearX": [21, [[4, [0, 0.45]], [4, [0.25, -0.9]], [4, [0.5, 0.85]], [4, [0.75, -0.8]], [4, [1, 0.45]]]]
+      },
+      "colorOverLifetime": {"opacity": [21, [[4, [0, 0]], [4, [0.08, 0.65]], [4, [0.85, 0.65]], [4, [1, 0]]]]},
+      "id": "kb-snow_drift-particle-flakes",
+      "item": {"id": "kb-snow_drift-item-flakes"},
+      "dataType": "ParticleSystem"
+    },
+    {
+      "options": {
+        "startColor": [13, [[1, 1, 1, 1], [0.88, 0.94, 1, 1], [0.9, 0.95, 1, 0.6]]],
+        "maxCount": 156,
+        "startLifetime": [4, [4.5, 7]],
+        "startDelay": [0, 0],
+        "startSize": [4, [0.15, 0.34]],
+        "sizeAspect": [0, 1],
+        "start3DSize": false,
+        "looping": true,
+        "startRotationZ": [4, [0, 60]]
+      },
+      "renderer": {
+        "renderMode": 0,
+        "texture": {"id": "kb-snow_drift-texture-crystal"},
+        "blending": 0,
+        "side": 1032,
+        "occlusion": false,
+        "transparentOcclusion": false,
+        "anchor": [0, 0]
+      },
+      "shape": {
+        "arcMode": 0,
+        "alignSpeedDirection": false,
+        "upDirection": [0, 0, 1],
+        "type": 6,
+        "width": 9.8534,
+        "height": 12.5631
+      },
+      "emission": {"rateOverTime": [0, 22], "bursts": [], "burstOffsets": []},
+      "positionOverLifetime": {
+        "asMovement": false,
+        "gravity": [0, 0, 0],
+        "gravityOverLifetime": [0, 1],
+        "linearY": [4, [-1.5, -0.85]],
+        "linearX": [21, [[4, [0, -0.35]], [4, [0.2, 0.5]], [4, [0.45, -0.5]], [4, [0.7, 0.5]], [4, [1, -0.3]]]]
+      },
+      "colorOverLifetime": {"opacity": [21, [[4, [0, 0]], [4, [0.1, 1]], [4, [0.88, 1]], [4, [1, 0]]]]},
+      "rotationOverLifetime": {"asRotation": false, "z": [4, [-40, 40]]},
+      "id": "kb-snow_drift-particle-crystals",
+      "item": {"id": "kb-snow_drift-item-crystals"},
+      "dataType": "ParticleSystem"
+    },
+    {
+      "id": "kb-snow_drift-compositioncomponent",
+      "dataType": "CompositionComponent",
+      "timelineAsset": {"id": "kb-snow_drift-timeline-asset-1"},
+      "sceneBindings": [
+        {
+          "key": {"id": "kb-snow_drift-object-binding-track-1"},
+          "value": {"id": "kb-snow_drift-item-flakes"}
+        },
+        {
+          "key": {"id": "kb-snow_drift-object-binding-track-2"},
+          "value": {"id": "kb-snow_drift-item-crystals"}
+        }
+      ],
+      "item": {"id": "kb-snow_drift-composition"}
+    }
+  ],
+  "materials": [],
+  "shaders": [],
+  "geometries": [],
+  "animations": [],
+  "miscs": [
+    {
+      "tracks": [
+        {"id": "kb-snow_drift-object-binding-track-1"},
+        {"id": "kb-snow_drift-object-binding-track-2"}
+      ],
+      "id": "kb-snow_drift-timeline-asset-1",
+      "dataType": "TimelineAsset"
+    },
+    {
+      "id": "kb-snow_drift-activation-track-1",
+      "dataType": "ActivationTrack",
+      "children": [],
+      "clips": [
+        {"id": "kb-snow_drift-activation-playable-asset-1"}
+      ]
+    },
+    {
+      "id": "kb-snow_drift-object-binding-track-1",
+      "dataType": "ObjectBindingTrack",
+      "children": [
+        {"id": "kb-snow_drift-activation-track-1"}
+      ],
+      "clips": []
+    },
+    {
+      "id": "kb-snow_drift-activation-track-2",
+      "dataType": "ActivationTrack",
+      "children": [],
+      "clips": [
+        {"id": "kb-snow_drift-activation-playable-asset-2"}
+      ]
+    },
+    {
+      "id": "kb-snow_drift-object-binding-track-2",
+      "dataType": "ObjectBindingTrack",
+      "children": [
+        {"id": "kb-snow_drift-activation-track-2"}
+      ],
+      "clips": []
+    },
+    {
+      "id": "kb-snow_drift-activation-playable-asset-1",
+      "dataType": "ActivationPlayableAsset",
+      "start": 0,
+      "duration": 6,
+      "endBehavior": 0
+    },
+    {
+      "id": "kb-snow_drift-activation-playable-asset-2",
+      "dataType": "ActivationPlayableAsset",
+      "start": 0,
+      "duration": 6,
+      "endBehavior": 0
+    }
+  ]
+}

@@ -3,7 +3,8 @@
 Every preset must load, its request item must pass the particle contract
 unchanged, its ids, bindings, GE scene and textures must agree with each
 other, and (with Node and the bridge installed) design-bridge must import its
-GE scene as a particle scene whose values are the request item's.
+GE scene as a particle scene whose values are the request item's, and a
+request naming it must go through ``prepare``, ``check`` and ``convert``.
 """
 from __future__ import annotations
 
@@ -18,9 +19,10 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-from kiwibeat import bridge, presets
+from kiwibeat import bridge, cli, presets
 from kiwibeat.core.bridge_compat import normalize_for_bridge
 from kiwibeat.core.particle_contract import (
+    MAX_PARTICLE_EFFECTS,
     MAX_RUNTIME_PARTICLES,
     normalize_particle_effects,
     validate_and_restore_particle_dsl,
@@ -29,7 +31,12 @@ from kiwibeat.core.types import PipelineName
 from kiwibeat.request import parse_request
 from kiwibeat.router import Router
 
-EXPECTED = ["bubbles", "confetti", "golden_rain", "sparkle_burst"]
+EXPECTED = ["ambient_dust", "bubbles", "confetti", "fire_embers", "golden_rain", "neon_pixels", "petal_breeze",
+            "snow_drift", "sparkle_burst"]
+# The canvas edge the particles of a canvas-covering preset enter from (None: they appear over the whole area).
+ENTRY_EDGES = {"ambient_dust": None, "bubbles": "bottom", "confetti": "top", "fire_embers": "bottom",
+               "golden_rain": "top", "neon_pixels": "bottom", "petal_breeze": None, "snow_drift": "top",
+               "sparkle_burst": None}
 IDS = presets.particle_preset_ids()
 needs_bridge = pytest.mark.skipif(not bridge.available(), reason="Node or the bridge npm packages are not installed")
 
@@ -60,7 +67,7 @@ def _mean_alpha(path):
 # ------------------------------------------------------------------ the set and the loader
 
 
-def test_the_four_presets_are_built_in():
+def test_the_nine_presets_are_built_in():
     assert IDS == EXPECTED
 
 
@@ -169,8 +176,13 @@ def test_layer_ids_are_unique_across_presets():
 
 
 def test_all_presets_in_one_request_pass_the_contract():
+    """Every preset, in requests as full as the contract allows: there are more presets than
+    one request may carry (MAX_PARTICLE_EFFECTS), so every run of that many is checked."""
     effects = [presets.load_particle_preset(preset_id).particle_effect for preset_id in EXPECTED]
-    assert normalize_particle_effects(effects) == effects
+    assert len(effects) > MAX_PARTICLE_EFFECTS
+    for start in range(len(effects) - MAX_PARTICLE_EFFECTS + 1):
+        together = effects[start:start + MAX_PARTICLE_EFFECTS]
+        assert normalize_particle_effects(together) == together
 
 
 @pytest.mark.parametrize("preset_id", EXPECTED)
@@ -195,11 +207,13 @@ def test_particle_effect_for_canvas(preset_id, canvas):
             # The edge the particles enter from stays on the canvas edge (not a centred box,
             # which on another aspect ratio would put the emitter off the canvas).
             top, bottom = y - layer["height"] / 2, y + layer["height"] / 2
-            assert preset.entry_edge in ("top", "bottom")
+            assert preset.entry_edge == ENTRY_EDGES[preset_id]
             if preset.entry_edge == "top":
                 assert abs(top) < 0.02 and bottom >= height - 0.02
-            else:
+            elif preset.entry_edge == "bottom":
                 assert abs(bottom - height) < 0.02 and top <= 0.02
+            else:   # particles that appear over the whole area: the cover box stays centred
+                assert abs(y - height / 2) < 0.02 and top <= 0.02 and bottom >= height - 0.02
         else:
             assert layer["width"] <= width and layer["height"] <= height
             assert layer["width"] >= source["width"] * presets.MIN_LOCAL_SCALE - 0.01   # never shrunk to a speck
@@ -210,7 +224,12 @@ def test_particle_effect_for_canvas(preset_id, canvas):
 
 def test_covers_canvas():
     assert {preset.id: preset.covers_canvas for preset in presets.load_particle_presets()} == {
-        "bubbles": True, "confetti": True, "golden_rain": True, "sparkle_burst": False}
+        "ambient_dust": True, "bubbles": True, "confetti": True, "fire_embers": True, "golden_rain": True,
+        "neon_pixels": True, "petal_breeze": True, "snow_drift": True, "sparkle_burst": False}
+
+
+def test_entry_edges():
+    assert {preset.id: preset.entry_edge for preset in presets.load_particle_presets()} == ENTRY_EDGES
 
 
 @pytest.mark.parametrize("preset_id", EXPECTED)
@@ -292,6 +311,18 @@ def test_texture_fills_are_the_textures_mean_alpha(preset_id):
     for component in components:
         path = preset.folder / _texture_url(scene, component)
         assert preset.texture_fills[component["id"]] == pytest.approx(_mean_alpha(path), abs=1e-5)
+
+
+def test_ambient_dust_orbs_stay_small_and_faint():
+    """The orbs are an accent behind the motes: larger or brighter ones read as yellow blotches."""
+    preset = presets.load_particle_preset("ambient_dust")
+    by_id = {component["id"]: component for component in _particle_components(_scene(preset))}
+    motes, orbs = by_id["kb-ambient_dust-particle-motes"], by_id["kb-ambient_dust-particle-orbs"]
+    low, high = orbs["options"]["startSize"][1]
+    assert 0.25 <= low < high <= 0.75
+    assert high < 1.5 * motes["options"]["startSize"][1][1]
+    peak = max(key[1][1] for key in orbs["colorOverLifetime"]["opacity"][1])
+    assert 0.28 <= peak <= 0.35
 
 
 @pytest.mark.parametrize("preset_id", EXPECTED)
@@ -404,3 +435,72 @@ def test_real_design_bridge_imports_the_source_as_this_particle_scene(tmp_path, 
                                           for path in preset.texture_files())
     assert "GE_PARTICLE_TEXTURE_FILL_MISSING" not in ge["diagnostics"]
     assert "GE_PARTICLE_SIZE_COMPENSATION" in ge["diagnostics"]
+
+
+# ------------------------------------------------------------------ end to end (real Node)
+
+
+def _printed(capsys):
+    lines = [line for line in capsys.readouterr().out.splitlines() if line.strip()]
+    return json.loads(lines[-1])
+
+
+@needs_bridge
+@pytest.mark.parametrize("preset_id", EXPECTED)
+def test_a_request_naming_the_preset_prepares_checks_and_converts(tmp_path, capsys, preset_id):
+    """``{"preset": "<id>"}`` on a phone canvas: ``prepare`` places the preset on it, an answer
+    that keeps its particle layers passes ``check`` with design-bridge (no error, no warning)
+    unchanged, and ``convert`` writes GE with every particle layer bound to the preset's systems
+    and Lottie with the backdrop alone (Lottie has no particle system)."""
+    width, height = 720, 1280
+    preset = presets.load_particle_preset(preset_id)
+    Image.new("RGB", (width, height), (24, 28, 44)).save(tmp_path / "backdrop.png")
+    request = {"text": f"{preset.title} over a dark backdrop", "layer_urls": ["backdrop.png"],
+               "layer_positions": [[0, 0, width, height]], "canvas_size": [width, height],
+               "particle_effects": [{"preset": preset_id}]}
+    (tmp_path / "request.json").write_text(json.dumps(request), encoding="utf-8")
+    ctx = tmp_path / "ctx"
+    code = cli.main(["prepare", "--request", str(tmp_path / "request.json"), "--out", str(ctx)])
+    prepared = _printed(capsys)
+    assert code == 0 and prepared["pipeline"] == "with_particle_effects", prepared
+    context = json.loads((ctx / "context.json").read_text(encoding="utf-8"))
+    assert context["particle_effects"] == normalize_particle_effects([preset.particle_effect_for_canvas(width, height)])
+    assert context["particle_sources"] == [{"preset": preset_id, "layer_ids": list(preset.layer_ids)}]
+    particle_layers = context["particle_effects"][0]["particle_layers"]
+
+    static = lambda value: {"a": False, "value": value}  # noqa: E731
+    backdrop = {"id": "backdrop", "name": "backdrop", "type": "layer", "parent": None, "width": width,
+                "height": height, "description": {"self": "dark backdrop", "composite": "dark backdrop"},
+                "asset": {"url": context["layers"][0]["slot_url"], "source": "user", "format": "", "prompt": ""},
+                "time_range": [0, 4], "position": static([0, 0, 0]), "rotation": static([0, 0, 0]),
+                "scale": static([1, 1, 1]), "anchor": static([0, 0, 0]), "opacity": static(1)}
+    answer = {"meta": {"name": preset_id, "duration": 4, "fps": 30, "width": width, "height": height, "loop": True},
+              "layers": [backdrop, *copy.deepcopy(particle_layers)]}
+    (tmp_path / "raw.json").write_text(json.dumps(answer), encoding="utf-8")
+    code = cli.main(["check", "--context", str(ctx), "--input", str(tmp_path / "raw.json"),
+                     "--output", str(tmp_path / "final.json")])
+    checked = _printed(capsys)
+    assert code == 0 and checked["ok"] is True, checked
+    assert checked["warnings"] == [] and checked["bridge"] == {"checked": True, "warnings": []}
+    final = json.loads((tmp_path / "final.json").read_text(encoding="utf-8"))
+    assert [layer for layer in final["layers"] if layer["type"] == "particle"] == particle_layers
+
+    code = cli.main(["convert", "--input", str(tmp_path / "final.json"), "--out", str(tmp_path / "out"),
+                     "--context", str(ctx)])
+    converted = _printed(capsys)
+    assert code == 0 and converted["ok"] is True, converted
+    assert converted["skipped"] == {} and converted["warnings"] == []
+    particles = converted["particles"]
+    assert {row["layer"]: row["ge_item"] for row in particles["bound"]} == preset.bindings
+    # found through the context, which names the preset (prepare wrote it from {"preset": ...})
+    assert {row["origin"] for row in particles["bound"]} == {"context"} and particles["unbound"] == []
+    assert particles["normalized"] == []
+    assert not [note for note in particles["notes"] if "MOTION_APPROXIMATED" in note or "FILL_MISSING" in note]
+    ge = json.loads(Path(converted["ge"]).read_text(encoding="utf-8"))
+    assert sum(item["type"] == "2" for item in ge["items"]) == len(preset.bindings)
+    [source] = particles["sources"]
+    assert sorted(Path(path).name.split("-", 1)[1] for path in source["textures"]) == \
+        sorted(path.name for path in preset.texture_files())
+    assert all(Path(path).is_file() for path in source["textures"])
+    lottie = json.loads(Path(converted["lottie"]).read_text(encoding="utf-8"))
+    assert [layer["nm"] for layer in lottie["layers"]] == ["backdrop"]

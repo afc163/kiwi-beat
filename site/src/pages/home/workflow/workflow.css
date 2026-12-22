@@ -5,6 +5,9 @@
   --flow-border: #d8dfd1;
   --flow-user: #a94b09;
   --flow-agent: #345fc3;
+  --flow-sky-deep: #b5dbf2;
+  --flow-sky-shade: #94c6e6;
+  --flow-cloud: #fff;
   padding-block: var(--section-spacing);
   border-bottom: 1px solid var(--site-border);
 }
@@ -17,6 +20,9 @@
   --flow-agent: #9bc1ff;
   --flow-model-outline: #c0c7cf;
   --flow-model-spark: #69adff;
+  --flow-sky-deep: #21404d;
+  --flow-sky-shade: #1a333d;
+  --flow-cloud: #7f9ea9;
 }
 .workflow-symbols {
   position: absolute;
@@ -72,21 +78,37 @@
   display: grid;
   place-items: center;
   container-type: size;
+  overflow: hidden;
   background:
+    radial-gradient(closest-side, color-mix(in srgb, var(--kiwi) 18%, transparent), transparent) center / 92% 92% no-repeat,
     radial-gradient(circle, color-mix(in srgb, var(--site-link) 24%, transparent) .9px, transparent 1px) center / 16px 16px,
     var(--flow-stage);
 }
-.workflow-jump {
-  width: min(100%, 398px);
-  margin-top: 30px;
+.workflow-scene {
+  position: relative;
+  width: min(88cqi, (100cqb - 20px) * 4 / 3, 420px);
+}
+.workflow-stage[data-step='prompt'] .workflow-scene {
+  width: min(96cqi, (100cqb - 12px) * 75 / 49, 440px);
+}
+.workflow-illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.workflow-stage[data-step='prompt'] .workflow-illustration {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 13%, #000 87%, transparent);
 }
 .workflow-speech {
   position: absolute;
   left: 50%;
   translate: -50% 0;
-  bottom: calc(50% + min(21cqi, 84px));
+  /* Rest on the headroom kept free above the bird (y = 50 of the 196-unit art). */
+  bottom: 74.5%;
   width: max-content;
-  max-width: 92%;
+  max-width: 90cqi;
   text-align: center;
   text-wrap: balance;
   font-size: clamp(14px, 5.7cqi, 19px);
@@ -111,9 +133,11 @@
   border-width: 0 2px 2px 0;
   transform: skew(-18deg) rotate(45deg);
 }
-.workflow-illustration {
-  width: min(75%, 265px);
-  overflow: visible;
+/* Shapes that scale or turn in place. */
+.workflow-stage :is(.wf-twinkle, .wf-key, .wf-key-in, .wf-hop-shadow, .wf-ring, .wf-badge, .wf-badge-ring,
+  .wf-preview-shadow, .wf-stack-shadow, .wf-export, .wf-target) {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 /* Step description and actions */
@@ -263,34 +287,318 @@
   width: 13px;
   height: 13px;
 }
+/* Stage motion: every loop is seamless and eased; with reduced motion the stage is the still above. */
 @media (prefers-reduced-motion: no-preference) {
-  .workflow-stage :is(.airborne, .flow-jump, .flow-cutout) {
-    animation: workflow-lift .78s ease-in-out;
-  }
-  .workflow-stage .flow-knob {
-    animation: workflow-adjust .85s ease-in-out;
-  }
-  .workflow-stage .flow-star {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: workflow-sparkle .8s ease-out;
-  }
   .workflow-frames button:hover .workflow-art {
     transform: translateY(-2px);
   }
   .workflow-art {
     transition: transform .2s;
   }
+  .workflow-stage .wf-twinkle {
+    animation: wf-twinkle 2.6s ease-in-out infinite;
+  }
+  .workflow-stage .wf-tw-2 {
+    animation-duration: 3.2s;
+    animation-delay: -1.1s;
+  }
+  .workflow-stage .wf-tw-3 {
+    animation-duration: 2.2s;
+    animation-delay: -.6s;
+  }
+  .workflow-stage .wf-tw-4 {
+    animation-duration: 2.9s;
+    animation-delay: -1.9s;
+  }
+
+  /* 01 · the prompt glows while the bird hops along a scrolling motion path (two hops per 2.8 s). */
+  .workflow-speech {
+    animation: wf-bubble 3.2s ease-in-out infinite;
+  }
+  .workflow-stage .wf-trail {
+    animation: wf-trail 2.8s linear infinite;
+  }
+  .workflow-stage .wf-hop {
+    animation: wf-hop 2.8s infinite;
+  }
+  .workflow-stage .wf-squash {
+    transform-box: fill-box;
+    transform-origin: 45% 100%;
+    animation: wf-squash 2.8s ease-in-out infinite;
+  }
+  .workflow-stage .wf-hop-shadow {
+    animation: wf-hop-shadow 2.8s infinite;
+  }
+  .workflow-stage .wf-key {
+    animation: wf-key 2.8s ease-out infinite;
+  }
+  .workflow-stage .wf-ring {
+    animation: wf-ring 2.8s ease-out infinite;
+  }
+  /* Odd keyframes are landed on half a cycle later. */
+  .workflow-stage :is(.wf-key-b, .wf-ring-b) {
+    animation-delay: -1.4s;
+  }
+
+  /* 02 · background, mid and foreground layers drift apart and back, out of phase (3.6 s). */
+  .workflow-stage .wf-plate {
+    animation: wf-float-top 3.6s cubic-bezier(.45, 0, .55, 1) infinite;
+  }
+  .workflow-stage .wf-plate-mid {
+    animation-name: wf-float-mid;
+    animation-delay: -.45s;
+  }
+  .workflow-stage .wf-plate-bottom {
+    animation-name: wf-float-bottom;
+    animation-delay: -.9s;
+  }
+  .workflow-stage .wf-stack-shadow {
+    animation: wf-stack-shadow 3.6s cubic-bezier(.45, 0, .55, 1) -.9s infinite;
+  }
+  .workflow-stage .wf-ants {
+    animation: wf-ants 1.1s linear infinite;
+  }
+
+  /* 03 · keyframe lines are written one after another; a dot rides the easing curve (3.6 s). */
+  .workflow-stage .wf-write {
+    animation: wf-write 3.6s ease-out infinite backwards;
+  }
+  .workflow-stage .wf-key-in {
+    animation: wf-key-in 3.6s ease-out infinite backwards;
+  }
+  .workflow-stage .wf-write-2 {
+    animation-delay: .35s;
+  }
+  .workflow-stage .wf-write-3 {
+    animation-delay: .7s;
+  }
+  .workflow-stage .wf-write-4 {
+    animation-delay: 1.05s;
+  }
+  .workflow-stage .wf-caret {
+    animation: wf-blink 1.2s steps(1) infinite;
+  }
+  .workflow-stage .wf-ride-x {
+    animation: wf-ride-x 3.6s linear infinite;
+  }
+  .workflow-stage .wf-ride-y {
+    animation: wf-ride-y 3.6s linear infinite;
+  }
+  .workflow-stage .wf-handle {
+    animation: wf-handle 3.6s ease-in-out infinite;
+  }
+  .workflow-stage .wf-handle-1 {
+    transform-origin: 176px 210px;
+  }
+  .workflow-stage .wf-handle-2 {
+    transform-origin: 286px 146px;
+    animation-delay: -1.8s;
+  }
+  .workflow-stage .wf-knob-1 {
+    animation: wf-knob-1 3.6s ease-in-out infinite;
+  }
+  .workflow-stage .wf-knob-2 {
+    animation: wf-knob-2 3.6s ease-in-out -1.8s infinite;
+  }
+
+  /* 04 · the playhead sweeps the timeline; the badge lights up each time it reaches the end (3.6 s). */
+  .workflow-stage .wf-playhead {
+    animation: wf-sweep 3.6s ease-in-out infinite;
+  }
+  .workflow-stage .wf-badge {
+    animation: wf-badge 3.6s ease-out infinite;
+  }
+  .workflow-stage .wf-badge-ring {
+    animation: wf-badge-ring 3.6s ease-out infinite;
+  }
+  .workflow-stage .wf-badge-rays {
+    transform-box: fill-box;
+    transform-origin: 0 100%;
+    animation: wf-badge-rays 3.6s ease-out infinite;
+  }
+
+  /* 05 · the preview plays, rewinds, and each export lands in its target (4 s). */
+  .workflow-stage .wf-preview-hop {
+    animation: wf-preview-hop 2s infinite;
+  }
+  .workflow-stage .wf-preview-squash {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: wf-preview-squash 2s ease-in-out infinite;
+  }
+  .workflow-stage .wf-preview-shadow {
+    animation: wf-preview-shadow 2s infinite;
+  }
+  .workflow-stage .wf-progress {
+    animation: wf-progress 4s linear infinite;
+  }
+  .workflow-stage .wf-progress-knob {
+    animation: wf-progress-knob 4s linear infinite;
+  }
+  .workflow-stage .wf-export {
+    animation: wf-export 4s ease-out infinite;
+  }
+  .workflow-stage .wf-packet {
+    animation: wf-packet 4s cubic-bezier(.45, 0, .55, 1) infinite backwards;
+  }
+  .workflow-stage .wf-packet-tail {
+    animation: wf-packet-tail 4s cubic-bezier(.45, 0, .55, 1) infinite backwards;
+  }
+  .workflow-stage .wf-target {
+    animation: wf-receive 4s ease-out infinite backwards;
+  }
+  .workflow-stage .wf-late {
+    animation-delay: .22s;
+  }
 }
-@keyframes workflow-lift {
-  30% { transform: translateY(5px); }
-  62% { transform: translateY(-10px); }
+@keyframes wf-twinkle {
+  0%, 100% { transform: scale(.7) rotate(0deg); opacity: .55; }
+  50% { transform: scale(1.12) rotate(22deg); opacity: 1; }
 }
-@keyframes workflow-adjust {
-  50% { transform: translateX(24px); }
+/* The outer glow is a second box-shadow so it always paints outside the bubble's border. */
+@keyframes wf-bubble {
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow: 2px 3px 0 #172210, 0 0 4px 0 color-mix(in srgb, var(--kiwi) 20%, transparent);
+  }
+  50% {
+    transform: translateY(-3px);
+    box-shadow: 2px 3px 0 #172210, 0 0 22px 7px color-mix(in srgb, var(--kiwi) 65%, transparent);
+  }
 }
-@keyframes workflow-sparkle {
-  50% { transform: scale(1.25) rotate(15deg); }
+@keyframes wf-trail {
+  to { transform: translateX(-240px); }
+}
+/* Quadratic ease-in/out, so the feet stay on the parabolic arcs of the scrolling path. */
+@keyframes wf-hop {
+  0%, 50%, 100% { transform: translateY(0); animation-timing-function: cubic-bezier(.33, 0, .67, .33); }
+  25%, 75% { transform: translateY(33px); animation-timing-function: cubic-bezier(.33, .67, .67, 1); }
+}
+@keyframes wf-squash {
+  0%, 50%, 100% { transform: rotate(0deg) scale(1); }
+  18%, 68% { transform: rotate(5deg) scale(.96, 1.05); }
+  25%, 75% { transform: rotate(0deg) scale(1.12, .86); }
+  32%, 82% { transform: rotate(-5deg) scale(.95, 1.06); }
+}
+@keyframes wf-hop-shadow {
+  0%, 50%, 100% { transform: scale(1); opacity: .13; animation-timing-function: cubic-bezier(.33, 0, .67, .33); }
+  25%, 75% { transform: scale(1.45, 1.3); opacity: .24; animation-timing-function: cubic-bezier(.33, .67, .67, 1); }
+}
+@keyframes wf-ring {
+  0%, 24.9% { transform: scale(.6); opacity: 0; }
+  25% { transform: scale(.6); opacity: .9; }
+  42%, 100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes wf-key {
+  0%, 22%, 48%, 100% { transform: scale(1); }
+  30% { transform: scale(1.4); }
+}
+@keyframes wf-float-top {
+  50% { transform: translateY(20px); }
+}
+@keyframes wf-float-mid {
+  50% { transform: translateY(9px); }
+}
+@keyframes wf-float-bottom {
+  50% { transform: translateY(-3px); }
+}
+@keyframes wf-stack-shadow {
+  50% { transform: scale(.94); opacity: .18; }
+}
+@keyframes wf-ants {
+  to { stroke-dashoffset: -22; }
+}
+@keyframes wf-write {
+  0% { stroke-dashoffset: 101; opacity: 1; }
+  14%, 70% { stroke-dashoffset: 0; opacity: 1; }
+  84%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes wf-key-in {
+  0%, 11% { transform: scale(0); opacity: 0; }
+  18% { transform: scale(1.4); opacity: 1; }
+  25%, 70% { transform: scale(1); opacity: 1; }
+  84%, 100% { transform: scale(1); opacity: 0; }
+}
+@keyframes wf-blink {
+  50% { opacity: 0; }
+}
+/* x is time (linear) and y uses the same cubic-bezier as the drawn curve, so the dot stays on it. */
+@keyframes wf-ride-x {
+  0%, 8%, 92%, 100% { transform: translateX(-55px); }
+  46%, 54% { transform: translateX(55px); }
+}
+@keyframes wf-ride-y {
+  0%, 8%, 92%, 100% { transform: translateY(32px); animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+  46%, 54% { transform: translateY(-32px); animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+}
+@keyframes wf-handle {
+  50% { transform: scaleX(.9); }
+}
+@keyframes wf-knob-1 {
+  50% { transform: translateX(-7.15px); }
+}
+@keyframes wf-knob-2 {
+  50% { transform: translateX(7.15px); }
+}
+@keyframes wf-sweep {
+  0%, 100% { transform: translateX(-80px); }
+  50% { transform: translateX(80px); }
+}
+@keyframes wf-badge {
+  0%, 46%, 66%, 100% { transform: scale(1); }
+  53% { transform: scale(1.12); }
+}
+@keyframes wf-badge-ring {
+  0%, 48% { transform: scale(1); opacity: 0; }
+  51% { transform: scale(1); opacity: .9; }
+  80%, 100% { transform: scale(1.65); opacity: 0; }
+}
+@keyframes wf-badge-rays {
+  0%, 47% { transform: scale(.6); opacity: 0; }
+  56% { transform: scale(1.1); opacity: 1; }
+  78%, 100% { transform: scale(1); opacity: 0; }
+}
+@keyframes wf-preview-hop {
+  0%, 100% { transform: translateY(14px); animation-timing-function: cubic-bezier(.33, .67, .67, 1); }
+  50% { transform: translateY(0); animation-timing-function: cubic-bezier(.33, 0, .67, .33); }
+}
+@keyframes wf-preview-squash {
+  0%, 100% { transform: scale(1.1, .88); }
+  8% { transform: scale(.95, 1.06); }
+  20%, 80% { transform: none; }
+  92% { transform: scale(.96, 1.04); }
+}
+@keyframes wf-preview-shadow {
+  0%, 100% { transform: scale(1.3); opacity: .3; animation-timing-function: cubic-bezier(.33, .67, .67, 1); }
+  50% { transform: scale(.8); opacity: .16; animation-timing-function: cubic-bezier(.33, 0, .67, .33); }
+}
+@keyframes wf-progress {
+  0%, 100% { stroke-dashoffset: 100; }
+  70%, 78% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+  92% { stroke-dashoffset: 100; }
+}
+@keyframes wf-progress-knob {
+  0%, 100% { transform: translateX(-100.8px); }
+  70%, 78% { transform: translateX(67.2px); animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+  92% { transform: translateX(-100.8px); }
+}
+@keyframes wf-export {
+  0%, 66%, 84%, 100% { transform: none; }
+  72% { transform: scale(1.3); }
+}
+/* The tail dash trails the head dot by a constant 10% of the path. */
+@keyframes wf-packet {
+  0%, 70% { stroke-dashoffset: 10; }
+  88%, 100% { stroke-dashoffset: -112; }
+}
+@keyframes wf-packet-tail {
+  0%, 70% { stroke-dashoffset: 22; }
+  88%, 100% { stroke-dashoffset: -100; }
+}
+@keyframes wf-receive {
+  0%, 86%, 100% { transform: none; }
+  91% { transform: translateY(-4px) scale(1.05); }
+  98% { transform: none; }
 }
 
 @media (min-width: 1020px) {
@@ -342,17 +650,9 @@
   .workflow-stage {
     height: 214px;
   }
-  .workflow-jump {
-    width: 224px;
-    margin-top: 25px;
-  }
   .workflow-speech {
-    bottom: calc(50% + 46px);
     font-size: 14px;
     padding: 6px 12px;
-  }
-  .workflow-illustration {
-    width: 190px;
   }
   .workflow-chapter {
     padding-block: 16px;

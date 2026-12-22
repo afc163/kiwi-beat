@@ -68,10 +68,13 @@ it.each(['zh-CN', 'en', 'ar'] as const)('links to guides and respects reduced mo
   expect(html).toContain('<animateTransform');
   expect(html).toContain(`aria-label="${messages(locale).playAnimation}"`);
   expect(html).not.toContain('<video');
-  const mediaBase = 'https://mdn.alipayobjects.com/rms/uri/file/as/d6adce48/examples/';
-  const posters = Array.from(html.matchAll(/<img src="([^"]+\.jpg)"/gu), match => match[1]);
+  // The gallery opens on the featured four as still covers; animations mount after hydration, never under reduced motion.
+  const showcase = html.slice(html.indexOf('class="showcase"'), html.indexOf('id="motion-dsl"'));
+  const posters = Array.from(showcase.matchAll(/<img src="([^"]+)"/gu), match => match[1]);
 
-  expect(posters).toEqual(['celebration-gift', 'fresh-beverage', 'flash-sale-banner', 'lucky-treasure']
-    .map(id => `${mediaBase}${id}.jpg`));
-  expect(html).toContain(`src="${mediaBase}gift.webp"`);
+  expect(posters).toEqual(['heartbeat-sale-banner', 'arcane-grimoire-summon', 'weekly-spend-donut', 'checkin-reward-popup']
+    .map(id => `${siteConfig.baseURL}showcase/${id}.jpg`));
+  expect(showcase).toContain('data-filter="featured"');
+  expect(showcase).not.toMatch(/\.(?:webp|mp4)"/u);
+  expect(html).toContain('src="https://mdn.alipayobjects.com/rms/uri/file/as/d6adce48/examples/gift.webp"');
 });

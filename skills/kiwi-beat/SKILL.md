@@ -39,7 +39,7 @@ Decide which case you are in and write `request.json` (field reference: `referen
 | Only a description | `text` (and `canvas_size`). You will draw simple shapes as inline SVG and write text layers. |
 | An existing KiwiBeat DSL and a change that touches **a few named layers**, swaps an image, or changes the total duration / frame rate | A **targeted edit** — prefer it whenever the change is local: `base_dsl`, `target_layers` (ids or names of the layers that may change), optionally `replacement_assets` (`{layer id: new image}`), `meta_overrides` (`{"duration": 5}`) and `edit_instruction`. Everything outside the targets is locked and cannot drift. |
 | An existing KiwiBeat DSL and a change to the whole piece (restyle the pacing of everything, reorder the entrances) | A **whole-DSL edit**: `edit_instruction` and `base_dsl` only (no `canvas_size`, no `text`). |
-| A request for confetti, sparkles, bubbles, falling coins and the like | Add `particle_effects` with built-in presets to a `layer_urls` request (`particle_effects` requires at least one image in `layer_urls` and `canvas_size`; if the user gave only text, generate or draw at least a background/hero PNG for `layer_urls` first): see `references/particles.md`. |
+| A request for confetti, sparkles, bubbles, falling coins, embers, drifting dust, snow, petals, neon pixels and the like | Add `particle_effects` with built-in presets to a `layer_urls` request (`particle_effects` requires at least one image in `layer_urls` and `canvas_size`; if the user gave only text, generate or draw at least a background/hero PNG for `layer_urls` first): see `references/particles.md`. |
 
 Use paths relative to `request.json`. Copy the user's wording into `text` unchanged; your own plan
 does not go into the request.

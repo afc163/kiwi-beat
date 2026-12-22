@@ -1,0 +1,264 @@
+{
+  "version": "3.9",
+  "playerVersion": {"web": "2.0.0", "native": "0.0.1"},
+  "type": "ge",
+  "compositionId": "kb-ambient_dust-composition",
+  "images": [
+    {"url": "textures/mote.png", "renderLevel": "B+", "id": "kb-ambient_dust-image-mote"},
+    {"url": "textures/orb.png", "renderLevel": "B+", "id": "kb-ambient_dust-image-orb"}
+  ],
+  "textures": [
+    {
+      "source": {"id": "kb-ambient_dust-image-mote"},
+      "flipY": true,
+      "id": "kb-ambient_dust-texture-mote",
+      "dataType": "Texture"
+    },
+    {
+      "source": {"id": "kb-ambient_dust-image-orb"},
+      "flipY": true,
+      "id": "kb-ambient_dust-texture-orb",
+      "dataType": "Texture"
+    }
+  ],
+  "shapes": [],
+  "plugins": [],
+  "requires": [],
+  "bins": [],
+  "compositions": [
+    {
+      "id": "kb-ambient_dust-composition",
+      "name": "ambient dust",
+      "duration": 5,
+      "startTime": 0,
+      "endBehavior": 5,
+      "previewSize": [750, 1000],
+      "camera": {
+        "fov": 60,
+        "far": 40,
+        "near": 0.1,
+        "clipMode": 1,
+        "position": [0, 0, 8],
+        "rotation": [0, 0, 0]
+      },
+      "items": [
+        {"id": "kb-ambient_dust-item-motes"},
+        {"id": "kb-ambient_dust-item-orbs"}
+      ],
+      "components": [
+        {"id": "kb-ambient_dust-compositioncomponent"}
+      ],
+      "children": [
+        {"id": "kb-ambient_dust-item-motes"},
+        {"id": "kb-ambient_dust-item-orbs"}
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "kb-ambient_dust-item-motes",
+      "name": "motes",
+      "duration": 5,
+      "type": "2",
+      "visible": true,
+      "endBehavior": 0,
+      "delay": 0,
+      "renderLevel": "B+",
+      "transform": {
+        "position": {"x": 0, "y": 0, "z": 0},
+        "eulerHint": {"x": 0, "y": 0, "z": 0},
+        "scale": {"x": 1, "y": 1, "z": 1}
+      },
+      "components": [
+        {"id": "kb-ambient_dust-particle-motes"}
+      ],
+      "dataType": "VFXItemData",
+      "children": []
+    },
+    {
+      "id": "kb-ambient_dust-item-orbs",
+      "name": "orbs",
+      "duration": 5,
+      "type": "2",
+      "visible": true,
+      "endBehavior": 0,
+      "delay": 0,
+      "renderLevel": "B+",
+      "transform": {
+        "position": {"x": 0, "y": 0, "z": 0},
+        "eulerHint": {"x": 0, "y": 0, "z": 0},
+        "scale": {"x": 1, "y": 1, "z": 1}
+      },
+      "components": [
+        {"id": "kb-ambient_dust-particle-orbs"}
+      ],
+      "dataType": "VFXItemData",
+      "children": []
+    }
+  ],
+  "components": [
+    {
+      "options": {
+        "startColor": [13, [[1, 0.94, 0.8, 1], [1, 0.86, 0.62, 1], [1, 0.98, 0.92, 1]]],
+        "maxCount": 130,
+        "startLifetime": [4, [3, 5]],
+        "startDelay": [0, 0],
+        "startSize": [4, [0.24, 0.56]],
+        "sizeAspect": [0, 1],
+        "start3DSize": false,
+        "looping": true
+      },
+      "renderer": {
+        "renderMode": 0,
+        "texture": {"id": "kb-ambient_dust-texture-mote"},
+        "blending": 0,
+        "side": 1032,
+        "occlusion": false,
+        "transparentOcclusion": false,
+        "anchor": [0, 0]
+      },
+      "shape": {
+        "arcMode": 0,
+        "alignSpeedDirection": false,
+        "upDirection": [0, 0, 1],
+        "type": 6,
+        "width": 9.8534,
+        "height": 12.9326
+      },
+      "emission": {"rateOverTime": [0, 26], "bursts": [], "burstOffsets": []},
+      "positionOverLifetime": {
+        "asMovement": false,
+        "gravity": [0, 0, 0],
+        "gravityOverLifetime": [0, 1],
+        "linearX": [4, [-0.14, 0.14]],
+        "linearY": [4, [-0.06, 0.22]]
+      },
+      "sizeOverLifetime": {
+        "size": [21, [[4, [0, 0.5]], [4, [0.25, 1]], [4, [0.55, 0.8]], [4, [0.8, 1]], [4, [1, 0.6]]]]
+      },
+      "colorOverLifetime": {"opacity": [21, [[4, [0, 0]], [4, [0.1, 1]], [4, [0.4, 0.45]], [4, [0.65, 1]], [4, [1, 0]]]]},
+      "id": "kb-ambient_dust-particle-motes",
+      "item": {"id": "kb-ambient_dust-item-motes"},
+      "dataType": "ParticleSystem"
+    },
+    {
+      "options": {
+        "startColor": [13, [[1, 0.88, 0.62, 1], [1, 0.94, 0.78, 1]]],
+        "maxCount": 30,
+        "startLifetime": [4, [4, 6]],
+        "startDelay": [0, 0],
+        "startSize": [4, [0.32, 0.72]],
+        "sizeAspect": [0, 1],
+        "start3DSize": false,
+        "looping": true
+      },
+      "renderer": {
+        "renderMode": 0,
+        "texture": {"id": "kb-ambient_dust-texture-orb"},
+        "blending": 0,
+        "side": 1032,
+        "occlusion": false,
+        "transparentOcclusion": false,
+        "anchor": [0, 0]
+      },
+      "shape": {
+        "arcMode": 0,
+        "alignSpeedDirection": false,
+        "upDirection": [0, 0, 1],
+        "type": 6,
+        "width": 9.8534,
+        "height": 12.9326
+      },
+      "emission": {"rateOverTime": [0, 5], "bursts": [], "burstOffsets": []},
+      "positionOverLifetime": {
+        "asMovement": false,
+        "gravity": [0, 0, 0],
+        "gravityOverLifetime": [0, 1],
+        "linearX": [4, [-0.1, 0.1]],
+        "linearY": [4, [-0.04, 0.12]]
+      },
+      "colorOverLifetime": {
+        "opacity": [21, [[4, [0, 0]], [4, [0.2, 0.32]], [4, [0.55, 0.22]], [4, [0.8, 0.32]], [4, [1, 0]]]]
+      },
+      "id": "kb-ambient_dust-particle-orbs",
+      "item": {"id": "kb-ambient_dust-item-orbs"},
+      "dataType": "ParticleSystem"
+    },
+    {
+      "id": "kb-ambient_dust-compositioncomponent",
+      "dataType": "CompositionComponent",
+      "timelineAsset": {"id": "kb-ambient_dust-timeline-asset-1"},
+      "sceneBindings": [
+        {
+          "key": {"id": "kb-ambient_dust-object-binding-track-1"},
+          "value": {"id": "kb-ambient_dust-item-motes"}
+        },
+        {
+          "key": {"id": "kb-ambient_dust-object-binding-track-2"},
+          "value": {"id": "kb-ambient_dust-item-orbs"}
+        }
+      ],
+      "item": {"id": "kb-ambient_dust-composition"}
+    }
+  ],
+  "materials": [],
+  "shaders": [],
+  "geometries": [],
+  "animations": [],
+  "miscs": [
+    {
+      "tracks": [
+        {"id": "kb-ambient_dust-object-binding-track-1"},
+        {"id": "kb-ambient_dust-object-binding-track-2"}
+      ],
+      "id": "kb-ambient_dust-timeline-asset-1",
+      "dataType": "TimelineAsset"
+    },
+    {
+      "id": "kb-ambient_dust-activation-track-1",
+      "dataType": "ActivationTrack",
+      "children": [],
+      "clips": [
+        {"id": "kb-ambient_dust-activation-playable-asset-1"}
+      ]
+    },
+    {
+      "id": "kb-ambient_dust-object-binding-track-1",
+      "dataType": "ObjectBindingTrack",
+      "children": [
+        {"id": "kb-ambient_dust-activation-track-1"}
+      ],
+      "clips": []
+    },
+    {
+      "id": "kb-ambient_dust-activation-track-2",
+      "dataType": "ActivationTrack",
+      "children": [],
+      "clips": [
+        {"id": "kb-ambient_dust-activation-playable-asset-2"}
+      ]
+    },
+    {
+      "id": "kb-ambient_dust-object-binding-track-2",
+      "dataType": "ObjectBindingTrack",
+      "children": [
+        {"id": "kb-ambient_dust-activation-track-2"}
+      ],
+      "clips": []
+    },
+    {
+      "id": "kb-ambient_dust-activation-playable-asset-1",
+      "dataType": "ActivationPlayableAsset",
+      "start": 0,
+      "duration": 5,
+      "endBehavior": 0
+    },
+    {
+      "id": "kb-ambient_dust-activation-playable-asset-2",
+      "dataType": "ActivationPlayableAsset",
+      "start": 0,
+      "duration": 5,
+      "endBehavior": 0
+    }
+  ]
+}

@@ -1,11 +1,40 @@
 @import './manual-overview.css';
 
+/* Alibaba PuHuiTi as installed on the visitor's device; nothing is downloaded. The 1.0 files all carry
+   weight class 400 under one family name, so naming that family directly can set body text in Heavy.
+   These aliases bind each installed face to its real weight. */
+@font-face {
+  font-family: 'PuHuiTi Local';
+  font-weight: 300;
+  src: local('Alibaba-PuHuiTi-L'), local('Alibaba PuHuiTi L');
+}
+@font-face {
+  font-family: 'PuHuiTi Local';
+  font-weight: 400;
+  src: local('Alibaba-PuHuiTi-R'), local('Alibaba PuHuiTi R');
+}
+@font-face {
+  font-family: 'PuHuiTi Local';
+  font-weight: 500;
+  src: local('Alibaba-PuHuiTi-M'), local('Alibaba PuHuiTi M');
+}
+@font-face {
+  font-family: 'PuHuiTi Local';
+  font-weight: 700;
+  src: local('Alibaba-PuHuiTi-B'), local('Alibaba PuHuiTi B');
+}
+@font-face {
+  font-family: 'PuHuiTi Local';
+  font-weight: 900;
+  src: local('Alibaba-PuHuiTi-H'), local('Alibaba PuHuiTi H');
+}
+
 body {
   margin: 0;
 }
 .docs-root[data-layout='site'] {
   --site-content-width: 1440px;
-  --site-doc-font-family: 'DM Sans', 'Noto Sans SC', system-ui, sans-serif;
+  --site-doc-font-family: 'DM Sans', 'Alibaba PuHuiTi 3.0', 'PuHuiTi Local', 'Source Han Sans SC', 'Noto Sans SC', system-ui, sans-serif;
   --site-code-font-family: 'IBM Plex Mono', ui-monospace, monospace;
   --site-brand-mark-height: 32px;
   --site-background: #fcfcf9;

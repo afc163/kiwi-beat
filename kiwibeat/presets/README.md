@@ -1,6 +1,6 @@
 # Particle presets
 
-KiwiBeat ships four particle effects that work out of the box. Each one is a
+KiwiBeat ships nine particle effects that work out of the box. Each one is a
 [Galacean Effects](https://github.com/galacean/effects-runtime) (GE) particle scene
 plus the small JSON item a request needs to use it.
 
@@ -10,6 +10,11 @@ plus the small JSON item a request needs to use it.
 | `confetti` | paper streamers and paper bits in six colours fall from above the top edge, tumbling | full canvas | continuous |
 | `sparkle_burst` | golden star dust and a few four-pointed glints burst from one point | 400 x 400 around a point | a burst every 1.6 s |
 | `golden_rain` | spinning gold coins and red gift-envelope tokens fall and speed up under gravity | full canvas | continuous |
+| `fire_embers` | hot golden sparks and glowing orange-red embers fly up from the bottom edge, weaving sideways and flickering | full canvas | continuous |
+| `ambient_dust` | warm-gold light motes and soft out-of-focus orbs drift slowly, each fading in, glowing and fading out (no burst) | full canvas | continuous |
+| `snow_drift` | large soft out-of-focus near flakes and small sharp far ice crystals fall with a gentle left-right sway | full canvas | continuous |
+| `petal_breeze` | soft pink petals blow diagonally from the upper left to the lower right, fluttering and tumbling | full canvas | continuous |
+| `neon_pixels` | cyan, magenta and electric-green pixel squares and tiny 0/1 digits hop upward and flicker | full canvas | continuous |
 
 The scenes, the textures and the scripts that draw the textures were made for this
 project and are released with it under the MIT license.
@@ -50,7 +55,7 @@ particles/<id>/
 |---|---|
 | `id` | the folder name (lowercase letters, digits, `_`) |
 | `title`, `description`, `use_cases` | what it is and where it fits |
-| `default_size` | the canvas the scene was authored on (`[750, 1000]` for all four) |
+| `default_size` | the canvas the scene was authored on (`[750, 1000]` for all nine) |
 | `authoring_bounds` | `[x, y, width, height]`: the area the particles mainly cover on that canvas, in pixels |
 | `scaling_note` | what happens when the preset is placed at another size (measured, see below) |
 | `ge_source`, `ge_version` | the GE scene file and its `version` |
@@ -102,7 +107,7 @@ How the pieces fit:
 
 ## Scaling notes
 
-The four presets were rendered with the GE player 2.11.0 after design-bridge 1.0 merged
+The presets were rendered with the GE player 2.11.0 after design-bridge 1.0 merged
 them into a DSL, on their authored canvas and at other sizes. What that showed:
 
 - **Canvas and box scaled together** (a 375 x 500 or 1125 x 1500 canvas with the box
@@ -115,9 +120,21 @@ them into a DSL, on their authored canvas and at other sizes. What that showed:
 - **A box larger than its canvas** (1.5x on 750 x 1000, or a full-canvas preset scaled
   1.624x to cover a 750 x 1624 canvas): sprites grow with the box, the emitting edge
   moves off-canvas, and the canvas fills later and more sparsely.
+- **Another aspect ratio** (a full-canvas preset scaled 1.792x to cover a 1344 x 756
+  canvas): only 42% of the box is on the canvas. With an entry edge, the kept edge decides
+  which part: the lower part for `fire_embers` and `neon_pixels`, where they are densest
+  (a wide banner fills well), the upper part for `snow_drift` (its far crystals get sparser).
+  `ambient_dust` and `petal_breeze` stay centred and get sparser. Sprites are 1.8x larger.
 - **Safe range**: full-canvas presets covering the canvas at about 0.5x to 1.6x of
-  750 x 1000; `sparkle_burst` with boxes from about 200 to 600 px on a canvas about
-  750 px wide.
+  750 x 1000 (up to 1.8x for `fire_embers`, `ambient_dust`, `snow_drift`, `petal_breeze`
+  and `neon_pixels`, checked at 0.5x, 1.28x and 1.792x); `sparkle_burst` with boxes from
+  about 200 to 600 px on a canvas about 750 px wide.
+- **Backgrounds**: `fire_embers` and `ambient_dust` read best on dark backgrounds (on very
+  light ones they become soft orange or golden dots); `snow_drift` relies on its cool blue
+  edges on light backgrounds; `petal_breeze` and `neon_pixels` read on both.
 
 A continuous preset starts empty when its composition starts (and again when a looping
-DSL restarts): it takes a second or two to fill the canvas.
+DSL restarts): it takes a second or two to fill the canvas. Particles that appear over
+the whole area (`ambient_dust`, `petal_breeze`, the far crystals of `snow_drift`, the pixel
+squares of `neon_pixels`) fill it within about 1.5 s; particles that enter from an edge
+take longer to reach the far side.

@@ -155,6 +155,10 @@ def write_request(preset_ids: Sequence[str], out: Path, *, text: Optional[str] =
     duplicated = sorted({item for item in preset_ids if list(preset_ids).count(item) > 1})
     if duplicated:
         raise _invalid(f"each preset may be named once (their particle layer ids would clash): {duplicated}")
+    from ..core.particle_contract import MAX_PARTICLE_EFFECTS
+
+    if len(preset_ids) > MAX_PARTICLE_EFFECTS:
+        raise _invalid(f"a request takes at most {MAX_PARTICLE_EFFECTS} particle effects, got {len(preset_ids)} presets")
     chosen = [_load(preset_id) for preset_id in preset_ids]
     if canvas is None:
         width, height = chosen[0].default_size

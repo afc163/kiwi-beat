@@ -423,14 +423,12 @@ def test_generate_context_names_the_presets_too(tmp_path, capsys, monkeypatch, p
     assert cli._particle_context({}, None, SimpleNamespace(pipeline=PipelineName.WITH_LAYER_URLS)) is None
 
 
-def test_a_real_built_in_preset_through_prepare_and_check(tmp_path, capsys):
-    """The first shipped preset: expanded, named in particle_sources (and read
+@pytest.mark.parametrize("preset_id", presets.particle_preset_ids())
+def test_a_real_built_in_preset_through_prepare_and_check(tmp_path, capsys, preset_id):
+    """Every shipped preset: expanded, named in particle_sources (and read
     back by convert's reader), and an answer that keeps its layers checks
     to generate's result."""
-    ids = presets.particle_preset_ids()
-    if not ids:
-        pytest.skip("no built-in particle presets in this checkout")
-    preset = presets.load_particle_preset(ids[0])
+    preset = presets.load_particle_preset(preset_id)
     request = particle_request(tmp_path, effects=[{"preset": preset.id}])
     ctx, _, context = prepared(tmp_path, capsys, request)
     canvas = (context["canvas"]["width"], context["canvas"]["height"])   # the preset follows the request canvas

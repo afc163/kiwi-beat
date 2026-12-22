@@ -14,7 +14,7 @@ export default function HomePage({ locale }: { locale: SiteLocale }) {
   // The browser may try to follow a fragment before React mounts the sections.
   useEffect(() => {
     const id = window.location.hash.slice(1);
-    if (id === 'workflow' || id === 'motion-dsl') {
+    if (id === 'workflow' || id === 'showcase' || id === 'motion-dsl') {
       document.getElementById(id)?.scrollIntoView();
     }
   }, []);

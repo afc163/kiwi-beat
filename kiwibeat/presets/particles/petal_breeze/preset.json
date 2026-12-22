@@ -1,0 +1,81 @@
+{
+  "id": "petal_breeze",
+  "title": "Petal breeze",
+  "description": "Soft pink petals ride a light breeze diagonally across the picture from the upper left to the lower right, fluttering, turning and tumbling; smaller distant petals drift slower behind them. Continuous, full canvas.",
+  "use_cases": [
+    "brand splash screens and spring campaigns",
+    "beauty, fragrance and gifting themes",
+    "fantasy nature scenes and romantic greetings"
+  ],
+  "default_size": [750, 1000],
+  "authoring_bounds": [0, 0, 750, 1000],
+  "scaling_note": "Authored on 750x1000 as a full-canvas effect (box 750x1000 at the centre). design-bridge places the source by the layer box (one uniform scale, box / authoring_bounds; time is not scaled) and applies its sprite-size compensation (a box that is small for its canvas gets enlarged sprites). Rendered checks: on a 375x500 or 960x1280 canvas with the box scaled by the same 0.5x / 1.28x, the frames match the authored ones at display size (size factor 1). On a 1344x756 canvas the box is scaled 1.792x to cover it and stays centred: the middle 42% of the box is on the canvas; petals still blow in from the left edge and the top, 1.8x larger and sparser. Safest: let the box cover the canvas and keep it between about 0.5x and 1.8x of 750x1000. Reads well on light and dark backgrounds.",
+  "ge_source": "source.ge.json",
+  "ge_version": "3.9",
+  "bindings": {
+    "kb_petal_breeze_petals": "kb-petal_breeze-item-petals",
+    "kb_petal_breeze_far_petals": "kb-petal_breeze-item-far_petals"
+  },
+  "texture_fills": {"kb-petal_breeze-particle-petals": 0.216765, "kb-petal_breeze-particle-far_petals": 0.216765},
+  "particle_effect": {
+    "motion_profile": {
+      "behavior_summary": "Pink petals blow diagonally from the upper left to the lower right on a light breeze, fluttering, turning and tumbling; smaller distant petals drift slower (continuous emission)",
+      "entry_side": "left and top edges (most petals); some fade in over the canvas",
+      "motion_direction": "diagonally down to the right, fluttering",
+      "motion_scope": "the whole canvas",
+      "emission_pattern": "continuous (rateOverTime)"
+    },
+    "particle_layers": [
+      {
+        "id": "kb_petal_breeze_petals",
+        "name": "petals",
+        "type": "particle",
+        "width": 750,
+        "height": 1000,
+        "description": {
+          "self": "soft pink petals",
+          "composite": "petals tumbling diagonally across the canvas on the breeze"
+        },
+        "position": {"a": false, "value": [375, 500, 16]},
+        "particle": {
+          "shape": {
+            "type": 6,
+            "shape": "Rectangle",
+            "arcMode": 0,
+            "alignSpeedDirection": false,
+            "upDirection": [0, 0, 1],
+            "width": 13.3022,
+            "height": 17.4899
+          },
+          "options": {"maxCount": 137, "startLifetime": [4, [4.5, 6.5]]},
+          "emission": {"rateOverTime": [0, 21]}
+        }
+      },
+      {
+        "id": "kb_petal_breeze_far_petals",
+        "name": "far petals",
+        "type": "particle",
+        "width": 750,
+        "height": 1000,
+        "description": {
+          "self": "small distant petals",
+          "composite": "distant petals drifting slower behind the near ones"
+        },
+        "position": {"a": false, "value": [375, 500, 16]},
+        "particle": {
+          "shape": {
+            "type": 6,
+            "shape": "Rectangle",
+            "arcMode": 0,
+            "alignSpeedDirection": false,
+            "upDirection": [0, 0, 1],
+            "width": 12.3168,
+            "height": 16.2582
+          },
+          "options": {"maxCount": 180, "startLifetime": [4, [5.5, 7.5]]},
+          "emission": {"rateOverTime": [0, 24]}
+        }
+      }
+    ]
+  }
+}
