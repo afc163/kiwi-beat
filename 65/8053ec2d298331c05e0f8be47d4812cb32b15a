@@ -1,0 +1,141 @@
+site/content/manual/ar/getting-started.md
+  s_60d0822700c047::t_6589b668d4357c 3-7,9-12,14
+  s_60d0822700c047::t_a7accf6a3851f9 8,13
+site/content/manual/de/generation.md
+  s_60d0822700c047::t_d2bd1ba1bff099 5
+  s_60d0822700c047::t_3860b313fa713d 6
+site/content/manual/en/generation.md
+  s_60d0822700c047::t_da39db67d3f325 7
+  s_60d0822700c047::t_4a202a7db430a6 6
+  s_60d0822700c047::t_5e8d4745047c8f 5
+site/content/manual/zh-TW/generation.md
+  s_60d0822700c047::t_6589b668d4357c 6
+  s_60d0822700c047::t_dbe1a33c46b4d9 5
+site/content/manual/ja/generation.md
+  s_60d0822700c047::t_6589b668d4357c 6
+  s_60d0822700c047::t_a7accf6a3851f9 5
+site/content/manual/ko/generation.md
+  s_60d0822700c047::t_dbe1a33c46b4d9 5
+  s_60d0822700c047::t_6589b668d4357c 6
+site/content/manual/ko/getting-started.md
+  s_60d0822700c047::t_dbe1a33c46b4d9 8,13
+  s_60d0822700c047::t_6589b668d4357c 3-7,9-12,14
+site/content/manual/ja/getting-started.md
+  s_60d0822700c047::t_6589b668d4357c 3-7,9-12,14
+  s_60d0822700c047::t_dbe1a33c46b4d9 8,13
+site/content/manual/ru/generation.md
+  s_60d0822700c047::t_c177ef1dc900fc 5
+  s_60d0822700c047::t_3860b313fa713d 6
+site/content/manual/fr/generation.md
+  s_60d0822700c047::t_3860b313fa713d 6
+  s_60d0822700c047::t_c177ef1dc900fc 5
+README.md
+  s_60d0822700c047::t_5dec0afb8eb75c 16-17,19-20,25-26,28-29,31-32
+  s_60d0822700c047::t_ee88c7e1292c30 18,21,24,27
+  s_60d0822700c047::t_5e8d4745047c8f 22-23,30
+site/content/manual/en/getting-started.md
+  s_60d0822700c047::t_4a202a7db430a6 3-4,6-7,9-10,12,14
+  s_60d0822700c047::t_ee88c7e1292c30 5,11
+  s_60d0822700c047::t_5e8d4745047c8f 8,13
+site/content/manual/pt/getting-started.md
+  s_60d0822700c047::t_3860b313fa713d 3-7,9-12,14
+  s_60d0822700c047::t_c177ef1dc900fc 8,13
+site/content/manual/zh-CN/getting-started.md
+  s_60d0822700c047::t_5e8d4745047c8f 8,13
+  s_60d0822700c047::t_4a202a7db430a6 3-7,9-12,14
+site/content/manual/uk/generation.md
+  s_60d0822700c047::t_c177ef1dc900fc 5
+  s_60d0822700c047::t_3860b313fa713d 6
+site/content/manual/zh-TW/getting-started.md
+  s_60d0822700c047::t_dbe1a33c46b4d9 8,13
+  s_60d0822700c047::t_6589b668d4357c 3-7,9-12,14
+site/content/manual/ru/getting-started.md
+  s_60d0822700c047::t_238f177b99ac09 5
+  s_60d0822700c047::t_c177ef1dc900fc 8,13
+  s_60d0822700c047::t_3860b313fa713d 3-4,6-7,9-12,14
+site/content/manual/de/getting-started.md
+  s_60d0822700c047::t_3860b313fa713d 3-7,9-12,14
+  s_60d0822700c047::t_c177ef1dc900fc 8,13
+site/content/manual/fr/getting-started.md
+  s_60d0822700c047::t_c177ef1dc900fc 8,13
+  s_60d0822700c047::t_238f177b99ac09 5
+  s_60d0822700c047::t_3860b313fa713d 3-4,6-7,9-12,14
+README-zh_CN.md
+  s_60d0822700c047::t_5e8d4745047c8f 20,27
+  s_60d0822700c047::t_5dec0afb8eb75c 14-19,21-26,28-29
+site/content/manual/th/generation.md
+  s_60d0822700c047::t_6589b668d4357c 6
+  s_60d0822700c047::t_dbe1a33c46b4d9 5
+site/content/manual/es/generation.md
+  s_60d0822700c047::t_3860b313fa713d 6
+  s_60d0822700c047::t_c177ef1dc900fc 5
+site/tests/pages-build.test.ts
+  s_60d0822700c047::t_5e8d4745047c8f 29
+site/content/manual/pt/generation.md
+  s_60d0822700c047::t_c177ef1dc900fc 5
+  s_60d0822700c047::t_3860b313fa713d 6
+site/content/manual/es/getting-started.md
+  s_60d0822700c047::t_3860b313fa713d 3-7,9-12,14
+  s_60d0822700c047::t_c177ef1dc900fc 8,13
+site/content/manual/th/getting-started.md
+  s_60d0822700c047::t_6589b668d4357c 3-7,9-12,14
+  s_60d0822700c047::t_dbe1a33c46b4d9 8,13
+examples/neon-drive/request.json
+  s_60d0822700c047::t_b441f588333a3d 1-19
+site/content/manual/ar/generation.md
+  s_60d0822700c047::t_6589b668d4357c 6
+  s_60d0822700c047::t_a7accf6a3851f9 5
+site/content/manual/uk/getting-started.md
+  s_60d0822700c047::t_238f177b99ac09 5
+  s_60d0822700c047::t_3860b313fa713d 3-4,6-7,9-12,14
+  s_60d0822700c047::t_c177ef1dc900fc 8,13
+site/content/manual/zh-CN/generation.md
+  s_60d0822700c047::t_4a202a7db430a6 6
+  s_60d0822700c047::t_da39db67d3f325 7
+  s_60d0822700c047::t_5e8d4745047c8f 5
+site/src/styles/site-style.css
+  s_60d0822700c047::t_6df358bfc7d95a 35-38
+  s_60d0822700c047::t_da39db67d3f325 40,43-44
+  s_60d0822700c047::t_5e8d4745047c8f 39,41-42
+site/content/manual/tr/generation.md
+  s_60d0822700c047::t_a7accf6a3851f9 5
+  s_60d0822700c047::t_6589b668d4357c 6
+examples/neon-drive/make_raw.py
+  s_60d0822700c047::t_b441f588333a3d 1-70
+site/content/manual/tr/getting-started.md
+  s_60d0822700c047::t_a7accf6a3851f9 8,13
+  s_60d0822700c047::t_6589b668d4357c 3-7,9-12,14
+examples/neon-drive/README.md
+  s_60d0822700c047::t_5e8d4745047c8f 1-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "658053ec2d298331c05e0f8be47d4812cb32b15a",
+  "prompts": {},
+  "sessions": {
+    "s_60d0822700c047": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a205-14a1-7261-9fcd-e1f8639f6c7d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_3860b313fa713d": 3,
+    "t_4a202a7db430a6": 3,
+    "t_5dec0afb8eb75c": 3,
+    "t_5e8d4745047c8f": 4,
+    "t_6589b668d4357c": 3,
+    "t_6df358bfc7d95a": 3,
+    "t_a7accf6a3851f9": 3,
+    "t_b441f588333a3d": 4,
+    "t_c177ef1dc900fc": 3,
+    "t_d2bd1ba1bff099": 3,
+    "t_da39db67d3f325": 3,
+    "t_dbe1a33c46b4d9": 3,
+    "t_ee88c7e1292c30": 3
+  }
+}
