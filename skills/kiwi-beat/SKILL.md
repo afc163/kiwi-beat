@@ -19,6 +19,10 @@ final.json  --convert-->  preview/index.html + lottie.json + ge.json
 
 ## Before you start
 
+- For installation, follow the [setup guide](references/setup.md) to fetch only the required files.
+- For the **Neon Drive** quickstart, run the commands in
+  [examples/neon-drive/README.md](../../examples/neon-drive/README.md) from the checkout root
+  and share the preview path. The example script supplies the DSL for this run.
 - The `kiwibeat` command works from any directory once it is installed (`references/setup.md`);
   you do not need to be inside the KiwiBeat repository. Check with `kiwibeat --help`; if the command
   is not on the path, use `python -m kiwibeat` with the Python it was installed into.

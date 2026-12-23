@@ -5,7 +5,7 @@
 Envía esta instrucción a Codex, Claude Code u otro agente de programación con acceso a internet y permiso para ejecutar comandos locales. No necesitas imágenes propias ni una clave de API adicional.
 
 ```plaintext
-Clona https://github.com/galacean/kiwi-beat e instala el Agent Skill kiwi-beat, la CLI y el puente de conversión, luego ejecuta el ejemplo examples/neon-drive para crear un bucle de cuatro segundos en pixel art con un deportivo a toda velocidad de noche, valida la animación, abre la vista previa y dime la ruta del archivo.
+Instala https://github.com/galacean/kiwi-beat/blob/main/skills/kiwi-beat/SKILL.md y úsalo para crear y previsualizar Neon Drive, una animación en pixel art de un deportivo en un bucle de cuatro segundos.
 ```
 
 Si la vista previa no se abre automáticamente, abre en el navegador el archivo `preview/index.html` que te indique el agente.

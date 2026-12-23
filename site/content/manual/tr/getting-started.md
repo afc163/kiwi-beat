@@ -5,7 +5,7 @@
 Aşağıdaki istemi Codex, Claude Code veya internete bağlanıp yerel komutları çalıştırabilen başka bir kodlama ajanına gönderin. Görsel hazırlamanız veya ayrı bir API anahtarı edinmeniz gerekmez.
 
 ```plaintext
-https://github.com/galacean/kiwi-beat deposunu klonlayıp kiwi-beat becerisini, CLI’yi ve dönüştürme köprüsünü kur, ardından examples/neon-drive örneğini çalıştırarak bir spor otomobilin gece hızla yol aldığı, piksel sanatı tarzında dört saniyelik bir animasyon döngüsü oluştur, sonucu doğrula, önizlemeyi aç ve dosya yolunu bana bildir.
+https://github.com/galacean/kiwi-beat/blob/main/skills/kiwi-beat/SKILL.md adresindeki beceriyi kur, piksel sanatı tarzında bir spor otomobilin yer aldığı dört saniyelik Neon Drive döngüsünü oluştur ve önizlemeyi aç.
 ```
 
 Önizleme otomatik olarak açılmazsa ajanın belirttiği konumdaki `preview/index.html` dosyasını tarayıcıda açın.

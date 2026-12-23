@@ -5,7 +5,7 @@
 把下面这句话发给 Codex、Claude Code 或其他能联网并执行本地命令的 Agent。无需准备素材或另配模型密钥。
 
 ```plaintext
-请克隆 https://github.com/galacean/kiwi-beat 并安装 kiwi-beat 技能、CLI 和转换桥，运行 examples/neon-drive，生成一段 4 秒循环的像素跑车动画，让跑车喷出蓝色尾焰，加速穿过霓虹夜景，校验后打开预览页并告诉我文件路径。
+请安装 https://github.com/galacean/kiwi-beat/blob/main/skills/kiwi-beat/SKILL.md 并用它生成 4 秒循环的 Neon Drive 像素跑车动画，打开预览。
 ```
 
 如果预览没有自动打开，用浏览器打开 Agent 返回的 `preview/index.html`。

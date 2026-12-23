@@ -5,7 +5,7 @@
 Codex나 Claude Code처럼 인터넷에 접속하고 로컬 명령을 실행할 수 있는 코딩 에이전트에게 아래 문장을 보내세요. 이미지나 별도의 API 키를 준비할 필요가 없습니다.
 
 ```plaintext
-https://github.com/galacean/kiwi-beat 저장소를 복제해서 kiwi-beat 스킬과 CLI, 변환 브리지를 설치하고, examples/neon-drive 예제를 실행해 픽셀 아트 스포츠카가 밤거리를 질주하는 4초짜리 반복 애니메이션을 만든 뒤 검증하고 미리보기를 열어 파일 경로를 알려 줘.
+https://github.com/galacean/kiwi-beat/blob/main/skills/kiwi-beat/SKILL.md 를 설치하고 픽셀 아트 스포츠카가 질주하는 4초짜리 Neon Drive 반복 애니메이션을 만들어 미리보기를 열어 줘.
 ```
 
 미리보기가 자동으로 열리지 않으면 에이전트가 알려 준 경로의 `preview/index.html`을 브라우저에서 여세요.

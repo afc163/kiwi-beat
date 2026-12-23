@@ -5,7 +5,7 @@
 Schicke diesen Prompt an Codex, Claude Code oder einen anderen Programmieragenten mit Internetzugang, der lokale Befehle ausführen darf. Du brauchst weder eigene Bilder noch einen zusätzlichen API-Schlüssel.
 
 ```plaintext
-Klone https://github.com/galacean/kiwi-beat und installiere den Agent Skill kiwi-beat, die CLI und die Bridge, führe dann das Beispiel examples/neon-drive aus, um eine viersekündige Pixelart-Schleife mit einem Sportwagen auf nächtlicher Fahrt zu erstellen, prüfe die Animation, öffne die Vorschau und nenne mir den Dateipfad.
+Installiere https://github.com/galacean/kiwi-beat/blob/main/skills/kiwi-beat/SKILL.md und erstelle damit die viersekündige Pixelart-Schleife „Neon Drive“ mit dem Sportwagen und öffne die Vorschau.
 ```
 
 Falls sich die Vorschau nicht automatisch öffnet, öffne die vom Agenten angegebene Datei `preview/index.html` im Browser.

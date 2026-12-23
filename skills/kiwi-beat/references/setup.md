@@ -2,11 +2,16 @@
 
 Requirements: Python 3.9 or newer, Node.js 20.19 or newer.
 
-```
-git clone https://github.com/galacean/kiwi-beat.git
+When starting from `SKILL.md`, use a sparse checkout in a new directory. This fetches the
+skill, CLI, bridge and Neon Drive example without the site, history or other examples.
+If you already have these files, skip the Git steps. Use a Python virtual environment.
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/galacean/kiwi-beat.git
 cd kiwi-beat
-pip install -e .          # the `kiwibeat` command (dependencies: Pillow, requests)
-cd bridge && npm install  # design-bridge converters and the preview players
+git sparse-checkout set skills/kiwi-beat kiwibeat bridge examples/neon-drive
+python -m pip install -e .
+npm --prefix bridge ci
 ```
 
 Check: `kiwibeat --help` lists `split`, `prepare`, `check`, `convert`. After this the command can be

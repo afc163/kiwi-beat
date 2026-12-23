@@ -5,7 +5,7 @@
 Codex や Claude Code など、ネットワークに接続してローカルでコマンドを実行できるエージェントに、次の一文を送ってください。素材や追加の API キーは不要です。
 
 ```plaintext
-https://github.com/galacean/kiwi-beat をクローンして kiwi-beat スキルと CLI、変換ブリッジをインストールし、examples/neon-drive を実行してドット絵のスポーツカーが夜の街を駆け抜ける 4 秒のループアニメーションを作成し、検証後にプレビューを開いてファイルのパスを教えてください。
+https://github.com/galacean/kiwi-beat/blob/main/skills/kiwi-beat/SKILL.md をインストールし、ドット絵のスポーツカーが走る 4 秒ループの「Neon Drive」を作成してプレビューを開いてください。
 ```
 
 プレビューが自動で開かない場合は、エージェントが示した `preview/index.html` をブラウザーで開いてください。

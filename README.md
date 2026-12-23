@@ -18,10 +18,8 @@ result through [Design Bridge](https://github.com/galacean/design-bridge) into L
 Paste this into Codex, Claude Code or any coding agent that can go online and run local commands. No artwork or extra API key needed.
 
 ```text
-Clone https://github.com/galacean/kiwi-beat, install the kiwi-beat skill, CLI and bridge,
-then run examples/neon-drive to animate a pixel-art sports car racing through a neon city
-in a four-second loop, validate it,
-open the preview and give me the file path.
+Install https://github.com/galacean/kiwi-beat/blob/main/skills/kiwi-beat/SKILL.md
+and use it to create and preview the four-second Neon Drive pixel art loop.
 ```
 
 If the preview doesn’t open, use the path from your agent to open `preview/index.html` in a browser.
