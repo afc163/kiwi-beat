@@ -1,0 +1,58 @@
+site/content/manual/zh-CN/getting-started.md
+  s_60d0822700c047::t_cdc0a6565daa7b 8
+site/content/manual/fr/getting-started.md
+  s_60d0822700c047::t_cdc0a6565daa7b 8
+site/content/manual/ru/getting-started.md
+  s_60d0822700c047::t_cdc0a6565daa7b 8
+site/content/manual/ko/getting-started.md
+  s_60d0822700c047::t_cdc0a6565daa7b 8
+skills/kiwi-beat/references/setup.md
+  s_60d0822700c047::t_654d7752f6e18e 5-10,12-14
+site/content/manual/ja/getting-started.md
+  s_60d0822700c047::t_cdc0a6565daa7b 8
+site/content/manual/zh-TW/getting-started.md
+  s_60d0822700c047::t_cdc0a6565daa7b 8
+site/content/manual/es/getting-started.md
+  s_60d0822700c047::t_cdc0a6565daa7b 8
+README.md
+  s_60d0822700c047::t_cdc0a6565daa7b 21-22
+site/content/manual/ar/getting-started.md
+  s_60d0822700c047::t_cdc0a6565daa7b 8
+skills/kiwi-beat/SKILL.md
+  s_60d0822700c047::t_e4928442527d40 22-25
+site/content/manual/tr/getting-started.md
+  s_60d0822700c047::t_cdc0a6565daa7b 8
+site/content/manual/pt/getting-started.md
+  s_60d0822700c047::t_cdc0a6565daa7b 8
+site/content/manual/en/getting-started.md
+  s_60d0822700c047::t_cdc0a6565daa7b 8
+site/content/manual/uk/getting-started.md
+  s_60d0822700c047::t_cdc0a6565daa7b 8
+site/content/manual/de/getting-started.md
+  s_60d0822700c047::t_cdc0a6565daa7b 8
+README-zh_CN.md
+  s_60d0822700c047::t_cdc0a6565daa7b 19-20
+site/content/manual/th/getting-started.md
+  s_60d0822700c047::t_cdc0a6565daa7b 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "6e27c9970192bee809ff62d1bbb4e16be372d41a",
+  "prompts": {},
+  "sessions": {
+    "s_60d0822700c047": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a205-14a1-7261-9fcd-e1f8639f6c7d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_654d7752f6e18e": 6,
+    "t_cdc0a6565daa7b": 6,
+    "t_e4928442527d40": 6
+  }
+}
