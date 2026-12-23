@@ -2,6 +2,8 @@
 
 ## Agent Skill
 
+[Installer le Skill et voir la course de nuit en une seule demande](../getting-started/)
+
 Copiez ou liez `skills/kiwi-beat` à l’un des emplacements suivants. L’agent de programmation écrit le DSL. La CLI locale se charge uniquement de préparer le contexte, de valider le brouillon et d’exporter l’aperçu. Elle n’a donc pas besoin d’une autre clé de modèle.
 
 - Codex / Antigravity → `.agents/skills/kiwi-beat`

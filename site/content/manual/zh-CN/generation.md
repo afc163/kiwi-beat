@@ -2,7 +2,9 @@
 
 ## Agent Skill
 
-安装完成后，将仓库的 `skills/kiwi-beat` 目录复制或软链到下列位置。编码 Agent 负责写 DSL，本地 CLI 只准备上下文、校验草稿和导出预览，因此无需另配模型密钥。
+[用一句话安装技能并预览像素跑车动效](../getting-started/)
+
+如需手动安装，先安装 CLI 和转换桥，再将仓库的 `skills/kiwi-beat` 目录复制或软链到下列位置。编码 Agent 负责写 DSL，本地 CLI 只准备上下文、校验草稿和导出预览，因此无需另配模型密钥。
 
 - Codex / Antigravity → `.agents/skills/kiwi-beat`
 - Claude Code → `$HOME/.claude/skills/kiwi-beat`

@@ -32,6 +32,16 @@
 body {
   margin: 0;
 }
+.markdown-content pre > code.language-plaintext {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.docs-root .markdown-content img[src$="/neon-drive.webp"] {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+  margin: 0 auto;
+}
 .docs-root[data-layout='site'] {
   --site-content-width: 1440px;
   --site-doc-font-family: 'DM Sans', 'Alibaba PuHuiTi 3.0', 'PuHuiTi Local', 'Source Han Sans SC', 'Noto Sans SC', system-ui, sans-serif;

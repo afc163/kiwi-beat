@@ -2,7 +2,9 @@
 
 ## Agent Skill
 
-After installation, copy or link the repository’s `skills/kiwi-beat` directory to one of the paths below. Your coding agent writes the DSL. The local CLI only prepares the context, validates the draft and exports the preview, so it needs no separate model key.
+[Install the skill and preview Neon Drive in one prompt](../getting-started/)
+
+For manual setup, install the CLI and bridge, then copy or link the repository’s `skills/kiwi-beat` directory to one of the paths below. Your coding agent writes the DSL. The local CLI only prepares the context, validates the draft and exports the preview, so it needs no separate model key.
 
 - Codex / Antigravity → `.agents/skills/kiwi-beat`
 - Claude Code → `$HOME/.claude/skills/kiwi-beat`

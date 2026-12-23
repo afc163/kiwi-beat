@@ -1,5 +1,17 @@
 # Get started
 
+## Your first animation in one prompt
+
+Paste this into Codex, Claude Code or any coding agent that can go online and run local commands. No artwork or extra API key needed.
+
+```plaintext
+Clone https://github.com/galacean/kiwi-beat, install the kiwi-beat skill, CLI and bridge, then run examples/neon-drive to animate a pixel-art sports car racing through a neon city in a four-second loop, validate it, open the preview and give me the file path.
+```
+
+If the preview doesn’t open, use the path from your agent to open `preview/index.html` in a browser.
+
+![A red pixel-art sports car trails blue flames as it races past the city at sunset](./neon-drive.webp)
+
 ## Local installation
 
 Use Python 3.9+ and Node.js 20.19+. A Python virtual environment is recommended. The last command lists the available subcommands. Run subsequent examples from the repository root.

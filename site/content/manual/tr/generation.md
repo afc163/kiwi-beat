@@ -2,6 +2,8 @@
 
 ## Agent Skill
 
+[Tek istemle beceriyi kurun ve piksel sanatı tarzındaki spor otomobil animasyonunu önizleyin](../getting-started/)
+
 `skills/kiwi-beat` klasörünü aşağıdaki konumlardan birine kopyalayın veya bağlayın. Kodlama ajanı DSL’yi yazar. Yerel CLI yalnızca bağlamı hazırlar, taslağı doğrular ve önizlemeyi dışa aktarır. Bu yüzden ayrı bir model anahtarı gerekmez.
 
 - Codex / Antigravity → `.agents/skills/kiwi-beat`

@@ -2,6 +2,8 @@
 
 ## Agent Skill
 
+[ひとことでスキルをインストールしてドット絵のスポーツカーの動きをプレビューする](../getting-started/)
+
 `skills/kiwi-beat` を以下の場所にコピーするかリンクします。DSL はコーディングエージェントが書きます。ローカルの CLI はコンテキストの準備、検証、プレビューの出力だけを行うので、別途モデルのキーは不要です。
 
 - Codex / Antigravity → `.agents/skills/kiwi-beat`

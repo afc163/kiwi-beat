@@ -2,6 +2,8 @@
 
 ## Agent Skill
 
+[一句話安裝技能並預覽像素跑車動畫](../getting-started/)
+
 將 `skills/kiwi-beat` 複製或連結到下列位置。程式設計 Agent 負責撰寫 DSL，本機 CLI 只準備上下文、驗證草稿和匯出預覽，因此無須另設模型金鑰。
 
 - Codex / Antigravity → `.agents/skills/kiwi-beat`

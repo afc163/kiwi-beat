@@ -2,6 +2,8 @@
 
 ## Agent Skill
 
+[한 문장으로 스킬을 설치하고 픽셀 아트 스포츠카 애니메이션 미리 보기](../getting-started/)
+
 `skills/kiwi-beat` 를 아래 경로에 복사하거나 연결하세요. 코딩 에이전트가 DSL을 작성합니다. 로컬 CLI는 컨텍스트 준비, 검증, 미리보기 내보내기만 담당하므로 별도의 모델 키가 필요 없습니다.
 
 - Codex / Antigravity → `.agents/skills/kiwi-beat`

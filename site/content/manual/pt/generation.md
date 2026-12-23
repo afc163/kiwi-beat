@@ -2,6 +2,8 @@
 
 ## Agent Skill
 
+[Instalar o Skill e ver a corrida noturna com um único pedido](../getting-started/)
+
 Copie ou vincule `skills/kiwi-beat` a um dos caminhos abaixo. O agente de programação escreve a DSL. A CLI local só prepara o contexto, valida o rascunho e exporta a prévia, por isso dispensa uma chave de modelo adicional.
 
 - Codex / Antigravity → `.agents/skills/kiwi-beat`

@@ -26,6 +26,7 @@ it.runIf(base)('ships deep links, manuals, search indexes and fallback assets to
     expect(readOutput(`data/manual/${locale}/index.md`)).toContain('KiwiBeat');
     expect(readOutput(`data/manual/${locale}/motion-dsl.md`)).toContain(`](${schema.$id})`);
     expect(statSync(new URL(`../dist/data/manual/${locale}/edit-motion/gift-scale.webp`, import.meta.url)).size).toBeGreaterThan(0);
+    expect(statSync(new URL(`../dist/data/manual/${locale}/getting-started/neon-drive.webp`, import.meta.url)).size).toBeGreaterThan(0);
     for (const { slug, title } of navigation) {
       routes.push(siteRoutes.manual(locale, slug));
       expect(readOutput(`data/manual/${locale}/${slug}.md`)).toContain(title[locale]);

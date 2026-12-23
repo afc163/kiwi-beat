@@ -1,0 +1,19 @@
+{
+  "text": "Make a seamless four-second pixel-art chase at sunset. Keep the sun fixed while the skyline, docks and highway scroll past at increasing speeds. Let the car surge forward twice with a bright blue exhaust flare, spinning wheels and a trail of red light. A meteor crosses the sky.",
+  "canvas_size": [1024, 512],
+  "duration_hint": 4,
+  "layer_urls": [
+    "layers/sunset.png", "layers/meteor.png", "layers/skyline.png",
+    "layers/docks.png", "layers/lights.png", "layers/road.png",
+    "layers/shadow.png", "layers/beam.png", "layers/tail.png",
+    "layers/boost.png", "layers/car.png", "layers/rear.png",
+    "layers/front.png", "layers/rail.png"
+  ],
+  "layer_positions": [
+    [0, 0, 1024, 512], [560, -20, 200, 60], [0, 64, 2048, 290],
+    [0, 148, 3072, 200], [0, 0, 3072, 348], [0, 346, 4096, 166],
+    [186, 390, 568, 68], [640, 346, 328, 122], [-84, 316, 356, 64],
+    [-50, 358, 312, 88], [242, 276, 460, 160], [314, 370, 52, 52],
+    [566, 370, 52, 52], [0, 458, 4096, 54]
+  ]
+}

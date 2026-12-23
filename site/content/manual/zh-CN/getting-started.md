@@ -1,5 +1,17 @@
 # 快速开始
 
+## 一句话安装技能并生成动效
+
+把下面这句话发给 Codex、Claude Code 或其他能联网并执行本地命令的 Agent。无需准备素材或另配模型密钥。
+
+```plaintext
+请克隆 https://github.com/galacean/kiwi-beat 并安装 kiwi-beat 技能、CLI 和转换桥，运行 examples/neon-drive，生成一段 4 秒循环的像素跑车动画，让跑车喷出蓝色尾焰，加速穿过霓虹夜景，校验后打开预览页并告诉我文件路径。
+```
+
+如果预览没有自动打开，用浏览器打开 Agent 返回的 `preview/index.html`。
+
+![红色像素跑车喷出蓝色尾焰，沿着落日下的城市高架加速](./neon-drive.webp)
+
 ## 本地安装
 
 准备 Python 3.9+ 和 Node.js 20.19+。建议在 Python 虚拟环境里操作。最后一条命令会列出可用的子命令，后续示例均在仓库根目录执行。

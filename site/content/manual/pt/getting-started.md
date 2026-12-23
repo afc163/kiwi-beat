@@ -1,5 +1,17 @@
 # Primeiros passos
 
+## Sua primeira animação com um único pedido
+
+Envie este pedido ao Codex, ao Claude Code ou a outro agente de programação com acesso à internet e permissão para executar comandos locais. Você não precisa de imagens próprias nem de outra chave de API.
+
+```plaintext
+Clone https://github.com/galacean/kiwi-beat e instale o Agent Skill kiwi-beat, a CLI e a ponte de conversão, depois execute o exemplo examples/neon-drive para criar um ciclo de quatro segundos em pixel art com um carro esportivo em alta velocidade à noite, valide a animação, abra a prévia e me informe o caminho do arquivo.
+```
+
+Se a prévia não abrir automaticamente, abra no navegador o arquivo `preview/index.html` indicado pelo agente.
+
+![Um carro esportivo em pixel art acelera entre as luzes de neon da cidade ao pôr do sol. Uma chama azul brilhante sai do escapamento e os prédios passam em velocidades diferentes.](./neon-drive.webp)
+
 ## Instalação local
 
 Use Python 3.9+ e Node.js 20.19+. Recomendamos um ambiente virtual. Execute os próximos comandos na raiz do repositório.

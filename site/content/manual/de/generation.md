@@ -2,6 +2,8 @@
 
 ## Agent Skill
 
+[Mit einem Prompt den Skill installieren und die Nachtfahrt im Sportwagen ansehen](../getting-started/)
+
 Kopiere oder verlinke `skills/kiwi-beat` an einem der folgenden Orte. Dein Programmieragent schreibt die DSL. Die lokale CLI bereitet nur den Kontext vor, prüft den Entwurf und exportiert die Vorschau. Sie benötigt daher keinen eigenen Modellschlüssel.
 
 - Codex / Antigravity → `.agents/skills/kiwi-beat`
